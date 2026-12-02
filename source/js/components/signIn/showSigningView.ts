@@ -15,6 +15,7 @@ import {getBrowser} from '../../tools/getBrowser';
 import type {Counts} from '../../vpn/Counts';
 import {getErrorAsString} from '../../tools/getErrorMessage';
 import {handleError} from '../../tools/sentry';
+import {getStartupFailureMessage, showStartupError} from '../startupError';
 import {setDisplayStyle} from '../../tools/setDisplayStyle';
 import {getOauthConfig} from '../../account/partner/oauth';
 import {
@@ -78,11 +79,12 @@ export const prepareSigningView = (): Promise<Counts> | undefined => {
 	return undefined;
 };
 
-export const showSigningViewAndWaitForItToBeLoaded = async (
+const loadSigningView = async (
 	signInView: HTMLElement | null,
 	loggedView: HTMLElement | null,
 	spinner: HTMLElement | null,
-	proxySupported?: boolean,
+	proxySupported: boolean | undefined,
+	progress: {displayed: boolean},
 ): Promise<void> => {
 	if (!signInView || !loggedView) {
 		return openForkTab();
@@ -92,17 +94,8 @@ export const showSigningViewAndWaitForItToBeLoaded = async (
 		? chrome.proxy
 		: proxySupported && chrome.proxy);
 
-	if (proxySupported) {
-		if (!(await hasBrowserPermission(proxyPermission))) {
-			await showSigningViewAndWaitForItToBeLoaded(
-				signInView,
-				loggedView,
-				spinner,
-				false,
-			);
-
-			return;
-		}
+	if (proxySupported && !(await hasBrowserPermission(proxyPermission))) {
+		proxySupported = false;
 	}
 
 	const signUp = signInView.querySelector(
@@ -221,6 +214,7 @@ export const showSigningViewAndWaitForItToBeLoaded = async (
 	loggedView.style.display = 'none';
 
 	setDisplayStyle(spinner, 'none');
+	progress.displayed = true;
 
 	const openSignInTab = async (partnerId: string | undefined) => {
 		const timer = setTimeout(() => {
@@ -340,6 +334,47 @@ export const showSigningViewAndWaitForItToBeLoaded = async (
 	}
 
 	getUpdateError().then(showUpdateError('getUpdateError'));
+};
+
+/**
+ * Errors are reported to Sentry, and if they happen before the sign-in view
+ * is displayed, they replace the start-up spinner (if still spinning) so the
+ * user can retry right away instead of waiting for the start-up timeout.
+ *
+ * Tags:
+ * - signInView: failedBeforeDisplay | failedAfterDisplay
+ * - startupErrorShown: yes | no
+ */
+export const showSigningViewAndWaitForItToBeLoaded = async (
+	signInView: HTMLElement | null,
+	loggedView: HTMLElement | null,
+	spinner: HTMLElement | null,
+	proxySupported?: boolean,
+): Promise<void> => {
+	const progress = {displayed: false};
+
+	try {
+		await loadSigningView(
+			signInView,
+			loggedView,
+			spinner,
+			proxySupported,
+			progress,
+		);
+	} catch (error) {
+		const startupErrorShown =
+			!progress.displayed &&
+			showStartupError(spinner, getStartupFailureMessage(error));
+
+		handleError(error, undefined, {
+			tags: {
+				signInView: progress.displayed
+					? 'failedAfterDisplay'
+					: 'failedBeforeDisplay',
+				startupErrorShown: startupErrorShown ? 'yes' : 'no',
+			},
+		});
+	}
 };
 
 export const showSigningView = (

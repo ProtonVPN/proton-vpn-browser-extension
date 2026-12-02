@@ -35,10 +35,8 @@ import {forkSession} from './forkSession';
 import type {Logical} from '../vpn/Logical';
 import type {Server} from '../vpn/Server';
 import type {SplitTunnelingConfig} from '../vpn/ConnectionState';
-import {
-	handleOpenPromotion,
-	handlePromotionDisplay,
-} from '../promotions/handlePromotionTelemetry';
+import {handlePromotionDisplay} from '../promotions/handlePromotionTelemetry';
+import {handleOpenPromotion} from '../promotions/handleOpenPromotion';
 import type {
 	OpenPromotionData,
 	PromotionDisplayData,

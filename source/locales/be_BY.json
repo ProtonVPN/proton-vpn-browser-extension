@@ -29,6 +29,9 @@
 			"Close the banner": [
 				"Закрыць банер"
 			],
+			"Configure fingerprint protection": [
+				"Абарона ад адбітку браўзера"
+			],
 			"Configure split tunneling": [
 				"Сканфігурыраваць Split Tunneling"
 			],
@@ -104,6 +107,9 @@
 			"Select entry country with exit in ${exitCountryName}": [
 				"Выберыце ўваходную краіну з выхадам у ${exitCountryName}"
 			],
+			"Set up fingerprint protection": [
+				"Наладзіць абарону па адбітку пальца"
+			],
 			"Sign in": [
 				"Увайсці"
 			],
@@ -112,6 +118,48 @@
 			],
 			"Sign out": [
 				"Выйсці з уліковага запісу"
+			],
+			"Spoof canvas": [
+				"Падрабіць палатно"
+			],
+			"Spoof graphics card": [
+				"Падрабіць графічную картку"
+			],
+			"Spoof hardware": [
+				"Падрабіць апаратную частку"
+			],
+			"Spoof language": [
+				"Падрабіць мову"
+			],
+			"Spoof operating system": [
+				"Падрабіць аперацыйную сістэму"
+			],
+			"Spoof screen": [
+				"Падрабіць экран"
+			],
+			"Spoof timezone": [
+				"Падрабіць часавыя паясы"
+			],
+			"Stop spoofing canvas": [
+				"Спыніць падробку палатна"
+			],
+			"Stop spoofing graphics card": [
+				"Спыніць падробку графічнай карткі"
+			],
+			"Stop spoofing hardware": [
+				"Спыніць падробку апаратнай часткі"
+			],
+			"Stop spoofing language": [
+				"Спыніць падробку мовы"
+			],
+			"Stop spoofing operating system": [
+				"Спыніць падробку аперацыйнай сістэмы"
+			],
+			"Stop spoofing screen": [
+				"Спыніць падробку экрана"
+			],
+			"Stop spoofing timezone": [
+				"Спыніць падробку часавага пояса"
 			],
 			"Subscribe to connect more devices": [
 				"Падпішыцеся, каб падключыць больш прылад"
@@ -271,6 +319,9 @@
 			"Access Proton VPN via this icon": [
 				"Атрымаць доступ да Proton VPN праз значок праграмы"
 			],
+			"Add invisible noise to images websites read from your browser, different for each site and each server, so they can't be used to follow you.": [
+				"Дадайце нябачны шум да відарысаў, якія вэб-сайты чытаюць з вашага браўзера. Розныя для кожнага сайта і кожнага сервера, каб іх нельга было выкарыстоўваць для сачэння за вамі."
+			],
 			"Allow Proton VPN to protect your traffic in incognito windows. Open the menu → Extensions → Manage Extensions → Proton VPN → Details → Allow in Incognito.": [
 				"Дазволіць Proton VPN абараняць ваш трафік у вокнах з рэжымам інкогніта. Адкрыйце меню → Пашырэнні → Кіраванне пашырэннямі → Proton VPN → Падрабязнасці → Дазволіць у рэжыме інкогніта"
 			],
@@ -346,6 +397,9 @@
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
 				"Справаздачы аб збоях дапамагаюць нам выпраўляць памылкі, вызначаць міжсеткавыя экраны, а таксама пазбягаць блакіровак VPN."
 			],
+			"Current version": [
+				"Бягучая версія"
+			],
 			"Decide which websites are protected by VPN.": [
 				"Вырашыце, якія вэб-сайты абаронены праз VPN."
 			],
@@ -387,6 +441,9 @@
 			],
 			"Fastest free server": [
 				"Найхутчэйшы бясплатны сервер"
+			],
+			"Fingerprint protection": [
+				"Абарона па адбітку пальца"
 			],
 			"Follow these simple steps to get the best experience using Proton VPN": [
 				"Прытрымлівайцеся гэтых простых крокаў, каб атрымаць лепшы досвед ад выкарыстання Proton VPN"
@@ -439,6 +496,9 @@
 			"On": [
 				"Уключана"
 			],
+			"Only applied while connected, real values are restored when you disconnect. Pages opened before connecting need to be reloaded.": [
+				"Прымяняецца толькі пры падключэнні, калі рэальныя значэнні аднаўляюцца пры адключэнні. Старонкі, якія былі адкрыты перад падключэннем, неабходна будзе перазагрузіць."
+			],
 			"Open source VPN": [
 				"VPN з адкрытым зыходным кодам"
 			],
@@ -456,6 +516,12 @@
 			],
 			"Please help us spread the word with a Web Store rating.": [
 				"Дапамажыце нам распаўсюдзіць інфармацыю з дапамогай ацэнкі ў вэб-краме"
+			],
+			"Please upgrade your browser first to enable those options (Firefox ${version} or later).": [
+				"Спачатку абнавіце свой браўзер (да Firefox версіі ${version} або на больш познюю версію), каб уключыць гэтыя параметры."
+			],
+			"Present the main language of the VPN server country. Websites may then be displayed in that language.": [
+				"Увядзіце асноўную мову краіны, дзе знаходзіцца сервер VPN. Пасля гэтага вэб-сайты могуць адлюстроўвацца на гэтай мове."
 			],
 			"Press <b>Next</b>, then click <b>Allow</b> on the pop-up from your browser.": [
 				"Націсніце <b>Далей</b>, а потым <b>Дазволіць</b> ва ўсплывальным акне свайго браўзера."
@@ -486,6 +552,18 @@
 			],
 			"Remember the last countries/cities/servers I connected to and show them at the\ntop of the list.": [
 				"Запамінаць апошнія краіны/гарады/серверы, да якіх я падключаўся, і паказваць іх\nуверсе спіса."
+			],
+			"Report a common graphics card for your operating system instead of your real one.": [
+				"Пазначце распаўсюджаную відэакарту для сваёй аперацыйнай сістэмы, а не вашу сапраўдную."
+			],
+			"Report a common number of processor cores and amount of memory.": [
+				"Пазначце агульную колькасць ядраў працэсара і аб'ём аператыўнай памяці."
+			],
+			"Report a single, common screen (1920×1080) instead of your real resolution and number of screens.": [
+				"Пазначце адзін агульны экран (1920×1080) замест вашай рэальнай раздзяляльнасці і колькасці экранаў."
+			],
+			"Report the most common operating system (Windows) for your browser.": [
+				"Пазначце самую распаўсюджаную аперацыйную сістэму (Windows) для свайго браўзера."
 			],
 			"Retired server": [
 				"Выведзены з эксплуатацыі сервер"
@@ -544,6 +622,9 @@
 			"Usage data helps us overcome VPN blocks and improve app performance.": [
 				"Даныя аб выкарыстанні дапамагаюць нам пераадольваць блакіроўкі VPN і паляпшаць прадукцыйнасць праграмы."
 			],
+			"Use the timezone of the VPN server location instead of your real one.": [
+				"Выкарыстоўвайце часавы пояс месцазнаходжання сервера VPN замест вашага рэальнага."
+			],
 			"User": [
 				"Карыстальнік"
 			],
@@ -562,14 +643,23 @@
 			"We prioritize your privacy above all. We don't track your browsing and keep no logs. To authenticate your connection, your account session ID is sent to our servers, this is required for the extension to work": [
 				"Наша каманда ставіць вашу прыватнасць вышэй за ўсё. Мы не сочым за тым, якія вэб-сайты вы наведваеце і не захоўваем журналы"
 			],
+			"Websites can recognize your browser from a combination of small details, even behind a VPN. Make those details look like the ones of many other users.": [
+				"Вэб-сайты могуць распазнаць ваш браўзер па камбінацыі дробных дэталяў, нават праз VPN. Зрабіце гэтыя дэталі падобнымі да дэталяў многіх іншых карыстальнікаў."
+			],
 			"Websites won't load until your device is back online. This isn't caused by the VPN: your settings are kept and you'll be protected as soon as your internet connection returns.": [
 				"Вэб-сайты не будуць грузіцца пакуль ваша прылада не будзе зноў падключана да інтэрнэту. Гэта не звязана з VPN: вашы налады захоўваюцца, а абаронена будзе адноўлена пасля аднаўлення падключэння."
+			],
+			"While connected, blend in with the crowd: timezone, language, screen and more.": [
+				"Зліцеся з натоўпам пры знаходжанні ў інтэрнэце: часавы пояс, мова, экран і многае іншае."
 			],
 			"You're offline": [
 				"Вы па-за сеткай"
 			],
 			"You're signed in": [
 				"Вы ўвайшлі"
+			],
+			"Your IP address is hidden, but your browser can still be recognized by its timezone, language, screen and more. Blend in with the crowd?": [
+				"Ваш IP-адрас схаваны, але ваш браўзер усё яшчэ можна распазнаць па часаваму поясу, мове, экрану і іншых параметрах. Зліцца з натоўпам?"
 			],
 			"Your network appears to be blocking Proton, and this extension can't bypass this block. The desktop app likely can, ${link}.": [
 				"Здаецца, ваша сетка блакіруе Proton, а гэта пашырэнне не можа абысці гэту блакіроўку. Паспрабуйце скарыстацца праграмай для камп'ютара, якая напэўна зможа гэта зрабіць. ${link}"
@@ -584,6 +674,9 @@
 			],
 			"Auto connect": [
 				"Аўтаматычнае падключэнне"
+			],
+			"Canvas": [
+				"Палатно"
 			],
 			"Cities": [
 				"Гарады"
@@ -615,6 +708,9 @@
 			"Exact match": [
 				"Дакладнае супадзенне"
 			],
+			"Fingerprint protection": [
+				"Абарона па адбітку пальца"
+			],
 			"Free": [
 				"Бясплатна"
 			],
@@ -627,14 +723,26 @@
 			"Free servers (${count})": [
 				"Бясплатныя серверы (${count})"
 			],
+			"Graphics card": [
+				"Графічная картка"
+			],
+			"Hardware": [
+				"Апаратная частка"
+			],
 			"Internal servers (${count})": [
 				"Унутраныя серверы (${count})"
+			],
+			"Language": [
+				"Мова"
 			],
 			"Need help?": [
 				"Неабходна дапамога?"
 			],
 			"Notifications": [
 				"Апавяшчэнні"
+			],
+			"Operating system": [
+				"Аперацыйная сістэма"
 			],
 			"Other": [
 				"Іншае"
@@ -644,6 +752,9 @@
 			],
 			"Protected": [
 				"Абаронена"
+			],
+			"Screen": [
+				"Экран"
 			],
 			"Server": [
 				"Сервер",
@@ -656,6 +767,9 @@
 			],
 			"Split tunneling": [
 				"Split Tunneling"
+			],
+			"Timezone": [
+				"Часавы пояс"
 			],
 			"Unprotected": [
 				"Неабаронена"

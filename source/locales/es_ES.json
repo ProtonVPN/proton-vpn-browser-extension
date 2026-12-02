@@ -29,6 +29,9 @@
 			"Close the banner": [
 				"Cerrar el aviso"
 			],
+			"Configure fingerprint protection": [
+				"Configurar la protección de huella digital"
+			],
 			"Configure split tunneling": [
 				"Configurar túnel dividido"
 			],
@@ -104,6 +107,9 @@
 			"Select entry country with exit in ${exitCountryName}": [
 				"Selecciona un país de entrada con salida en ${exitCountryName}"
 			],
+			"Set up fingerprint protection": [
+				"Configurar la protección de huella digital"
+			],
 			"Sign in": [
 				"Iniciar sesión"
 			],
@@ -112,6 +118,48 @@
 			],
 			"Sign out": [
 				"Cerrar sesión"
+			],
+			"Spoof canvas": [
+				"Enmascarar el canvas"
+			],
+			"Spoof graphics card": [
+				"Enmascarar la tarjeta gráfica"
+			],
+			"Spoof hardware": [
+				"Enmascarar el hardware"
+			],
+			"Spoof language": [
+				"Enmascarar el idioma"
+			],
+			"Spoof operating system": [
+				"Enmascarar el sistema operativo"
+			],
+			"Spoof screen": [
+				"Enmascarar la pantalla"
+			],
+			"Spoof timezone": [
+				"Enmascarar la zona horaria"
+			],
+			"Stop spoofing canvas": [
+				"Mostrar el canvas real"
+			],
+			"Stop spoofing graphics card": [
+				"Mostrar la tarjeta gráfica real"
+			],
+			"Stop spoofing hardware": [
+				"Mostrar el hardware real"
+			],
+			"Stop spoofing language": [
+				"Mostrar el idioma real"
+			],
+			"Stop spoofing operating system": [
+				"Mostrar el sistema operativo real"
+			],
+			"Stop spoofing screen": [
+				"Mostrar la pantalla real"
+			],
+			"Stop spoofing timezone": [
+				"Mostrar la zona horaria real"
 			],
 			"Subscribe to connect more devices": [
 				"Suscríbete para conectar más dispositivos"
@@ -265,6 +313,9 @@
 			"Access Proton VPN via this icon": [
 				"Accede a Proton VPN a través de este icono."
 			],
+			"Add invisible noise to images websites read from your browser, different for each site and each server, so they can't be used to follow you.": [
+				"Añade ruido invisible a las imágenes que los sitios web leen de tu navegador, distinto para cada sitio y cada servidor, para que no puedan usarse para seguirte."
+			],
 			"Allow Proton VPN to protect your traffic in incognito windows. Open the menu → Extensions → Manage Extensions → Proton VPN → Details → Allow in Incognito.": [
 				"Permite que Proton VPN proteja tu tráfico en las ventanas de incógnito. Abre el menú → Extensiones → Administrar extensiones → Proton VPN → Detalles → Permitir en incógnito."
 			],
@@ -340,6 +391,9 @@
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
 				"Los informes de erorres nos ayudan a corregir errores, detectar cortafuegos y evitar bloqueos de VPN."
 			],
+			"Current version": [
+				"Versión actual"
+			],
 			"Decide which websites are protected by VPN.": [
 				"Elige qué sitios web proteges con la VPN."
 			],
@@ -381,6 +435,9 @@
 			],
 			"Fastest free server": [
 				"Servidor gratuito más rápido"
+			],
+			"Fingerprint protection": [
+				"Protección de huella digital"
 			],
 			"Follow these simple steps to get the best experience using Proton VPN": [
 				"Sigue estos pasos para obtener la mejor experiencia usando Proton VPN."
@@ -431,6 +488,9 @@
 			"On": [
 				"Activado"
 			],
+			"Only applied while connected, real values are restored when you disconnect. Pages opened before connecting need to be reloaded.": [
+				"Solo se aplica mientras estás conectado. Al desconectarte, se restauran los valores reales. Las páginas abiertas antes de conectarte deben recargarse."
+			],
 			"Open source VPN": [
 				"VPN de código abierto"
 			],
@@ -448,6 +508,12 @@
 			],
 			"Please help us spread the word with a Web Store rating.": [
 				"Ayúdanos a correr la voz con una valoración en la tienda web."
+			],
+			"Please upgrade your browser first to enable those options (Firefox ${version} or later).": [
+				"Actualiza primero tu navegador para activar estas opciones (Firefox ${version} o posterior)."
+			],
+			"Present the main language of the VPN server country. Websites may then be displayed in that language.": [
+				"Informa del idioma principal del país del servidor VPN. Así, los sitios web pueden mostrarse en ese idioma."
 			],
 			"Press <b>Next</b>, then click <b>Allow</b> on the pop-up from your browser.": [
 				"Presiona <b>Siguiente</b>, y haz clic en <b>Permitir</b> en la ventana emergente de tu navegador."
@@ -476,6 +542,18 @@
 			],
 			"Remember the last countries/cities/servers I connected to and show them at the\ntop of the list.": [
 				"Recuerda los últimos países, ciudades y servidores a los que te has conectado y muéstralos al principio de la lista."
+			],
+			"Report a common graphics card for your operating system instead of your real one.": [
+				"Informa de una tarjeta gráfica común para tu sistema operativo en lugar de la real."
+			],
+			"Report a common number of processor cores and amount of memory.": [
+				"Informa de un número de núcleos del procesador y una cantidad de memoria habituales."
+			],
+			"Report a single, common screen (1920×1080) instead of your real resolution and number of screens.": [
+				"Informa de una pantalla común (1920×1080) en lugar de tu resolución real y de tu número de pantallas."
+			],
+			"Report the most common operating system (Windows) for your browser.": [
+				"Informa del sistema operativo más común (Windows) para tu navegador."
 			],
 			"Retired server": [
 				"Servidor retirado"
@@ -534,6 +612,9 @@
 			"Usage data helps us overcome VPN blocks and improve app performance.": [
 				"Los datos de uso nos ayudan a evitar bloqueos de VPN y mejorar el rendimiento de la aplicación."
 			],
+			"Use the timezone of the VPN server location instead of your real one.": [
+				"Usa la zona horaria de la ubicación del servidor VPN en lugar de la real."
+			],
 			"User": [
 				"Usuario"
 			],
@@ -552,14 +633,23 @@
 			"We prioritize your privacy above all. We don't track your browsing and keep no logs. To authenticate your connection, your account session ID is sent to our servers, this is required for the extension to work": [
 				"Se prioriza tu privacidad por encima de todo. No se rastrea tu navegación ni se guardan registros. Para autenticar tu conexión, el ID de sesión de tu cuenta se envía a los servidores. Esto es necesario para que la extensión funcione."
 			],
+			"Websites can recognize your browser from a combination of small details, even behind a VPN. Make those details look like the ones of many other users.": [
+				"Los sitios web pueden reconocer tu navegador a partir de una combinación de pequeños detalles, incluso detrás de una VPN. Haz que esos detalles parezcan los de otros muchos usuarios."
+			],
 			"Websites won't load until your device is back online. This isn't caused by the VPN: your settings are kept and you'll be protected as soon as your internet connection returns.": [
 				"Los sitios web no se cargarán hasta que tu dispositivo vuelva a tener conexión. No se debe a la VPN: tus ajustes se mantienen y estarás protegido en cuanto vuelva la conexión a internet."
+			],
+			"While connected, blend in with the crowd: timezone, language, screen and more.": [
+				"Mientras estés conectado, pasa desapercibido: zona horaria, idioma, pantalla y más."
 			],
 			"You're offline": [
 				"Estás sin conexión"
 			],
 			"You're signed in": [
 				"Has iniciado sesión"
+			],
+			"Your IP address is hidden, but your browser can still be recognized by its timezone, language, screen and more. Blend in with the crowd?": [
+				"Tu dirección IP está oculta, pero tu navegador todavía puede reconocerse por su zona horaria, idioma, pantalla y más. ¿Quieres pasar desapercibido?"
 			],
 			"Your network appears to be blocking Proton, and this extension can't bypass this block. The desktop app likely can, ${link}.": [
 				"Parece que tu red está bloqueando Proton y esta extensión no puede eludirlo. Es probable que la aplicación de escritorio sí pueda, ${link}."
@@ -574,6 +664,9 @@
 			],
 			"Auto connect": [
 				"Conectar automáticamente"
+			],
+			"Canvas": [
+				"Canvas"
 			],
 			"Cities": [
 				"Ciudades"
@@ -599,6 +692,9 @@
 			"Exact match": [
 				"Coincidencia exacta"
 			],
+			"Fingerprint protection": [
+				"Protección de huella digital"
+			],
 			"Free": [
 				"Gratuito"
 			],
@@ -611,14 +707,26 @@
 			"Free servers (${count})": [
 				"Servidores gratuitos (${count})"
 			],
+			"Graphics card": [
+				"Tarjeta gráfica"
+			],
+			"Hardware": [
+				"Hardware"
+			],
 			"Internal servers (${count})": [
 				"Servidores internos (${count})"
+			],
+			"Language": [
+				"Idioma"
 			],
 			"Need help?": [
 				"¿Necesitas ayuda?"
 			],
 			"Notifications": [
 				"Notificaciones"
+			],
+			"Operating system": [
+				"Sistema operativo"
 			],
 			"Other": [
 				"Otros"
@@ -629,6 +737,9 @@
 			"Protected": [
 				"Protegido"
 			],
+			"Screen": [
+				"Pantalla"
+			],
 			"Server": [
 				"Servidor",
 				"Servidores"
@@ -638,6 +749,9 @@
 			],
 			"Split tunneling": [
 				"Túnel dividido"
+			],
+			"Timezone": [
+				"Zona horaria"
 			],
 			"Unprotected": [
 				"No protegido"

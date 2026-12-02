@@ -340,6 +340,9 @@
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
 				"Nedbrudsrapporter hjælper os med at rette fejl, opdage firewalls og undgå VPN-blokeringer."
 			],
+			"Current version": [
+				"Nuværende version"
+			],
 			"Decide which websites are protected by VPN.": [
 				"Beslut hvilke websteder der er beskyttet af VPN."
 			],

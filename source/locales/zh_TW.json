@@ -265,6 +265,9 @@
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
 				"錯誤報告有助於我們修復程式錯誤、偵測防火牆和避免 VPN 封鎖。"
 			],
+			"Current version": [
+				"目前版本"
+			],
 			"Disconnected": [
 				"已中斷連線"
 			],
@@ -456,14 +459,23 @@
 			"Free servers (${count})": [
 				"Free 伺服器 (${count} 個)"
 			],
+			"Hardware": [
+				"硬件"
+			],
 			"Internal servers (${count})": [
 				"內部伺服器 (${count} 個)"
+			],
+			"Language": [
+				"語言"
 			],
 			"Need help?": [
 				"需要協助嗎？"
 			],
 			"Notifications": [
 				"通知"
+			],
+			"Operating system": [
+				"作業系統"
 			],
 			"Other": [
 				"其他"
@@ -474,6 +486,9 @@
 			"Protected": [
 				"受保護"
 			],
+			"Screen": [
+				"螢幕"
+			],
 			"Server": [
 				"伺服器"
 			],
@@ -482,6 +497,9 @@
 			],
 			"Split tunneling": [
 				"分隔通道"
+			],
+			"Timezone": [
+				"時區"
 			],
 			"Unprotected": [
 				"未受保護"

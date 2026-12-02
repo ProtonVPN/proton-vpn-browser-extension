@@ -68,10 +68,14 @@ export class RemainingTime {
 		const minutes = Math.trunc(
 			milliSeconds.toMinutes(this.getRemainingTime(now)),
 		);
-		const seconds = Math.round(
-			milliSeconds.toSeconds(
-				this.getRemainingTime(now) % milliSeconds.fromMinutes(1),
+		const seconds = clamp(
+			0,
+			Math.round(
+				milliSeconds.toSeconds(
+					this.getRemainingTime(now) % milliSeconds.fromMinutes(1),
+				),
 			),
+			59,
 		);
 
 		return `${this.twoDigit(minutes)}:${this.twoDigit(seconds)}` as const;

@@ -1,5 +1,9 @@
 export class TransactionError extends Error {
-	constructor(message?: string) {
-		super(message ?? 'Already in a transaction');
+	constructor(key?: string, timeout?: number) {
+		super(
+			'Already in a transaction' +
+				(key ? ` [${key}]` : '') +
+				(timeout ? ` after ${timeout} ms` : ''),
+		);
 	}
 }

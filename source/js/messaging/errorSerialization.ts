@@ -66,6 +66,10 @@ export const serializeError = (error: unknown): unknown => {
 	}
 
 	if (isObject(error)) {
+		if (Array.isArray(error)) {
+			return error.map(serializeError);
+		}
+
 		return toPlainObject(error as object);
 	}
 
@@ -75,6 +79,10 @@ export const serializeError = (error: unknown): unknown => {
 export const deserializeError = (error: unknown): unknown => {
 	if (!isObject(error)) {
 		return error;
+	}
+
+	if (Array.isArray(error)) {
+		return error.map(deserializeError);
 	}
 
 	const {[errorTypeKey]: type, ...properties} = error as Record<

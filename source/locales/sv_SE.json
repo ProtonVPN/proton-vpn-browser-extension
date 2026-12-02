@@ -29,6 +29,9 @@
 			"Close the banner": [
 				"Stäng bannern"
 			],
+			"Configure fingerprint protection": [
+				"Konfigurera fingeravtrycksskydd"
+			],
 			"Configure split tunneling": [
 				"Konfigurera split tunneling"
 			],
@@ -104,6 +107,9 @@
 			"Select entry country with exit in ${exitCountryName}": [
 				"Välj ingångsland med utgång i ${exitCountryName}"
 			],
+			"Set up fingerprint protection": [
+				"Ställ in skydd för fingeravtryck"
+			],
 			"Sign in": [
 				"Logga in"
 			],
@@ -112,6 +118,48 @@
 			],
 			"Sign out": [
 				"Logga ut"
+			],
+			"Spoof canvas": [
+				"Imitera duk"
+			],
+			"Spoof graphics card": [
+				"Imitera grafikkort"
+			],
+			"Spoof hardware": [
+				"Imitera hårdvara"
+			],
+			"Spoof language": [
+				"Imitera språk"
+			],
+			"Spoof operating system": [
+				"Imitera operativsystem"
+			],
+			"Spoof screen": [
+				"Imitera skärm"
+			],
+			"Spoof timezone": [
+				"Imitera tidszon"
+			],
+			"Stop spoofing canvas": [
+				"Sluta imitera duk"
+			],
+			"Stop spoofing graphics card": [
+				"Sluta imitera grafikkort"
+			],
+			"Stop spoofing hardware": [
+				"Sluta imitera hårdvara"
+			],
+			"Stop spoofing language": [
+				"Sluta imitera språk"
+			],
+			"Stop spoofing operating system": [
+				"Sluta imitera operativsystem"
+			],
+			"Stop spoofing screen": [
+				"Sluta imitera skärm"
+			],
+			"Stop spoofing timezone": [
+				"Sluta imitera tidszon"
 			],
 			"Subscribe to connect more devices": [
 				"Prenumerera för att ansluta fler enheter"
@@ -256,6 +304,9 @@
 			"Access Proton VPN via this icon": [
 				"Kom åt Proton VPN via denna ikon"
 			],
+			"Add invisible noise to images websites read from your browser, different for each site and each server, so they can't be used to follow you.": [
+				"Lägg till osynligt oljud till bilder som webbsidor läser från din webbläsare, olika för varje sida och varje server, så de inte kan användas för att följa dig."
+			],
 			"Allow VPN permissions": [
 				"Tillåt VPN-behörigheter"
 			],
@@ -322,6 +373,9 @@
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
 				"Kraschrapporter hjälper oss att åtgärda fel, upptäcka brandväggar och undvika VPN-blockeringar."
 			],
+			"Current version": [
+				"Nuvarande version"
+			],
 			"Decide which websites are protected by VPN.": [
 				"Bestäm vilka webbplatser som är skyddade av VPN."
 			],
@@ -332,7 +386,7 @@
 				"Frånkopplad"
 			],
 			"Disconnected by another extension, it connected to ${newProxyName}. Proton VPN will reconnect automatically once that extension is disabled.": [
-				"Frånkopplad av ett annat tillägg, det kopplade till  ${newProxyName}. Proton VPN kommer att återkoppla automatiskt då det tillägget är inaktiverat."
+				"Frånkopplad av ett annat tillägg, det kopplade till ${newProxyName}. Proton VPN kommer att återkoppla automatiskt då det tillägget är inaktiverat."
 			],
 			"Disconnected by another extension. Proton VPN will reconnect automatically once that extension is disabled.": [
 				"Frånkopplad av ett annat tillägg. Proton VPN kommer att återansluta automatiskt när det tillägget är inaktiverat."
@@ -360,6 +414,9 @@
 			],
 			"Fastest free server": [
 				"Snabbaste gratisservern"
+			],
+			"Fingerprint protection": [
+				"Fingeravtrycksskydd"
 			],
 			"Follow these simple steps to get the best experience using Proton VPN": [
 				"Följ dessa enkla steg för att få den bästa upplevelsen med Proton VPN"
@@ -410,6 +467,9 @@
 			"On": [
 				"På"
 			],
+			"Only applied while connected, real values are restored when you disconnect. Pages opened before connecting need to be reloaded.": [
+				"Bara tillämpad när den är ansluten, riktiga värden återställs när du kopplar ifrån. Sidor öppnade innan anslutning behöver laddas igen."
+			],
 			"Open source VPN": [
 				"VPN med öppen källkod"
 			],
@@ -424,6 +484,12 @@
 			],
 			"Please help us spread the word with a Web Store rating.": [
 				"Hjälp oss att sprida budskapet med ett betyg på webbutiken."
+			],
+			"Please upgrade your browser first to enable those options (Firefox ${version} or later).": [
+				"Uppgradera din webbläsare först för att aktivera dessa alternativ (Firefox ${version} eller senare)."
+			],
+			"Present the main language of the VPN server country. Websites may then be displayed in that language.": [
+				"Ange huvudspråket för det land där VPN-servern finns. Webbplatser kan därefter komma att visas på det språket."
 			],
 			"Press <b>Next</b>, then click <b>Allow</b> on the pop-up from your browser.": [
 				"Tryck <b>Nästa</b>, klicka sedan <b>Tillåt</b> i pop-up från din webbläsare."
@@ -452,6 +518,18 @@
 			],
 			"Remember the last countries/cities/servers I connected to and show them at the\ntop of the list.": [
 				"Kom ihåg de senaste länderna/städerna/servrarna jag anslöt till och visa dem\nhögst upp i listan."
+			],
+			"Report a common graphics card for your operating system instead of your real one.": [
+				"Rapportera ett vanligt grafikkort för ditt operativsystem istället för ditt riktiga."
+			],
+			"Report a common number of processor cores and amount of memory.": [
+				"Ange ett vanligt antal processorkärnor och en vanlig mängd minne."
+			],
+			"Report a single, common screen (1920×1080) instead of your real resolution and number of screens.": [
+				"Rapportera en enstaka, vanlig skärm (1920×1080) istället för din riktiga upplösning och antal skärmar."
+			],
+			"Report the most common operating system (Windows) for your browser.": [
+				"Rapportera det mest vanliga operativsystemet (Windows) för din webbläsare."
 			],
 			"Retired server": [
 				"Avvecklad server"
@@ -501,6 +579,9 @@
 			"Usage data helps us overcome VPN blocks and improve app performance.": [
 				"Användningsdata hjälper oss att övervinna VPN-blockeringar och förbättra appens prestanda."
 			],
+			"Use the timezone of the VPN server location instead of your real one.": [
+				"Använd tidszonen på VPN-serverns plats istället för din riktiga."
+			],
 			"User": [
 				"Användare"
 			],
@@ -516,14 +597,23 @@
 			"VPN Features": [
 				"VPN-funktioner"
 			],
+			"Websites can recognize your browser from a combination of small details, even behind a VPN. Make those details look like the ones of many other users.": [
+				"Webbsidor kan känna igen din webbläsare från en kombination av små detaljer, även bakom en VPN. Få dessa detaljer att se ut som de från många andra användare."
+			],
 			"Websites won't load until your device is back online. This isn't caused by the VPN: your settings are kept and you'll be protected as soon as your internet connection returns.": [
 				"Hemsidor kommer inte att laddas förrän din enhet är tillbaka online. Detta är inte orsakat av din VPN: dina inställningar behålls och du kommer att skyddas så snart din internetuppkoppling kommer tlllbaka."
+			],
+			"While connected, blend in with the crowd: timezone, language, screen and more.": [
+				"När du är uppkopplad, smält in i mängden: tidszon, språk, skärm med mera."
 			],
 			"You're offline": [
 				"Du är offline"
 			],
 			"You're signed in": [
 				"Du är inloggad"
+			],
+			"Your IP address is hidden, but your browser can still be recognized by its timezone, language, screen and more. Blend in with the crowd?": [
+				"Din IP-adress är dold, men din webbläsare kan ändå identifieras genom sin tidszon, sitt språk, sin skärm och mer därtill. Vill du smälta in i mängden?"
 			]
 		},
 		"Label": {
@@ -532,6 +622,9 @@
 			],
 			"Auto connect": [
 				"Anslut automatiskt"
+			],
+			"Canvas": [
+				"Duk"
 			],
 			"Cities": [
 				"Orter"
@@ -557,6 +650,9 @@
 			"Exact match": [
 				"Exakt matchning"
 			],
+			"Fingerprint protection": [
+				"Fingeravtrycksskydd"
+			],
 			"Free": [
 				"Free"
 			],
@@ -569,14 +665,26 @@
 			"Free servers (${count})": [
 				"Free-servrar (${count})"
 			],
+			"Graphics card": [
+				"Grafikkort"
+			],
+			"Hardware": [
+				"Hårdvara"
+			],
 			"Internal servers (${count})": [
 				"Interna servrar (${count})"
+			],
+			"Language": [
+				"Språk"
 			],
 			"Need help?": [
 				"Behöver du hjälp?"
 			],
 			"Notifications": [
 				"Aviseringar"
+			],
+			"Operating system": [
+				"Operativsystem"
 			],
 			"Other": [
 				"Annat"
@@ -587,6 +695,9 @@
 			"Protected": [
 				"Skyddad"
 			],
+			"Screen": [
+				"Skärm"
+			],
 			"Server": [
 				"Server",
 				"Servrar"
@@ -596,6 +707,9 @@
 			],
 			"Split tunneling": [
 				"Split tunneling"
+			],
+			"Timezone": [
+				"Tidszon"
 			],
 			"Unprotected": [
 				"Oskyddad"

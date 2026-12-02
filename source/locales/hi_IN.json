@@ -26,6 +26,9 @@
 			"Change server": [
 				"सर्वर बदलें"
 			],
+			"Configure fingerprint protection": [
+				"फिंगरप्रिंट प्रोटेक्शन कॉन्फ़िगर करें"
+			],
 			"Configure split tunneling": [
 				"स्प्लिट टनलिंग सेट करें"
 			],
@@ -98,6 +101,9 @@
 			"Select entry country with exit in ${exitCountryName}": [
 				"प्रवेश देश चुने जब ${exitCountryName} निकास देश है"
 			],
+			"Set up fingerprint protection": [
+				"फिंगरप्रिंट प्रोटेक्शन सेटअप करें"
+			],
 			"Sign in": [
 				"साइन इन करें"
 			],
@@ -106,6 +112,48 @@
 			],
 			"Sign out": [
 				"साइन आउट करें"
+			],
+			"Spoof canvas": [
+				"स्पूफि कैनवास"
+			],
+			"Spoof graphics card": [
+				"स्पूफ ग्राफिक्स कार्ड"
+			],
+			"Spoof hardware": [
+				"स्पूफ हार्डवेयर"
+			],
+			"Spoof language": [
+				"भाषा स्पूफ करे"
+			],
+			"Spoof operating system": [
+				"स्पूफ ऑपरेटिंग सिस्टम"
+			],
+			"Spoof screen": [
+				"स्पूफ स्क्रीन"
+			],
+			"Spoof timezone": [
+				"समय क्षेत्र स्पूफ करे"
+			],
+			"Stop spoofing canvas": [
+				"कैनवास को स्पूफ करना बंद करें"
+			],
+			"Stop spoofing graphics card": [
+				"ग्राफिक्स कार्ड को स्पूफ करना बंद करें"
+			],
+			"Stop spoofing hardware": [
+				"हार्डवेयर को स्पूफ करना बंद करें"
+			],
+			"Stop spoofing language": [
+				"भाषा को स्पूफ करना बंद करें"
+			],
+			"Stop spoofing operating system": [
+				"ऑपरेटिंग सिस्टम को स्पूफ करना बंद करें"
+			],
+			"Stop spoofing screen": [
+				"स्क्रीन को स्पूफ करना बंद करें"
+			],
+			"Stop spoofing timezone": [
+				"समय क्षेत्र स्पूफ करना बंद करें"
 			],
 			"Subscribe to connect more devices": [
 				"ज़्यादा डिवाइस जोड़ने के लिए सदस्यता लें"
@@ -316,6 +364,9 @@
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
 				"क्रेश रिपोर्ट हमें बग्स ठीक करने, फॉयरवॉल डिटेक्ट करने और VPN ब्लॉक से बचने में मदद करती हैं।"
 			],
+			"Current version": [
+				"वर्तमान संस्करण"
+			],
 			"Decide which websites are protected by VPN.": [
 				"तय करें कि कौन सी वेबसाइट VPN से सुरक्षित रहें।"
 			],
@@ -348,6 +399,9 @@
 			],
 			"Fastest free server": [
 				"सबसे तेज़ फ्री सर्वर"
+			],
+			"Fingerprint protection": [
+				"फिंगरप्रिंट प्रोटेक्शन"
 			],
 			"Follow these simple steps to get the best experience using Proton VPN": [
 				"Proton VPN से बेहतरीन अनुभव लेने के लिए इन आसान चीज़ो को करें"
@@ -527,6 +581,9 @@
 			"Auto connect": [
 				"अपनेआप-जुड़ें"
 			],
+			"Canvas": [
+				"कैनवास"
+			],
 			"Cities": [
 				"शहर"
 			],
@@ -551,6 +608,9 @@
 			"Exact match": [
 				"सटीक मैच"
 			],
+			"Fingerprint protection": [
+				"फिंगरप्रिंट प्रोटेक्शन"
+			],
 			"Free": [
 				"Free"
 			],
@@ -563,14 +623,26 @@
 			"Free servers (${count})": [
 				"Free सर्वर (${count})"
 			],
+			"Graphics card": [
+				"ग्राफिक्स कार्ड"
+			],
+			"Hardware": [
+				"हार्डवेयर"
+			],
 			"Internal servers (${count})": [
 				"आंतरिक सर्वर (${count})"
+			],
+			"Language": [
+				"भाषा"
 			],
 			"Need help?": [
 				"मदद चाहिए?"
 			],
 			"Notifications": [
 				"नोटिफिकेशन"
+			],
+			"Operating system": [
+				"ऑपरेटिंग सिस्टम"
 			],
 			"Other": [
 				"दूसरा"
@@ -581,6 +653,9 @@
 			"Protected": [
 				"सुरक्षित"
 			],
+			"Screen": [
+				"स्क्रीन"
+			],
 			"Server": [
 				"सर्वर",
 				"सर्वर"
@@ -590,6 +665,9 @@
 			],
 			"Split tunneling": [
 				"स्प्लिट टनलिंग"
+			],
+			"Timezone": [
+				"समय क्षेत्र"
 			],
 			"Unprotected": [
 				"असुरक्षित"

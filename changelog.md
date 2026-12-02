@@ -1,3 +1,10 @@
+# 1.3.12
+
+- Fix rounding issue in the cooldown counter
+- Prevent popup to get stuck on loading screen
+- Improve error tracing
+- Update translations
+
 # 1.3.11
 
 - Fix a rare issue that could sign you out unexpectedly

@@ -29,6 +29,9 @@
 			"Close the banner": [
 				"Bildirimi kapat"
 			],
+			"Configure fingerprint protection": [
+				"Parmak izi korumasını yapılandırın"
+			],
 			"Configure split tunneling": [
 				"Ayrılmış tünellemeyi yapılandır"
 			],
@@ -104,6 +107,9 @@
 			"Select entry country with exit in ${exitCountryName}": [
 				"${exitCountryName} üzerinden çıkacak giriş ülkesini seçin"
 			],
+			"Set up fingerprint protection": [
+				"Parmak izi korumasını ayarlayın"
+			],
 			"Sign in": [
 				"Oturum aç"
 			],
@@ -112,6 +118,48 @@
 			],
 			"Sign out": [
 				"Oturumu kapat"
+			],
+			"Spoof canvas": [
+				"Tuvali taklit et"
+			],
+			"Spoof graphics card": [
+				"Grafik kartını taklit et"
+			],
+			"Spoof hardware": [
+				"Donanımı taklit et"
+			],
+			"Spoof language": [
+				"Dili taklit et"
+			],
+			"Spoof operating system": [
+				"İşletim sistemini taklit et"
+			],
+			"Spoof screen": [
+				"Ekranı taklit et"
+			],
+			"Spoof timezone": [
+				"Saat dilimini taklit et"
+			],
+			"Stop spoofing canvas": [
+				"Tuvali taklit etmeyi bırak"
+			],
+			"Stop spoofing graphics card": [
+				"Grafik kartını taklit etmeyi bırak"
+			],
+			"Stop spoofing hardware": [
+				"Donanımı taklit etmeyi bırak"
+			],
+			"Stop spoofing language": [
+				"Dili taklit etmeyi bırak"
+			],
+			"Stop spoofing operating system": [
+				"İşletim sistemini taklit etmeyi bırak"
+			],
+			"Stop spoofing screen": [
+				"Ekranı taklit etmeyi bırak"
+			],
+			"Stop spoofing timezone": [
+				"Saat dilimini taklit etmeyi bırak"
 			],
 			"Subscribe to connect more devices": [
 				"Daha fazla aygıt ile bağlantı kurmak için abone olun"
@@ -265,6 +313,9 @@
 			"Access Proton VPN via this icon": [
 				"Proton VPN için bu simgeyi kullanın"
 			],
+			"Add invisible noise to images websites read from your browser, different for each site and each server, so they can't be used to follow you.": [
+				"Sitelerinin tarayıcınızdan okuduğu, her site ve her sunucu için farklı görsellere görünmez gürültü ekleyin. Böylece sizi izlemek için kullanılamazlar."
+			],
 			"Allow Proton VPN to protect your traffic in incognito windows. Open the menu → Extensions → Manage Extensions → Proton VPN → Details → Allow in Incognito.": [
 				"Gizli pencerelerdeki trafiğinizin Proton VPN tarafından korumasına izin verin. Menüyü açın → Eklentiler → Eklentileri yönet → Proton VPN → Ayrıntılar → Gizli modda izin ver."
 			],
@@ -340,6 +391,9 @@
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
 				"Çökme bildirimleri sorunları gidermemize, güvenlik duvarlarını algılamamıza ve VPN engellemelerini aşmamıza yardımcı olur."
 			],
+			"Current version": [
+				"Geçerli sürüm"
+			],
 			"Decide which websites are protected by VPN.": [
 				"Hangi sitelerin VPN ile korunacağına karar verin."
 			],
@@ -381,6 +435,9 @@
 			],
 			"Fastest free server": [
 				"En hızlı Free sunucusu"
+			],
+			"Fingerprint protection": [
+				"Parmak izi koruması"
 			],
 			"Follow these simple steps to get the best experience using Proton VPN": [
 				"Bu basit adımları izleyerek en iyi Proton VPN deneyimini elde edin"
@@ -431,6 +488,9 @@
 			"On": [
 				"Açık"
 			],
+			"Only applied while connected, real values are restored when you disconnect. Pages opened before connecting need to be reloaded.": [
+				"Yalnızca bağlıyken uygulanır, bağlantınız kesildiğinde gerçek değerler geri yüklenir. Bağlanmadan önce açılan sayfaların yeniden yüklenmesi gerekir."
+			],
 			"Open source VPN": [
 				"Açık kaynak kodlu VPN"
 			],
@@ -448,6 +508,12 @@
 			],
 			"Please help us spread the word with a Web Store rating.": [
 				"Lütfen, mağazada değerlendirerek herkese duyurmamıza yardımcı olun."
+			],
+			"Please upgrade your browser first to enable those options (Firefox ${version} or later).": [
+				"Bu seçenekleri etkinleştirmek için lütfen önce tarayıcınızı yükseltin (Firefox ${version} veya üzeri)."
+			],
+			"Present the main language of the VPN server country. Websites may then be displayed in that language.": [
+				"VPN sunucusu ülkesinin ana dilini sunun. Siteler daha sonra bu dilde görüntülenebilir."
 			],
 			"Press <b>Next</b>, then click <b>Allow</b> on the pop-up from your browser.": [
 				"Tarayıcınızda açılan pencerede <b>Sonraki</b> ve <b>İzin ver</b> üzerine tıklayın."
@@ -476,6 +542,18 @@
 			],
 			"Remember the last countries/cities/servers I connected to and show them at the\ntop of the list.": [
 				"Son bağlandığım ülkeler/iller/sunucular hatırlansın ve bunlar listenin\nen üstünde görüntülensin."
+			],
+			"Report a common graphics card for your operating system instead of your real one.": [
+				"Gerçek grafik kartınız yerine işletim sisteminiz için yaygın kullanılan bir grafik kartı bildirin."
+			],
+			"Report a common number of processor cores and amount of memory.": [
+				"Yaygın kullanılan işlemci çekirdeği ve bellek miktarı bildirin."
+			],
+			"Report a single, common screen (1920×1080) instead of your real resolution and number of screens.": [
+				"Gerçek çözünürlüğünüz ve ekran sayınız yerine tek, yaygın kullanılan bir ekran (1920×1080) bildirin."
+			],
+			"Report the most common operating system (Windows) for your browser.": [
+				"Tarayıcınız için yaygın kullanılan işletim sistemini (Windows) bildirin."
 			],
 			"Retired server": [
 				"Kullanımdan kaldırılmış sunucu"
@@ -534,6 +612,9 @@
 			"Usage data helps us overcome VPN blocks and improve app performance.": [
 				"Kullanım verileri VPN engellemelerini aşmamıza ve uygulamanın başarımını artırmamıza yardımcı olur."
 			],
+			"Use the timezone of the VPN server location instead of your real one.": [
+				"Gerçek sunucu konumunuz yerine VPN sunucu konumunun saat dilimini kullanın."
+			],
 			"User": [
 				"Kullanıcı"
 			],
@@ -552,14 +633,23 @@
 			"We prioritize your privacy above all. We don't track your browsing and keep no logs. To authenticate your connection, your account session ID is sent to our servers, this is required for the extension to work": [
 				"Gizliliğinizi her şeyin önüne koyuyoruz. Gezinme etkinliklerinizi izlemiyoruz ve herhangi bir kayıt tutmuyoruz. Bağlantınızı doğrulamak için hesap oturum kimliğiniz sunucularımıza gönderilir. Bu işlem eklentinin çalışması için gereklidir"
 			],
+			"Websites can recognize your browser from a combination of small details, even behind a VPN. Make those details look like the ones of many other users.": [
+				"Siteler, bir VPN bağlantısının arkasında bile tarayıcınızı küçük ayrıntıların bir kombinasyonundan tanıyabilir. Bu ayrıntıları diğer birçok kullanıcıya benzetin."
+			],
 			"Websites won't load until your device is back online. This isn't caused by the VPN: your settings are kept and you'll be protected as soon as your internet connection returns.": [
 				"Aygtınız yeniden çevrim içi olana kadar siteler yüklenmeyecek. Bunun nedeni VPN değil: Ayarlarınız korunur ve internet bağlantınız yeniden kurulduğunda korunmayı sürdürürsünüz."
+			],
+			"While connected, blend in with the crowd: timezone, language, screen and more.": [
+				"Bağlıyken kalabalığa karışın: Saat dilimi, dil, ekran ve daha fazlası."
 			],
 			"You're offline": [
 				"Çevrim dışısınız"
 			],
 			"You're signed in": [
 				"Oturum açtınız"
+			],
+			"Your IP address is hidden, but your browser can still be recognized by its timezone, language, screen and more. Blend in with the crowd?": [
+				"IP adresiniz gizlidir, ancak tarayıcınız yine de saat dilimi, dili, ekranı ve daha fazlası ile tanınabilir. Kalabalığa karışmak ister misiniz?"
 			],
 			"Your network appears to be blocking Proton, and this extension can't bypass this block. The desktop app likely can, ${link}.": [
 				"Ağınız Proton erişimini engelliyor gibi görünüyor ve bu eklenti bu engellemeyi aşamadı. Bilgisayar uygulaması engelleri aşabilir, ${link}."
@@ -574,6 +664,9 @@
 			],
 			"Auto connect": [
 				"Otomatik bağlantı"
+			],
+			"Canvas": [
+				"Tuval"
 			],
 			"Cities": [
 				"İller"
@@ -599,6 +692,9 @@
 			"Exact match": [
 				"Tam eşleşme"
 			],
+			"Fingerprint protection": [
+				"Parmak izi koruması"
+			],
 			"Free": [
 				"Free"
 			],
@@ -611,14 +707,26 @@
 			"Free servers (${count})": [
 				"Free sunucuları (${count})"
 			],
+			"Graphics card": [
+				"Grafik kartı"
+			],
+			"Hardware": [
+				"Donanım"
+			],
 			"Internal servers (${count})": [
 				"İç sunucular (${count})"
+			],
+			"Language": [
+				"Dil"
 			],
 			"Need help?": [
 				"Yardım mı gerekiyor?"
 			],
 			"Notifications": [
 				"Bildirimler"
+			],
+			"Operating system": [
+				"İşletim sistemi"
 			],
 			"Other": [
 				"Diğer"
@@ -629,6 +737,9 @@
 			"Protected": [
 				"Korunuyor"
 			],
+			"Screen": [
+				"Ekran"
+			],
 			"Server": [
 				"Sunucu",
 				"Sunucular"
@@ -638,6 +749,9 @@
 			],
 			"Split tunneling": [
 				"Ayrılmış tünelleme"
+			],
+			"Timezone": [
+				"Saat dilimi"
 			],
 			"Unprotected": [
 				"Korunmuyor"

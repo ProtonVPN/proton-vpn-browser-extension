@@ -325,6 +325,9 @@
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
 				"Звіти про збої допомагають нам виправляти помилки, виявляти мережеві екрани та уникати блокування VPN."
 			],
+			"Current version": [
+				"Поточна версія"
+			],
 			"Decide which websites are protected by VPN.": [
 				"Вирішіть вебсайти, які захищаються VPN."
 			],

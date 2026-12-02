@@ -29,6 +29,9 @@
 			"Close the banner": [
 				"Κλείσιμο του banner"
 			],
+			"Configure fingerprint protection": [
+				"Ρύθμιση παραμέτρων προστασίας δακτυλικών αποτυπωμάτων"
+			],
 			"Configure split tunneling": [
 				"Διαμόρφωση διαίρεσης σήραγγας"
 			],
@@ -104,6 +107,9 @@
 			"Select entry country with exit in ${exitCountryName}": [
 				"Επιλέξτε χώρα εισόδου με έξοδο στη ${exitCountryName}"
 			],
+			"Set up fingerprint protection": [
+				"Ρύθμιση προστασίας με δακτυλικό αποτύπωμα"
+			],
 			"Sign in": [
 				"Είσοδος"
 			],
@@ -112,6 +118,48 @@
 			],
 			"Sign out": [
 				"Αποσύνδεση"
+			],
+			"Spoof canvas": [
+				"Πλαστογράφηση καμβά"
+			],
+			"Spoof graphics card": [
+				"Πλαστογράφηση κάρτας γραφικών"
+			],
+			"Spoof hardware": [
+				"Πλαστογράφηση υλισμικού"
+			],
+			"Spoof language": [
+				"Πλαστογράφηση γλώσσας"
+			],
+			"Spoof operating system": [
+				"Πλαστογράφηση λειτουργικού συστήματος"
+			],
+			"Spoof screen": [
+				"Πλαστογράφηση οθόνης"
+			],
+			"Spoof timezone": [
+				"Πλαστογράφηση ζωνης ώρας"
+			],
+			"Stop spoofing canvas": [
+				"Διακοπή πλαστογράφησης καμβά"
+			],
+			"Stop spoofing graphics card": [
+				"Διακοπή πλαστογράφησης κάρτας γραφικών"
+			],
+			"Stop spoofing hardware": [
+				"Διακοπή πλαστογράφησης υλισμικού"
+			],
+			"Stop spoofing language": [
+				"Διακοπή πλαστογράφησης γλώσσας"
+			],
+			"Stop spoofing operating system": [
+				"Διακοπή πλαστογράφησης λειτουργικού συστήματος"
+			],
+			"Stop spoofing screen": [
+				"Διακοπή πλαστογράφησης οθόνης"
+			],
+			"Stop spoofing timezone": [
+				"Διακοπή πλαστογράφησης ζώνης ώρας"
 			],
 			"Subscribe to connect more devices": [
 				"Για σύνδεση περισσότερων συσκευών, εγγραφείτε"
@@ -265,6 +313,9 @@
 			"Access Proton VPN via this icon": [
 				"Αποκτήστε πρόσβαση στο Proton VPN μέσω αυτού του εικονιδίου"
 			],
+			"Add invisible noise to images websites read from your browser, different for each site and each server, so they can't be used to follow you.": [
+				"Προσθέστε αόρατο θόρυβο στις εικόνες που διαβάζουν οι ιστότοποι από το πρόγραμμα περιήγησής σας, διαφορετικό για κάθε ιστότοπο και κάθε διακομιστή, ώστε να μην μπορούν να χρησιμοποιηθούν για να σας παρακολουθούν."
+			],
 			"Allow Proton VPN to protect your traffic in incognito windows. Open the menu → Extensions → Manage Extensions → Proton VPN → Details → Allow in Incognito.": [
 				"Επιτρέψτε στο Proton VPN να προστατεύει την κίνησή σας σε παράθυρα ανώνυμης περιήγησης. Ανοίξτε το μενού → Προεκτάσεις → Διαχείριση προεκτάσεων → Proton VPN → Λεπτομέρειες → Να επιτρέπεται σε κατάσταση Ανώνυμης Περιήγησης."
 			],
@@ -340,6 +391,9 @@
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
 				"Οι αναφορές σφαλμάτων μάς βοηθούν να διορθώνουμε σφάλματα, να εντοπίζουμε τείχη προστασίας και να αποφεύγουμε τα μπλοκαρίσματα VPN."
 			],
+			"Current version": [
+				"Τρέχουσα έκδοση"
+			],
 			"Decide which websites are protected by VPN.": [
 				"Αποφασίστε ποιοι ιστότοποι προστατεύονται από το VPN."
 			],
@@ -381,6 +435,9 @@
 			],
 			"Fastest free server": [
 				"Ο ταχύτερος δωρεάν διακομιστής"
+			],
+			"Fingerprint protection": [
+				"Προστασία από ψηφιακό αποτύπωμα"
 			],
 			"Follow these simple steps to get the best experience using Proton VPN": [
 				"Ακολουθήστε αυτά τα απλά βήματα για να έχετε την καλύτερη εμπειρία χρησιμοποιώντας το Proton VPN"
@@ -431,6 +488,9 @@
 			"On": [
 				"Ενεργό"
 			],
+			"Only applied while connected, real values are restored when you disconnect. Pages opened before connecting need to be reloaded.": [
+				"Εφαρμόζεται μόνο κατά τη διάρκεια της σύνδεσης, οι πραγματικές τιμές αποκαθίστανται κατά την αποσύνδεση. Οι σελίδες που ανοίχτηκαν πριν από τη σύνδεση πρέπει να φορτωθούν ξανά."
+			],
 			"Open source VPN": [
 				"VPN ανοιχτού κώδικα"
 			],
@@ -448,6 +508,12 @@
 			],
 			"Please help us spread the word with a Web Store rating.": [
 				"Παρακαλούμε βοηθήστε μας να διαδώσουμε το μήνυμα με μια αξιολόγηση στο Ηλεκτρονικό Κατάστημα."
+			],
+			"Please upgrade your browser first to enable those options (Firefox ${version} or later).": [
+				"Παρακαλούμε αναβαθμίστε πρώτα το πρόγραμμα περιήγησής σας για να ενεργοποιήσετε αυτές τις επιλογές (Firefox ${version} ή νεότερη έκδοση)."
+			],
+			"Present the main language of the VPN server country. Websites may then be displayed in that language.": [
+				"Εμφανίστε την κύρια γλώσσα της χώρας στην οποία βρίσκεται ο διακομιστής VPN. Οι ιστότοποι ενδέχεται στη συνέχεια να εμφανίζονται σε αυτή τη γλώσσα."
 			],
 			"Press <b>Next</b>, then click <b>Allow</b> on the pop-up from your browser.": [
 				"Πατήστε <b>Επόμενο</b> και στη συνέχεια, κάντε κλικ στην επιλογή <b>Να επιτρέπεται</b> στο αναδυόμενο παράθυρο από το πρόγραμμα περιήγησής σας."
@@ -476,6 +542,18 @@
 			],
 			"Remember the last countries/cities/servers I connected to and show them at the\ntop of the list.": [
 				"Θυμήσου τις τελευταίες χώρες/πόλεις/διακομιστές με τους οποίους συνδέθηκα και δείξε τους στην κορυφή της λίστας."
+			],
+			"Report a common graphics card for your operating system instead of your real one.": [
+				"Δηλώστε μια συνηθισμένη κάρτα γραφικών για το λειτουργικό σας σύστημα, αντί για την πραγματική σας."
+			],
+			"Report a common number of processor cores and amount of memory.": [
+				"Αναφέρετε έναν τυπικό αριθμό πυρήνων επεξεργαστή και ποσότητα μνήμης."
+			],
+			"Report a single, common screen (1920×1080) instead of your real resolution and number of screens.": [
+				"Δηλώστε μία ενιαία, κοινή οθόνη (1920×1080) αντί για την πραγματική σας ανάλυση και τον αριθμό των οθονών."
+			],
+			"Report the most common operating system (Windows) for your browser.": [
+				"Αναφέρετε το πιο σύνηθες λειτουργικό σύστημα (Windows) για το πρόγραμμα περιήγησής σας."
 			],
 			"Retired server": [
 				"Αποσυρμένος διακομιστής"
@@ -534,6 +612,9 @@
 			"Usage data helps us overcome VPN blocks and improve app performance.": [
 				"Τα δεδομένα χρήσης μας βοηθούν να ξεπεράσουμε τα μπλοκαρίσματα VPN και να βελτιώσουμε την απόδοση των εφαρμογών."
 			],
+			"Use the timezone of the VPN server location instead of your real one.": [
+				"Χρησιμοποιήστε τη ζώνη ώρας της τοποθεσίας του διακομιστή VPN, αντί για τη δική σας πραγματική."
+			],
 			"User": [
 				"Χρήστης"
 			],
@@ -552,14 +633,23 @@
 			"We prioritize your privacy above all. We don't track your browsing and keep no logs. To authenticate your connection, your account session ID is sent to our servers, this is required for the extension to work": [
 				"Δίνουμε προτεραιότητα στο απόρρητό σας πάνω απ' όλα. Δεν παρακολουθούμε την περιήγησή σας και δεν διατηρούμε αρχεία καταγραφής. Για τον έλεγχο ταυτότητας της σύνδεσής σας, το αναγνωριστικό περιόδου σύνδεσης του λογαριασμού σας αποστέλλεται στους διακομιστές μας, κάτι που απαιτείται για να λειτουργήσει η προέκταση."
 			],
+			"Websites can recognize your browser from a combination of small details, even behind a VPN. Make those details look like the ones of many other users.": [
+				"Οι ιστότοποι μπορούν να αναγνωρίσουν το πρόγραμμα περιήγησής σας βάσει ενός συνδυασμού μικρών λεπτομερειών, ακόμη και όταν χρησιμοποιείτε VPN. Φροντίστε ώστε αυτές οι λεπτομέρειες να μοιάζουν με εκείνες πολλών άλλων χρηστών."
+			],
 			"Websites won't load until your device is back online. This isn't caused by the VPN: your settings are kept and you'll be protected as soon as your internet connection returns.": [
 				"Οι ιστοσελίδες δε θα φορτώσουν μέχρι να ξανά συνδεθείτε στο διαδίκτυο. Αυτό δεν οφείλεται στο VPN: οι ρυθμίσεις σας διατηρούνται και θα είστε προστατευμένοι μόλις επανέλθει η σύνδεσή σας στο διαδίκτυο."
+			],
+			"While connected, blend in with the crowd: timezone, language, screen and more.": [
+				"Όταν είστε συνδεδεμένοι, εναρμονιστείτε με το πλήθος: ζώνη ώρας, γλώσσα, οθόνη και άλλα."
 			],
 			"You're offline": [
 				"Είστε εκτός σύνδεσης"
 			],
 			"You're signed in": [
 				"Είστε συνδεδεμένοι"
+			],
+			"Your IP address is hidden, but your browser can still be recognized by its timezone, language, screen and more. Blend in with the crowd?": [
+				"Η διεύθυνση IP σας είναι κρυμμένη, αλλά το πρόγραμμα περιήγησής σας μπορεί ακόμα να αναγνωριστεί από τη ζώνη ώρας, τη γλώσσα, την οθόνη και άλλα στοιχεία. Θέλετε να γίνετε ένα με το πλήθος;"
 			],
 			"Your network appears to be blocking Proton, and this extension can't bypass this block. The desktop app likely can, ${link}.": [
 				"Το δίκτυό σας φαίνεται να μπλοκάρει το Proton και αυτή η επέκταση δεν μπορεί να παρακάμψει αυτό το μπλοκάρισμα. Η εφαρμογή για υπολογιστές πιθανότατα μπορεί, ${link}."
@@ -574,6 +664,9 @@
 			],
 			"Auto connect": [
 				"Αυτόματη σύνδεση"
+			],
+			"Canvas": [
+				"Καμβάς"
 			],
 			"Cities": [
 				"Πόλεις"
@@ -599,6 +692,9 @@
 			"Exact match": [
 				"Ακριβής αντιστοιχία"
 			],
+			"Fingerprint protection": [
+				"Προστασία με δακτυλικό αποτύπωμα"
+			],
 			"Free": [
 				"Δωρεάν"
 			],
@@ -611,14 +707,26 @@
 			"Free servers (${count})": [
 				"Δωρεάν διακομιστές (${count})"
 			],
+			"Graphics card": [
+				"Κάρτα γραφικών"
+			],
+			"Hardware": [
+				"Υλισμικό"
+			],
 			"Internal servers (${count})": [
 				"Εσωτερικοί διακομιστές (${count})"
+			],
+			"Language": [
+				"Γλώσσα"
 			],
 			"Need help?": [
 				"Χρειάζεστε βοήθεια;"
 			],
 			"Notifications": [
 				"Ειδοποιήσεις"
+			],
+			"Operating system": [
+				"Λειτουργικό σύστημα"
 			],
 			"Other": [
 				"Άλλο"
@@ -629,6 +737,9 @@
 			"Protected": [
 				"Προστατευμένοι"
 			],
+			"Screen": [
+				"Οθόνη"
+			],
 			"Server": [
 				"Διακομιστής",
 				"Διακομιστές"
@@ -638,6 +749,9 @@
 			],
 			"Split tunneling": [
 				"Split tunneling"
+			],
+			"Timezone": [
+				"Ζώνη ώρας"
 			],
 			"Unprotected": [
 				"Χωρίς προστασία"

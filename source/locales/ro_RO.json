@@ -29,6 +29,9 @@
 			"Close the banner": [
 				"Închidere banner"
 			],
+			"Configure fingerprint protection": [
+				"Configurare protecție împotriva amprentării"
+			],
 			"Configure split tunneling": [
 				"Configurare divizare trafic"
 			],
@@ -104,6 +107,9 @@
 			"Select entry country with exit in ${exitCountryName}": [
 				"Selectare țară de intrare cu ieșire prin ${exitCountryName}"
 			],
+			"Set up fingerprint protection": [
+				"Setare protejare amprentă"
+			],
 			"Sign in": [
 				"Autentificare"
 			],
@@ -112,6 +118,48 @@
 			],
 			"Sign out": [
 				"Deconectare"
+			],
+			"Spoof canvas": [
+				"Simulare substrat"
+			],
+			"Spoof graphics card": [
+				"Simulare placă grafică."
+			],
+			"Spoof hardware": [
+				"Simulare hardware"
+			],
+			"Spoof language": [
+				"Simulare limbă."
+			],
+			"Spoof operating system": [
+				"Simulare sistem de operare."
+			],
+			"Spoof screen": [
+				"Simulare ecran"
+			],
+			"Spoof timezone": [
+				"Simulare fus orar"
+			],
+			"Stop spoofing canvas": [
+				"Oprire simulare substrat."
+			],
+			"Stop spoofing graphics card": [
+				"Oprire simulare placă grafică."
+			],
+			"Stop spoofing hardware": [
+				"Oprire simulare hardware."
+			],
+			"Stop spoofing language": [
+				"Oprire simulare limbă."
+			],
+			"Stop spoofing operating system": [
+				"Oprire simulare sistem de operare."
+			],
+			"Stop spoofing screen": [
+				"Oprire simulare ecran."
+			],
+			"Stop spoofing timezone": [
+				"Oprire simulare fus orar."
 			],
 			"Subscribe to connect more devices": [
 				"Abonați-vă pentru a conecta mai multe dispozitive"
@@ -268,6 +316,9 @@
 			"Access Proton VPN via this icon": [
 				"Accesați Proton VPN cu această pictogramă"
 			],
+			"Add invisible noise to images websites read from your browser, different for each site and each server, so they can't be used to follow you.": [
+				"Adaugă zgomot invizibil imaginilor pe care site-urile le citesc din navigatorul web – un zgomot diferit pentru fiecare site și fiecare server – astfel încât acestea să nu poată fi folosite pentru a vă monitoriza."
+			],
 			"Allow Proton VPN to protect your traffic in incognito windows. Open the menu → Extensions → Manage Extensions → Proton VPN → Details → Allow in Incognito.": [
 				"Permiteți ca Proton VPN să vă protejeze traficul în ferestrele incognito. Deschideți meniul → Extensii → Gestionare extensii → Proton VPN → Detalii → Permitere în ferestre private."
 			],
@@ -343,6 +394,9 @@
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
 				"Rapoartele de erori ne ajută să reparăm erorile, să detectăm paravanele de protecție și să evităm blocările VPN-ului."
 			],
+			"Current version": [
+				"Versiune curentă"
+			],
 			"Decide which websites are protected by VPN.": [
 				"Decideți site-urile web care sunt protejate de VPN."
 			],
@@ -384,6 +438,9 @@
 			],
 			"Fastest free server": [
 				"Cel mai rapid server gratuit"
+			],
+			"Fingerprint protection": [
+				"Protecție amprentă"
 			],
 			"Follow these simple steps to get the best experience using Proton VPN": [
 				"Urmați acești pași simpli pentru a avea cea mai bună experiență cu Proton VPN"
@@ -435,6 +492,9 @@
 			"On": [
 				"Activat"
 			],
+			"Only applied while connected, real values are restored when you disconnect. Pages opened before connecting need to be reloaded.": [
+				"Se aplică doar cât timp v-ați conectat; valorile reale sunt restabilite la deconectare. Paginile deschise înainte de conectare trebuie reîncărcate."
+			],
 			"Open source VPN": [
 				"VPN cu sursa publică"
 			],
@@ -452,6 +512,12 @@
 			],
 			"Please help us spread the word with a Web Store rating.": [
 				"Vă rugăm să ne ajutați să răspândim vestea prin intermediul unei evaluări în Magazinul Web."
+			],
+			"Please upgrade your browser first to enable those options (Firefox ${version} or later).": [
+				"Actualizați-vă mai întâi navigatorul web pentru a activa aceste opțiuni (Firefox ${version} sau o versiune ulterioară)."
+			],
+			"Present the main language of the VPN server country. Websites may then be displayed in that language.": [
+				"Prezentare limbă principală a țării în care se află serverul VPN. Astfel, site-urile web pot fi afișate în acea limbă."
 			],
 			"Press <b>Next</b>, then click <b>Allow</b> on the pop-up from your browser.": [
 				"Apăsați pe <b>Înainte</b>, apoi clic pe <b>Permitere</b> în fereastra flotantă din navigator."
@@ -481,6 +547,18 @@
 			],
 			"Remember the last countries/cities/servers I connected to and show them at the\ntop of the list.": [
 				"Reține ultimele țări/orașe/servere la care m-am conectat și afișează-le în partea de sus a listei."
+			],
+			"Report a common graphics card for your operating system instead of your real one.": [
+				"Raportează o placă grafică obișnuită pentru sistemul de operare, în locul celei reale."
+			],
+			"Report a common number of processor cores and amount of memory.": [
+				"Indicați un număr de nuclee de procesor și o cantitate de memorie comune."
+			],
+			"Report a single, common screen (1920×1080) instead of your real resolution and number of screens.": [
+				"Raportare un singur ecran, de tip standard (1920×1080), în locul rezoluției reale și al numărului de ecrane."
+			],
+			"Report the most common operating system (Windows) for your browser.": [
+				"Raportează cel mai frecvent sistem de operare (Windows) pentru navigatorul web."
 			],
 			"Retired server": [
 				"Server retras"
@@ -539,6 +617,9 @@
 			"Usage data helps us overcome VPN blocks and improve app performance.": [
 				"Datele de utilizare ne ajută să depășim blocările VPN-ului și să îmbunătățim performanța aplicației."
 			],
+			"Use the timezone of the VPN server location instead of your real one.": [
+				"Folosire fus orar al locului de amplasare al serverului VPN, în locul celui real."
+			],
 			"User": [
 				"Utilizator"
 			],
@@ -557,14 +638,23 @@
 			"We prioritize your privacy above all. We don't track your browsing and keep no logs. To authenticate your connection, your account session ID is sent to our servers, this is required for the extension to work": [
 				"Vă punem confidențialitatea mai presus de orice. Nu vă urmărim navigarea și nu păstrăm jurnale. Pentru autentificarea conexiunii, ID-ul de sesiune al contului este trimis serverelor noastre, acest lucru fiind necesar pentru ca extensia să funcționeze."
 			],
+			"Websites can recognize your browser from a combination of small details, even behind a VPN. Make those details look like the ones of many other users.": [
+				"Site-urile web vă pot recunoaște navigatorul web pe baza unei combinații de mici detalii, chiar și atunci când folosiți un VPN. Faceți ca acele detalii să pară identice cu cele ale multor altor utilizatori."
+			],
 			"Websites won't load until your device is back online. This isn't caused by the VPN: your settings are kept and you'll be protected as soon as your internet connection returns.": [
 				"Site-urile web nu se vor încărca până când dispozitivul nu va fi din nou online. Acest lucru nu este cauzat de VPN: setările sunt păstrate și protecția se va relua imediat ce conexiunea la internet revine."
+			],
+			"While connected, blend in with the crowd: timezone, language, screen and more.": [
+				"În timp ce v-ați conectat, integrați-vă în mulțime: fus orar, limbă, ecran și multe altele."
 			],
 			"You're offline": [
 				"Nu aveți conexiune"
 			],
 			"You're signed in": [
 				"V-ați autentificat"
+			],
+			"Your IP address is hidden, but your browser can still be recognized by its timezone, language, screen and more. Blend in with the crowd?": [
+				"Adresa IP vă este ascunsă, dar navigatorul web vă poate fi recunoscut după fusul orar, limbă, ecran și altele. Doriți să vă pierdeți în mulțime?"
 			],
 			"Your network appears to be blocking Proton, and this extension can't bypass this block. The desktop app likely can, ${link}.": [
 				"Se pare că rețeaua vă blochează accesul la Proton, iar această extensie nu poate ocoli acest blocaj. Aplicația desktop probabil o poate face, ${link}."
@@ -579,6 +669,9 @@
 			],
 			"Auto connect": [
 				"Autoconectare"
+			],
+			"Canvas": [
+				"Substrat"
 			],
 			"Cities": [
 				"Orașe"
@@ -607,6 +700,9 @@
 			"Exact match": [
 				"Potrivire exactă"
 			],
+			"Fingerprint protection": [
+				"Protecție amprentă"
+			],
 			"Free": [
 				"Gratuite"
 			],
@@ -619,14 +715,26 @@
 			"Free servers (${count})": [
 				"Servere gratuite (${count})"
 			],
+			"Graphics card": [
+				"Placa grafică"
+			],
+			"Hardware": [
+				"Hardware"
+			],
 			"Internal servers (${count})": [
 				"Servere interne (${count})"
+			],
+			"Language": [
+				"Limba"
 			],
 			"Need help?": [
 				"Doriți ajutor?"
 			],
 			"Notifications": [
 				"Notificări"
+			],
+			"Operating system": [
+				"Sistem de operare"
 			],
 			"Other": [
 				"Alt motiv"
@@ -636,6 +744,9 @@
 			],
 			"Protected": [
 				"Conexiune protejată"
+			],
+			"Screen": [
+				"Ecran"
 			],
 			"Server": [
 				"Server",
@@ -647,6 +758,9 @@
 			],
 			"Split tunneling": [
 				"Divizare trafic"
+			],
+			"Timezone": [
+				"Fus orar"
 			],
 			"Unprotected": [
 				"Conexiune neprotejată"

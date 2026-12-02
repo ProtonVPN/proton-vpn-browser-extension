@@ -6,13 +6,15 @@ import {
 	defaultStackParser,
 } from '@sentry/browser';
 import {getFullAppVersion, hostname, sentryDsn} from '../config';
+import {getBrowser} from './getBrowser';
 import type {CacheItem, CacheWrappedValue} from './storage';
-import {storage} from './storage';
+import {setStorageErrorHandler, storage} from './storage';
 import {getErrorAsString} from './getErrorMessage';
 import {milliSeconds} from './milliSeconds';
 import {unsafeRandom} from './random';
 import {CrashReports} from '../vpn/features/CrashReports';
 import type {Toggle} from '../vpn/features/Toggle';
+import {getBrowserSubType} from './getBrowserSubType';
 
 type FirstFetchParameter = Parameters<typeof fetch>[0];
 let scope: Scope | undefined = undefined;
@@ -185,6 +187,36 @@ const getSampleRate = (message: string) => {
 	return 1;
 };
 
+/** Display names for getBrowserSubType() values */
+const browserNames: Record<string, string> = {
+	brave: 'Brave',
+	vivaldi: 'Vivaldi',
+	Oculus: 'Oculus',
+};
+
+const getBrowserContext = async (): Promise<
+	{name: string; version?: string} | undefined
+> => {
+	try {
+		const subType = await getBrowserSubType();
+
+		if (!subType) {
+			return undefined;
+		}
+
+		const version = (
+			typeof navigator === 'object' ? navigator.userAgent : ''
+		).match(/Chrome\/([\d.]+)/)?.[1];
+
+		return {
+			name: browserNames[subType] ?? subType,
+			...(version ? {version} : {}),
+		};
+	} catch {
+		return undefined;
+	}
+};
+
 export const initSentry = (): Scope => {
 	if (scope) {
 		return scope;
@@ -205,6 +237,8 @@ export const initSentry = (): Scope => {
 	const client = new BrowserClient({
 		dsn: sentryDsn,
 		release: getFullAppVersion(),
+		// Must match release.dist of SentryReleaseFilesPlugin in webpack.config.ts
+		dist: getBrowser().type,
 		environment: /\.proton.me$/.test(hostname) ? 'prod' : 'test',
 		normalizeDepth: 5,
 		transport: makeProtonFetchTransport,
@@ -239,6 +273,15 @@ export const initSentry = (): Scope => {
 			}
 
 			sendings.push(now);
+
+			const browser = await getBrowserContext();
+
+			if (browser) {
+				event.contexts = {
+					...event.contexts,
+					browser: {...event.contexts?.['browser'], ...browser},
+				};
+			}
 
 			return event;
 		},
@@ -299,6 +342,10 @@ export const handleError = (
 		context ? {captureContext: context} : undefined,
 	);
 };
+
+setStorageErrorHandler((error, context) => {
+	handleError(error, undefined, context);
+});
 
 export const watchWithSentry = <T>(action: () => T): T => {
 	try {

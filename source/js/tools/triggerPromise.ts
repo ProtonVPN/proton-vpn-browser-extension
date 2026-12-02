@@ -6,9 +6,15 @@ import {handleError} from './sentry';
  */
 export const triggerPromise = (actionResult: unknown) => {
 	if (typeof (actionResult as Promise<unknown>)?.then === 'function') {
-		(actionResult as Promise<unknown>).then(() => {
-			/* noop */
-		}, handleError);
+		(actionResult as Promise<unknown>).then(
+			() => {
+				/* noop */
+			},
+			(error) =>
+				handleError(error, undefined, {
+					tags: {interactive: 'no'},
+				}),
+		);
 	}
 };
 

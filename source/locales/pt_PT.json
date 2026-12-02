@@ -113,6 +113,9 @@
 			],
 			"Connect to ${logical.Name}": [
 				"Ligar a ${logical.Name}"
+			],
+			"Connect to the fastest country": [
+				"Ligar ao país mais rápido"
 			]
 		},
 		"Action: Server-level button": {
@@ -260,7 +263,7 @@
 				"Erro"
 			],
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
-				"Os relatórios de erros ajudam-nos a corrigir os problemas, a detetar firewalls e a evitar bloqueios de VPN."
+				"Os relatórios de crache ajudam-nos a corrigir erros, a detetar firewalls e a evitar bloqueios de VPN."
 			],
 			"Disconnected": [
 				"Desligado"
@@ -303,6 +306,9 @@
 			],
 			"Help us fight censorship": [
 				"Ajude-nos a combater a censura"
+			],
+			"Help us improve Proton VPN": [
+				"Ajude-nos a melhor Proton VPN"
 			],
 			"High performance Swiss VPN that protects your privacy. Maximum security, more than ${count} server and no restrictions.": [
 				"VPN suíço de alto desempenho que protege a sua privacidade. Segurança máxima, mais de ${count} servidor e sem restrições.",
@@ -530,6 +536,9 @@
 			],
 			"Proton VPN for Vivaldi": [
 				"Proton VPN para o Vivaldi"
+			],
+			"Random server": [
+				"Servidor aleatório"
 			],
 			"Recents": [
 				"Recentes"

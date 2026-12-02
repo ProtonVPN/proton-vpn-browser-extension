@@ -1,7 +1,7 @@
 {
 	"name": "proton-vpn-browser-extension",
 	"private": true,
-	"packageManager": "pnpm@12.21.0",
+	"packageManager": "pnpm@12.25.1",
 	"scripts": {
 		"check": "ts-node test/check.ts",
 		"lint": "eslint . && run-p lint:*",

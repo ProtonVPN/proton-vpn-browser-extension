@@ -29,6 +29,9 @@
 			"Close the banner": [
 				"Fermer la bannière"
 			],
+			"Configure fingerprint protection": [
+				"Configurer la protection par empreinte"
+			],
 			"Configure split tunneling": [
 				"Configurer le split tunneling"
 			],
@@ -104,6 +107,9 @@
 			"Select entry country with exit in ${exitCountryName}": [
 				"Sélectionner un pays d'entrée avec une sortie vers le pays ${exitCountryName}"
 			],
+			"Set up fingerprint protection": [
+				"Configurer la protection par empreinte"
+			],
 			"Sign in": [
 				"Se connecter"
 			],
@@ -112,6 +118,48 @@
 			],
 			"Sign out": [
 				"Se déconnecter"
+			],
+			"Spoof canvas": [
+				"Dissimuler la toile"
+			],
+			"Spoof graphics card": [
+				"Dissimuler la carte graphique"
+			],
+			"Spoof hardware": [
+				"Dissimuler le matériel"
+			],
+			"Spoof language": [
+				"Dissimuler la langue"
+			],
+			"Spoof operating system": [
+				"Dissimuler le système d’exploitation"
+			],
+			"Spoof screen": [
+				"Dissimuler l'écran"
+			],
+			"Spoof timezone": [
+				"Dissimuler le fuseau horaire"
+			],
+			"Stop spoofing canvas": [
+				"Mettre fin à la dissimulation de toile"
+			],
+			"Stop spoofing graphics card": [
+				"Mettre fin à la dissimulation de la carte graphique"
+			],
+			"Stop spoofing hardware": [
+				"Mettre fin à la dissimulation du matériel"
+			],
+			"Stop spoofing language": [
+				"Mettre fin à la dissimulation de la langue"
+			],
+			"Stop spoofing operating system": [
+				"Mettre fin à la dissimulation du système d’exploitation"
+			],
+			"Stop spoofing screen": [
+				"Mettre fin à la dissimulation de l'écran"
+			],
+			"Stop spoofing timezone": [
+				"Mettre fin à la dissimulation du fuseau horaire"
 			],
 			"Subscribe to connect more devices": [
 				"Abonnez-vous pour connecter plus d'appareils"
@@ -197,6 +245,9 @@
 			"Disconnection detected: another extension took control over the proxy parameters. Proton VPN will reconnect automatically once the other VPN or proxy extension is disabled.": [
 				"Nous avons détecté une déconnexion : une autre extension a outrepassé les paramètres du proxy. Proton VPN se reconnectera automatiquement une fois ce VPN ou cette extension de proxy désactivés."
 			],
+			"Disconnection detected: proxy parameters have been locked by your browser configuration or your organization": [
+				"Déconnexion détectée : les paramètres de proxy ont été verrouillés par la configuration de votre navigateur ou votre organisation."
+			],
 			"Network error.": [
 				"Erreur réseau."
 			],
@@ -223,6 +274,12 @@
 			],
 			"Something went wrong. If the problem persists, please try to re-install the extension": [
 				"Une erreur s'est produite. Si le problème persiste, nous vous invitons à essayer de réinstaller l'extension."
+			],
+			"Unable to connect as another extension controls the proxy parameters, disable other VPN or proxy extensions and retry": [
+				"Nous n'avons pas pu vous connecter car une autre extension gère les paramètres du proxy. Désactivez les autres extensions VPN ou proxy, puis réessayez."
+			],
+			"Unable to connect as the proxy parameters are locked by your browser configuration or your organization": [
+				"Nous n'avons pas pu vous connecter car les paramètres de proxy ont été verrouillés par la configuration de votre navigateur ou votre organisation."
 			],
 			"Unable to find appropriate server, try to logout and login again if it persists.": [
 				"Le serveur approprié n'a pas pu être trouvé. Si le problème persiste, déconnectez et reconnectez-vous."
@@ -255,6 +312,15 @@
 			],
 			"Access Proton VPN via this icon": [
 				"Accédez à Proton VPN via cette icône"
+			],
+			"Add invisible noise to images websites read from your browser, different for each site and each server, so they can't be used to follow you.": [
+				"Ajoutez du bruit invisible aux images des sites web que vous consultez depuis votre navigateur, différent pour chaque site et chaque serveur, afin qu'elles ne puissent pas être utilisées pour vous suivre."
+			],
+			"Allow Proton VPN to protect your traffic in incognito windows. Open the menu → Extensions → Manage Extensions → Proton VPN → Details → Allow in Incognito.": [
+				"Autorisez Proton VPN à protéger votre trafic dans les fenêtres de navigation privée. Ouvrez le menu → Extensions → Gérer les extensions → Proton VPN → Détails → Autoriser en mode de navigation privée."
+			],
+			"Allow Proton VPN to protect your traffic in private windows. Open the menu → Add-ons and themes → Proton VPN → Details → Run in Private Windows: Allow.": [
+				"Autorisez Proton VPN à protéger votre trafic dans les fenêtres privées. Ouvrez le menu → Modules complémentaires et thèmes → Proton VPN → Détails → Exécuter dans des fenêtres privées : Autoriser."
 			],
 			"Allow VPN permissions": [
 				"Accorder les autorisations VPN"
@@ -325,6 +391,9 @@
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
 				"Les rapports de plantage nous aident à corriger les bugs, à détecter les pare-feux et à éviter les blocages du VPN."
 			],
+			"Current version": [
+				"Version actuelle"
+			],
 			"Decide which websites are protected by VPN.": [
 				"Choisissez quels sites internet sont protégés par le VPN."
 			],
@@ -346,6 +415,9 @@
 			"Disconnected, settings were overridden to ${newProxyName}": [
 				"Vous avez été déconnecté. Les paramètres ont été remplacés par ${newProxyName}."
 			],
+			"Disconnection detected: the proxy parameters were locked by your browser configuration or your organization": [
+				"Déconnexion détectée : les paramètres de proxy ont été verrouillés par la configuration de votre navigateur ou votre organisation."
+			],
 			"Emit system notifications on connection and disconnection events.": [
 				"Envoyer des notifications système pour les connexions et déconnexions."
 			],
@@ -363,6 +435,9 @@
 			],
 			"Fastest free server": [
 				"Serveur gratuit le plus rapide"
+			],
+			"Fingerprint protection": [
+				"Protection de l'empreinte"
 			],
 			"Follow these simple steps to get the best experience using Proton VPN": [
 				"Suivez ces quelques étapes pour profiter au maximum de Proton VPN."
@@ -413,8 +488,14 @@
 			"On": [
 				"Activé"
 			],
+			"Only applied while connected, real values are restored when you disconnect. Pages opened before connecting need to be reloaded.": [
+				"Ces modifications ne sont appliquées que lorsque la connexion est établie. Les valeurs réelles sont restaurées lorsque vous vous déconnectez. Les pages ouvertes avant la connexion doivent être rechargées."
+			],
 			"Open source VPN": [
 				"VPN open source"
+			],
+			"Open the Details tab above": [
+				"Ouvrir l'onglet Détails ci-dessus"
 			],
 			"Open the Extensions menu": [
 				"Ouvrez le menu des extensions"
@@ -427,6 +508,12 @@
 			],
 			"Please help us spread the word with a Web Store rating.": [
 				"Aidez-nous à faire passer le mot en l'évaluant sur le Web Store."
+			],
+			"Please upgrade your browser first to enable those options (Firefox ${version} or later).": [
+				"Veuillez d'abord mettre à jour votre navigateur pour activer ces options (Firefox ${version} ou version ultérieure)."
+			],
+			"Present the main language of the VPN server country. Websites may then be displayed in that language.": [
+				"Indiquez la langue principale du pays du serveur VPN. Les sites web pourront alors s'afficher dans cette langue."
 			],
 			"Press <b>Next</b>, then click <b>Allow</b> on the pop-up from your browser.": [
 				"Cliquez sur <b>Suivant</b>, puis sur <b>Autoriser</b> dans la fenêtre pop-up de votre navigateur."
@@ -455,6 +542,18 @@
 			],
 			"Remember the last countries/cities/servers I connected to and show them at the\ntop of the list.": [
 				"Mémoriser les derniers pays/villes/serveurs auxquels je me suis connecté et les afficher en\nhaut de la liste."
+			],
+			"Report a common graphics card for your operating system instead of your real one.": [
+				"Indiquez une carte graphique courante pour votre système d'exploitation à la place de votre vraie carte."
+			],
+			"Report a common number of processor cores and amount of memory.": [
+				"Indiquez un nombre courant de cœurs de calcul et de quantité de mémoire."
+			],
+			"Report a single, common screen (1920×1080) instead of your real resolution and number of screens.": [
+				"Indiquez une seule taille d'écran courante (1920×1080) au lieu de votre résolution réelle et du nombre d'écrans."
+			],
+			"Report the most common operating system (Windows) for your browser.": [
+				"Indiquez que vous utilisez le système d'exploitation le plus courant (Windows) dans votre navigateur."
 			],
 			"Retired server": [
 				"Serveur hors service"
@@ -498,14 +597,23 @@
 			"To get started, you’ll need to enable VPN permissions on your browser.": [
 				"Pour commencer, vous devez donner à votre navigateur les autorisations nécessaires pour le VPN."
 			],
+			"To protect traffic in private windows too:": [
+				"Pour protéger également le trafic dans les fenêtres privées :"
+			],
 			"Tor servers such as ${logical.Name} are not currently supported in the browser extension": [
 				"Les serveurs Tor tels que ${logical.Name} ne sont actuellement pas pris en charge dans l'extension du navigateur."
+			],
+			"Under Run in Private Windows, select Allow": [
+				"Dans la section Exécuter dans des fenêtres privées, sélectionnez Autoriser"
 			],
 			"Upgrade": [
 				"Améliorer votre abonnement"
 			],
 			"Usage data helps us overcome VPN blocks and improve app performance.": [
 				"Les données d'utilisation nous aident à contourner les blocages VPN et à améliorer les performances de l'application."
+			],
+			"Use the timezone of the VPN server location instead of your real one.": [
+				"Utilisez le fuseau horaire de l'emplacement du serveur VPN à la place du vôtre."
 			],
 			"User": [
 				"Utilisateur"
@@ -525,14 +633,23 @@
 			"We prioritize your privacy above all. We don't track your browsing and keep no logs. To authenticate your connection, your account session ID is sent to our servers, this is required for the extension to work": [
 				"Nous accordons la priorité absolue à la protection de votre vie privée. Nous ne suivons pas votre navigation et ne conservons aucun journal. Pour authentifier votre connexion, l'identifiant de session de votre compte est envoyé à nos serveurs. Cette opération est nécessaire au bon fonctionnement de l'extension."
 			],
+			"Websites can recognize your browser from a combination of small details, even behind a VPN. Make those details look like the ones of many other users.": [
+				"Les sites web peuvent identifier votre navigateur grâce à une combinaison de petits détails, même derrière un VPN. Faites en sorte que ces détails ressemblent à ceux de nombreux autres utilisateurs."
+			],
 			"Websites won't load until your device is back online. This isn't caused by the VPN: your settings are kept and you'll be protected as soon as your internet connection returns.": [
 				"Les sites internet ne chargeront pas tant que votre appareil ne sera pas en ligne. Cela n'est pas dû au VPN : vos paramètres sont conservés et vous serez protégé dès que votre connexion internet sera de nouveau active."
+			],
+			"While connected, blend in with the crowd: timezone, language, screen and more.": [
+				"Lorsque la connexion est active, dissimulez-vous dans la masse : fuseau horaire, langue, écran et plus encore."
 			],
 			"You're offline": [
 				"Vous êtes hors ligne."
 			],
 			"You're signed in": [
 				"Vous êtes connecté"
+			],
+			"Your IP address is hidden, but your browser can still be recognized by its timezone, language, screen and more. Blend in with the crowd?": [
+				"Votre adresse IP est masquée, mais votre navigateur peut tout de même être identifié grâce à son fuseau horaire, sa langue, son écran et plus encore. Souhaitez-vous vous dissimuler dans la masse ?"
 			],
 			"Your network appears to be blocking Proton, and this extension can't bypass this block. The desktop app likely can, ${link}.": [
 				"Votre réseau semble bloquer Proton, et cette extension ne peut pas contourner ce blocage. L'application de bureau devrait toutefois y parvenir, ${link}."
@@ -547,6 +664,9 @@
 			],
 			"Auto connect": [
 				"Connexion automatique"
+			],
+			"Canvas": [
+				"Toile"
 			],
 			"Cities": [
 				"Villes"
@@ -572,6 +692,9 @@
 			"Exact match": [
 				"Correspondance exacte"
 			],
+			"Fingerprint protection": [
+				"Protection de l'empreinte"
+			],
 			"Free": [
 				"Free"
 			],
@@ -584,14 +707,26 @@
 			"Free servers (${count})": [
 				"Serveurs Free (${count})"
 			],
+			"Graphics card": [
+				"Carte graphique"
+			],
+			"Hardware": [
+				"Matériel"
+			],
 			"Internal servers (${count})": [
 				"Serveurs internes (${count})"
+			],
+			"Language": [
+				"Langue"
 			],
 			"Need help?": [
 				"Besoin d'aide ?"
 			],
 			"Notifications": [
 				"Notifications"
+			],
+			"Operating system": [
+				"Système d'exploitation"
 			],
 			"Other": [
 				"Autre"
@@ -602,6 +737,9 @@
 			"Protected": [
 				"Protégé"
 			],
+			"Screen": [
+				"Écran"
+			],
 			"Server": [
 				"Serveur",
 				"Serveurs"
@@ -611,6 +749,9 @@
 			],
 			"Split tunneling": [
 				"Split tunneling"
+			],
+			"Timezone": [
+				"Fuseau horaire"
 			],
 			"Unprotected": [
 				"Non protégé"

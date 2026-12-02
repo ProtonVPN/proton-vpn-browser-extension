@@ -1,6 +1,7 @@
 import {TransactionError} from './TransactionError';
 import {delay} from './delay';
 import {unsafeRandom} from './random';
+import {milliSeconds} from './milliSeconds';
 
 /** Browser Storage API https://developer.chrome.com/docs/extensions/reference/api/storage */
 export enum Storage {
@@ -26,6 +27,43 @@ const defaultStorage = Storage.LOCAL;
 export const sessionDataStorageType = defaultStorage;
 
 export const storagePrefix = 'bex-';
+
+export type StorageErrorContext = {tags: Record<string, string>};
+
+export type StorageErrorHandler = (
+	error: unknown,
+	context: StorageErrorContext,
+) => void;
+
+/** Max errors kept while no handler is registered yet */
+const maxPendingStorageErrors = 10;
+
+let storageErrorHandler: StorageErrorHandler | undefined;
+const pendingStorageErrors: [unknown, StorageErrorContext][] = [];
+
+export const setStorageErrorHandler = (
+	handler: StorageErrorHandler | undefined,
+) => {
+	storageErrorHandler = handler;
+
+	if (handler) {
+		pendingStorageErrors
+			.splice(0, pendingStorageErrors.length)
+			.forEach(([error, context]) => handler(error, context));
+	}
+};
+
+const reportStorageError = (error: unknown, context: StorageErrorContext) => {
+	if (storageErrorHandler) {
+		storageErrorHandler(error, context);
+
+		return;
+	}
+
+	if (pendingStorageErrors.length < maxPendingStorageErrors) {
+		pendingStorageErrors.push([error, context]);
+	}
+};
 
 const getFallbackStorage = (storage: Storage) =>
 	storage === Storage.SESSION ? sessionStorage : localStorage;
@@ -98,6 +136,8 @@ export const storage = {
 
 			return defaultValue;
 		} catch (firstError) {
+			reportStorageError(firstError, {tags: {storageKey: key}});
+
 			try {
 				const fallbackStorage = getFallbackStorage(storage);
 
@@ -127,6 +167,8 @@ export const storage = {
 		try {
 			await chrome.storage[storage].set({[prefixedKey]: value});
 		} catch (firstError) {
+			reportStorageError(firstError, {tags: {storageKey: key}});
+
 			const rawItem = JSON.stringify(value);
 
 			try {
@@ -147,6 +189,8 @@ export const storage = {
 		try {
 			await chrome.storage[storage].remove(prefixedKey);
 		} catch (firstError) {
+			reportStorageError(firstError, {tags: {storageKey: key}});
+
 			try {
 				getFallbackStorage(storage).removeItem(prefixedKey);
 			} catch {
@@ -166,10 +210,21 @@ export const storage = {
 		key: string,
 		storage: Storage = defaultStorage,
 		valueKey: string = 'value',
+		/** Max time a transaction waits in queue while another one is running on the same item */
+		transactionTimeout = milliSeconds.fromSeconds(2),
 	) {
 		// eslint-disable-next-line @typescript-eslint/no-this-alias
 		const self = this;
 		let transactionStart: number | undefined = undefined;
+		const nextTransactions: {
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			callback: (value: any) => any;
+			defaultValue: unknown;
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			resolve: (value: any) => void;
+			reject: (error: unknown) => void;
+			timeout: ReturnType<typeof setTimeout>;
+		}[] = [];
 
 		return {
 			key,
@@ -205,7 +260,9 @@ export const storage = {
 					const value = await self.getItem<T>(key, defaultValue, storage);
 
 					return typeof value === 'object' ? value : {};
-				} catch {
+				} catch (e) {
+					reportStorageError(e, {tags: {storageKey: key}});
+
 					return {};
 				}
 			},
@@ -228,9 +285,30 @@ export const storage = {
 			async transaction<D extends T | undefined = T | undefined>(
 				callback: (value: T | D) => T | D | undefined,
 				defaultValue: D = undefined as D,
+				timeout = transactionTimeout,
 			): Promise<void> {
 				if (transactionStart) {
-					throw new TransactionError();
+					if (timeout < 1) {
+						throw new TransactionError(key);
+					}
+
+					return new Promise((resolve, reject) => {
+						const transaction = {
+							callback,
+							defaultValue,
+							resolve,
+							reject,
+							timeout: setTimeout(() => {
+								const index = nextTransactions.indexOf(transaction);
+
+								if (index !== -1) {
+									nextTransactions.splice(index, 1);
+									reject(new TransactionError(key, timeout));
+								}
+							}, timeout),
+						};
+						nextTransactions.push(transaction);
+					});
 				}
 
 				transactionStart = Date.now();
@@ -244,6 +322,18 @@ export const storage = {
 						: self.setItem(key, result, storage));
 				} finally {
 					transactionStart = undefined;
+					// If more than one, it will be handled by the inner finally (recursive .transaction())
+					const nextTransaction = nextTransactions.shift();
+
+					if (nextTransaction) {
+						clearTimeout(nextTransaction.timeout);
+						const {resolve, reject} = nextTransaction;
+						this.transaction(
+							nextTransaction.callback,
+							nextTransaction.defaultValue,
+							0,
+						).then(resolve, reject);
+					}
 				}
 			},
 			async transactionValue<
@@ -251,6 +341,7 @@ export const storage = {
 			>(
 				callback: (value: CacheValue<T> | D) => CacheValue<T> | D | undefined,
 				defaultValue: D = undefined as D,
+				timeout = transactionTimeout,
 			): Promise<void> {
 				return this.transaction(
 					(cache) => {
@@ -272,6 +363,7 @@ export const storage = {
 								[valueKey]: defaultValue,
 								time: Date.now(),
 							} as T),
+					timeout,
 				);
 			},
 		};

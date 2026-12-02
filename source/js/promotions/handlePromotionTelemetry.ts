@@ -1,13 +1,8 @@
 'use background';
-import {openTab} from '../tools/openTab';
-import {catchPromise} from '../tools/triggerPromise';
 import {Event} from '../tools/telemetry';
 import {recordUpsellEvent} from './recordUpsellEvent';
 import {hasTrackedPromotion, addTrackedPromotion} from './promotionState';
-import type {
-	OpenPromotionData,
-	PromotionDisplayData,
-} from './promotionTelemetry';
+import type {PromotionDisplayData} from './promotionTelemetry';
 
 // Display of the same promotion can be reported again while the storage is being read
 const pendingDisplays = new Set<string>();
@@ -39,19 +34,4 @@ export const handlePromotionDisplay = async ({
 	} finally {
 		pendingDisplays.delete(id);
 	}
-};
-
-export const handleOpenPromotion = ({
-	url,
-	notification,
-	surface,
-	vpnStatus,
-}: OpenPromotionData) => {
-	recordUpsellEvent(
-		Event.UPSELL_UPGRADE_ATTEMPT,
-		notification,
-		surface,
-		vpnStatus,
-	);
-	catchPromise(openTab(url));
 };
