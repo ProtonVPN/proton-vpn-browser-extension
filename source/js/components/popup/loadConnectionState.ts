@@ -4,6 +4,7 @@ import {getInfoFromBackground} from '../../tools/getInfoFromBackground';
 import {BackgroundData} from '../../messaging/MessageType';
 import {milliSeconds} from '../../tools/milliSeconds';
 import {warn} from '../../log/log';
+import {deserializeError} from '../../messaging/errorSerialization';
 import type {
 	ConnectionState,
 	ErrorDump,
@@ -21,11 +22,19 @@ export type PopupConnectionState = {
 
 export const loadConnectionState = async (): Promise<PopupConnectionState> => {
 	try {
-		return await timeoutAfter(
+		const state: PopupConnectionState = await timeoutAfter(
 			getInfoFromBackground(BackgroundData.STATE),
 			milliSeconds.fromSeconds(5),
 			'Unable to load state',
 		);
+
+		// Serialized by the background, see BackgroundData.STATE in messaging.ts
+		return state?.error
+			? {
+					...state,
+					error: deserializeError(state.error) as PopupConnectionState['error'],
+				}
+			: state;
 	} catch (error) {
 		warn(error, new Error().stack);
 

@@ -8,8 +8,7 @@ import {
 } from '../state';
 import {milliSeconds} from '../tools/milliSeconds';
 import {debug as debug_, bind} from '../log/log';
-import {broadcastMessage} from '../tools/broadcastMessage';
-import type {ApiError} from '../api/ApiError';
+import {notifyStateChange} from '../tools/notifyStateChange';
 import {updateLocation} from './updateLocation';
 import {updateLogicalLoad} from './updateLogicalLoad';
 import {recoverState} from './recoverState';
@@ -33,10 +32,9 @@ export const initState = async () => {
 			try {
 				await recoverState(server);
 			} catch (e) {
-				broadcastMessage('changeState', {
-					state: 'disconnected',
+				notifyStateChange('disconnected', {
 					server: undefined,
-					error: e as ApiError,
+					error: e,
 				});
 			}
 		}

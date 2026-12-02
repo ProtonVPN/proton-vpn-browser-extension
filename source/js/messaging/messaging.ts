@@ -1,5 +1,6 @@
 'use background';
 import {isObject} from '../tools/isObject';
+import {serializeError} from './errorSerialization';
 import {getRegisteredLocaleFromUser} from '../account/user/getRegisteredLocaleFromUser';
 import {readSession} from '../account/readSession';
 import {getFreshUser} from '../account/user/getUser';
@@ -129,8 +130,15 @@ export const routeMessage = async <T extends BackgroundMessage>(message: {
 			await createSession();
 			break;
 
-		case BackgroundData.STATE:
-			return getCurrentState().data;
+		case BackgroundData.STATE: {
+			const stateData = getCurrentState().data;
+
+			// Messaging loses error details (message in Chrome, own properties
+			// in Firefox), see deserializeError() in loadConnectionState()
+			return stateData.error
+				? {...stateData, error: serializeError(stateData.error)}
+				: stateData;
+		}
 
 		case StateChange.DISCONNECT:
 			disconnect();

@@ -26,6 +26,12 @@ export const attachPopupListener = (body: HTMLElement, target: Window) => {
 		false,
 	);
 
-	target.addEventListener('unhandledrejection', handleError);
-	target.addEventListener('error', handleError);
+	// Report the error itself, not the event which has no message
+	// (would be reported as the translated "Something went wrong" fallback)
+	target.addEventListener('unhandledrejection', (event) => {
+		handleError(event.reason);
+	});
+	target.addEventListener('error', (event) => {
+		handleError(event.error ?? event.message);
+	});
 };

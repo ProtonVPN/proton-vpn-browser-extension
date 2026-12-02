@@ -1,6 +1,7 @@
 import {incompatibleSoftware} from '../config';
 import {c} from '../tools/translate';
 import {handleError} from '../tools/sentry';
+import {withReportMessage} from '../tools/reportMessage';
 
 const startLikeHtml = (text: string) => /^\s*</.test(text);
 
@@ -18,9 +19,13 @@ const getBlockingSoftwareErrorFromResponse = (text: string) => {
 	const blockingSoftware = guessBlockerFromHtml(text);
 
 	if (blockingSoftware) {
-		return new Error(
-			c('Info')
-				.t`VPN blocked by external software: ${blockingSoftware}.\n\nSome tools, like anti-viruses or proxies, can interfere with Proton VPN. You can try disabling it to confirm.`,
+		return withReportMessage(
+			new Error(
+				c('Info')
+					.t`VPN blocked by external software: ${blockingSoftware}.\n\nSome tools, like anti-viruses or proxies, can interfere with Proton VPN. You can try disabling it to confirm.`,
+			),
+			'VPN blocked by external software',
+			{blockingSoftware},
 		);
 	}
 
@@ -32,9 +37,13 @@ const getBlockingSoftwareErrorFromResponse = (text: string) => {
 				.replace(/src=["']data:[^"']+["']/gi, ''),
 	);
 
-	return new Error(
-		c('Info')
-			.t`VPN blocked by external software.\n\nSome tools, like anti-viruses or proxies, can interfere with Proton VPN. Disable them and retry.`,
+	return withReportMessage(
+		new Error(
+			c('Info')
+				.t`VPN blocked by external software.\n\nSome tools, like anti-viruses or proxies, can interfere with Proton VPN. Disable them and retry.`,
+		),
+		'VPN blocked by external software',
+		{blockingSoftware: 'unknown'},
 	);
 };
 

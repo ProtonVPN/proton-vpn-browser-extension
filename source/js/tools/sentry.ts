@@ -9,7 +9,15 @@ import {getFullAppVersion, hostname, sentryDsn} from '../config';
 import {getBrowser} from './getBrowser';
 import type {CacheItem, CacheWrappedValue} from './storage';
 import {setStorageErrorHandler, storage} from './storage';
-import {getErrorAsString} from './getErrorMessage';
+import {
+	getReportMessage,
+	getReportTags,
+	isReported,
+	markAsReported,
+} from './reportMessage';
+import {isObject} from './isObject';
+import {isInBackground} from '../context/isInBackground';
+import type {ApiError} from '../api/ApiError';
 import {milliSeconds} from './milliSeconds';
 import {unsafeRandom} from './random';
 import {CrashReports} from '../vpn/features/CrashReports';
@@ -147,10 +155,25 @@ const makeProtonFetchTransport = (
 
 const getErrorReport = (error: unknown, message: string): Error => {
 	if (error instanceof Error) {
-		return error;
+		if (error.message === message) {
+			return error;
+		}
+
+		// Report the untranslated message, keeping the original stack trace
+		const report = new Error(
+			message,
+			error.cause === undefined ? undefined : {cause: error.cause},
+		);
+		report.name = error.name;
+
+		if (error.stack) {
+			report.stack = error.stack.replace(error.message, () => message);
+		}
+
+		return report;
 	}
 
-	return Object.assign(new Error(message), {previous: error});
+	return new Error(message, {cause: error});
 };
 
 const lastReport: Record<string, number> = {};
@@ -215,6 +238,20 @@ const getBrowserContext = async (): Promise<
 	} catch {
 		return undefined;
 	}
+};
+
+/** "background", or the page name: "popup", "options", "onboarding"... */
+export const getExtensionContext = (): string => {
+	if (isInBackground()) {
+		return 'background';
+	}
+
+	return (
+		window.location.pathname
+			.split('/')
+			.pop()
+			?.replace(/\.html$/, '') || 'unknown'
+	);
 };
 
 export const initSentry = (): Scope => {
@@ -289,10 +326,29 @@ export const initSentry = (): Scope => {
 
 	scope = new Scope();
 	scope.setClient(client);
+	// Errors thrown in the background are often reported from the popup
+	scope.setTag('extensionContext', getExtensionContext());
 
 	client.init();
 
 	return scope;
+};
+
+/**
+ * API code and HTTP status as tags, so they can be filtered (e.g. all 5xx)
+ * while the title only allows full-text search
+ */
+const getApiTags = (error: unknown): Record<string, string> => {
+	if (!isObject(error)) {
+		return {};
+	}
+
+	const {Code, httpStatus} = error as Partial<ApiError>;
+
+	return {
+		...(typeof Code === 'number' ? {apiCode: `${Code}`} : {}),
+		...(typeof httpStatus === 'number' ? {httpStatus: `${httpStatus}`} : {}),
+	};
 };
 
 /** Data attached to the Sentry event, never put personal data or secrets in it */
@@ -308,15 +364,21 @@ export const handleError = (
 ) => {
 	if (
 		!error ||
+		// Already handled, e.g. by the background before sending it to the popup
+		isReported(error) ||
 		(typeof sampleRate !== 'undefined' && unsafeRandom() >= sampleRate)
 	) {
 		return;
 	}
 
+	markAsReported(error);
+
 	const code =
 		typeof error === 'object' && 'Code' in error ? error.Code : undefined;
 
+	// Expected business errors (plan restrictions), not bugs
 	switch (code) {
+		case 86151: // Upsell: browser extension not in the user plan
 		case 86110:
 		case 86111:
 		case 86112:
@@ -327,19 +389,34 @@ export const handleError = (
 			return;
 	}
 
-	const message = getErrorAsString(error);
+	// Never the translated message, so the same error is identified (grouping,
+	// sample rate, de-duplication) the same way whatever the user language
+	const message = getReportMessage(error);
+	const errorTags = {...getApiTags(error), ...getReportTags(error)};
+	const reportTags = Object.keys(errorTags).length ? errorTags : undefined;
+	const route = reportTags?.['route'];
+	const reportKey = route ? `${message} ${route}` : message;
 
 	const now = Date.now();
 
-	if (now - (lastReport?.[message] || 0) < milliSeconds.fromMinutes(5)) {
+	if (now - (lastReport?.[reportKey] || 0) < milliSeconds.fromMinutes(5)) {
 		return;
 	}
 
-	lastReport[message] = now;
+	lastReport[reportKey] = now;
+
+	const captureContext = reportTags
+		? {
+				...context,
+				tags: {...reportTags, ...context?.tags},
+				// Same error on different API routes = distinct Sentry issues
+				...(route ? {fingerprint: ['{{ default }}', route]} : {}),
+			}
+		: context;
 
 	initSentry().captureException(
 		getErrorReport(error, message),
-		context ? {captureContext: context} : undefined,
+		captureContext ? {captureContext} : undefined,
 	);
 };
 

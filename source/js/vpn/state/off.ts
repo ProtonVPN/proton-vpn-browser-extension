@@ -72,13 +72,7 @@ export const offState = defineState({
 		const error = config?.data?.error;
 
 		if (error) {
-			current().data.error =
-				error instanceof Error
-					? {
-							message: error.message,
-							stack: error.stack,
-						}
-					: error;
+			current().data.error = error;
 		}
 
 		notifyStateChange('disconnected', {error});

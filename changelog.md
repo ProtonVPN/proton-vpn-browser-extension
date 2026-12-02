@@ -1,3 +1,11 @@
+# 1.3.13
+
+- Improved reconnection times following a connection failure
+- Fixed an issue on Firefox where error messages weren’t displayed in the popup
+- Prevented connection status checks from accumulating after repeated connection attempts
+- Resolved translation failures affecting some languages
+- Improved error tracing to make issues easier to diagnose
+
 # 1.3.12
 
 - Fix rounding issue in the cooldown counter

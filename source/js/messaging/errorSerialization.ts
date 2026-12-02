@@ -1,5 +1,11 @@
 import {isObject} from '../tools/isObject';
 import {RefreshTokenError} from '../account/RefreshTokenError';
+import {
+	getReportTags,
+	markAsReported,
+	type WithReportMessage,
+	withReportMessage,
+} from '../tools/reportMessage';
 
 /**
  * Errors sent via runtime messaging are copied with JSON in Chrome (an Error
@@ -48,10 +54,18 @@ const toPlainObject = (value: object): Record<string, unknown> => {
 
 export const serializeError = (error: unknown): unknown => {
 	if (error instanceof RefreshTokenError) {
+		const {reported, reportMessage} = error as Partial<
+			WithReportMessage & {reported?: boolean}
+		>;
+		const reportTags = getReportTags(error);
+
 		return {
 			[errorTypeKey]: 'RefreshTokenError' satisfies SerializedErrorType,
 			message: error.message,
 			logout: error.logout,
+			...(typeof reportMessage === 'string' ? {reportMessage} : {}),
+			...(reportTags ? {reportTags} : {}),
+			...(reported ? {reported} : {}),
 		};
 	}
 
@@ -91,11 +105,24 @@ export const deserializeError = (error: unknown): unknown => {
 	>;
 
 	switch (type as SerializedErrorType | undefined) {
-		case 'RefreshTokenError':
-			return new RefreshTokenError(
+		case 'RefreshTokenError': {
+			const refreshTokenError = new RefreshTokenError(
 				properties['message'] as string | undefined,
 				properties['logout'] as boolean | undefined,
 			);
+			const reportMessage = properties['reportMessage'];
+			const result =
+				typeof reportMessage === 'string'
+					? withReportMessage(
+							refreshTokenError,
+							reportMessage,
+							getReportTags(properties),
+						)
+					: refreshTokenError;
+
+			// Already reported by the background, see serializeError()
+			return properties['reported'] === true ? markAsReported(result) : result;
+		}
 
 		case 'Error': {
 			const ErrorClass = errorConstructors[`${properties['name']}`] ?? Error;

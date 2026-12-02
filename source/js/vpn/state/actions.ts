@@ -28,6 +28,7 @@ import {connectedServer} from '../connectedServer';
 import {bind, info as info_} from '../../log/log';
 import {setReviewInfoStateOnFailedConnection} from '../reviewInfo';
 import {toProxyServer} from '../toProxyServer';
+import {handleError} from '../../tools/sentry';
 import {getAutoConnectTarget} from '../getAutoConnectTarget';
 import {
 	cancelProxyTakeoverReconnection,
@@ -105,6 +106,10 @@ export function disconnect(error?: ApiError | Error | ErrorDump | undefined) {
 			[cancelProxyTakeoverReconnection, c('Info').t`Disconnected`];
 
 	disconnectionHook();
+
+	if (error) {
+		handleError(error, undefined, {tags: {disconnection: 'error'}});
+	}
 
 	emitNotification('connected-server', disconnectionMessage);
 

@@ -47,6 +47,13 @@ export const getConnectionStatusRefresher = (
 	let connectionAttemptTime = 0;
 	let connectingChecker: ReturnType<typeof setInterval> | undefined = undefined;
 
+	const stopConnectingChecker = () => {
+		if (connectingChecker) {
+			clearInterval(connectingChecker);
+			connectingChecker = undefined;
+		}
+	};
+
 	return (server?: ServerSummary, connecting = false) => {
 		if (!server) {
 			server = connectionState?.server;
@@ -102,6 +109,7 @@ export const getConnectionStatusRefresher = (
 
 		if (connecting) {
 			connectionAttemptTime = Date.now();
+			stopConnectingChecker();
 			connectingChecker = setInterval(async () => {
 				await sendMessageToBackground(StateChange.CONNECTING, {
 					connectionAttemptTime,
@@ -132,10 +140,7 @@ export const getConnectionStatusRefresher = (
 		}
 
 		connectionAttemptTime = 0;
-
-		if (connectingChecker) {
-			clearInterval(connectingChecker);
-		}
+		stopConnectingChecker();
 
 		connectEventHandler.finishConnection(state.connected);
 

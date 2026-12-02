@@ -6,7 +6,8 @@ import {debug, warn} from '../../log/log';
 import {milliSeconds} from '../../tools/milliSeconds';
 import {triggerPromise} from '../../tools/triggerPromise';
 import {getErrorAsString} from '../../tools/getErrorMessage';
-import {delay, setJitterTimeout} from '../../tools/delay';
+import {withReportMessage} from '../../tools/reportMessage';
+import {setJitterTimeout, wallClockDelay} from '../../tools/delay';
 import {unsafeRandom, unsafeRandomFloat} from '../../tools/random';
 import {
 	isForbiddenError,
@@ -37,6 +38,7 @@ let waitingCredentialsPromises = [] as [
 	(error: unknown) => void,
 ][];
 let credentialsFetchingRetries = 0;
+let lastCredentialFailureTimestamp = 0;
 let credentialNextFetching: NodeJS.Timeout | null = null;
 let lastCredentials:
 	| (CredentialsCacheItem & {
@@ -98,20 +100,57 @@ const hasValidCachedCredentials = async (): Promise<boolean> =>
 /** Delay (+ up to the same jitter) to try again a renewal failing on network level */
 const renewalRetryDelay = milliSeconds.fromSeconds(30);
 
+/** Max delay before trying again to fetch credentials after failures */
+const maxCoolDown = milliSeconds.fromSeconds(20);
+
+/** Max delay when the user is waiting for it (popup opening, connecting) */
+const maxInteractiveCoolDown = milliSeconds.fromSeconds(5);
+
+/**
+ * Exponential back-off (capped) between credentials fetch failures,
+ * minus the time already elapsed since the last failure.
+ */
+const getCoolDownDelay = (priority: RequestPriority) => {
+	const sinceLastFailure = Math.max(
+		0,
+		Date.now() - lastCredentialFailureTimestamp,
+	);
+
+	// No failure for a while (e.g. computer woke up): start the back-off over
+	// (based on the longest cap whatever the priority)
+	if (sinceLastFailure > 2 * maxCoolDown) {
+		credentialsFetchingRetries = 0;
+	}
+
+	credentialsFetchingRetries++;
+
+	if (credentialsFetchingRetries < 2) {
+		return 0;
+	}
+
+	const coolDown = Math.min(
+		priority === RequestPriority.INTERACTIVE
+			? maxInteractiveCoolDown
+			: maxCoolDown,
+		Math.pow(2, credentialsFetchingRetries - 2) * unsafeRandomFloat(500, 2_000),
+	);
+
+	return Math.max(0, coolDown - sinceLastFailure);
+};
+
 const fetchConnectionCredentialsRequest = async (
 	sessionUid: string | undefined,
 	priority: RequestPriority,
 	retryable = true,
 ): Promise<Credentials | undefined> => {
 	credentialsFetching = true;
-	credentialsFetchingRetries++;
 
 	try {
-		if (credentialsFetchingRetries > 1) {
-			await delay(
-				Math.pow(2, credentialsFetchingRetries - 2) *
-					unsafeRandomFloat(500, 2_000),
-			);
+		const coolDownDelay = getCoolDownDelay(priority);
+
+		if (coolDownDelay > 0) {
+			// Not delay(): ends at most 1s after the computer wakes up
+			await wallClockDelay(coolDownDelay);
 		}
 
 		const credentials = await fetchWithUserInfo<Credentials | undefined>(
@@ -156,6 +195,7 @@ const fetchConnectionCredentialsRequest = async (
 
 		return credentials;
 	} catch (error) {
+		lastCredentialFailureTimestamp = Date.now();
 		(error as ApiError)._id = Date.now() + '-' + unsafeRandom();
 
 		if (retryable && isInvalidTokenError(error)) {
@@ -255,8 +295,13 @@ const fetchConnectionCredentials = async (
 		);
 
 		if (credentials?.Code !== 1000) {
-			throw new Error(
-				getErrorAsString(credentials || {message: 'No credentials found'}),
+			throw withReportMessage(
+				new Error(
+					getErrorAsString(credentials || {message: 'No credentials found'}),
+				),
+				credentials
+					? `Unexpected credentials response code ${credentials.Code}`
+					: 'No credentials found',
 			);
 		}
 
@@ -331,8 +376,8 @@ const reportCredentialsUnauthorized = (error: unknown) => {
 		{
 			tags: {reAuthentication: 'unauthorizedCredentials'},
 			extra: {
-				apiError: getErrorAsString(error),
-				code: (error as {Code?: number}).Code,
+				code: (error as Partial<ApiError>).Code,
+				httpStatus: (error as Partial<ApiError>).httpStatus,
 			},
 		},
 	);

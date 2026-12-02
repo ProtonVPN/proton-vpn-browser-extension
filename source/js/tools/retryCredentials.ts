@@ -1,5 +1,6 @@
 'use background';
 import {c} from '../tools/translate';
+import {withReportMessage} from './reportMessage';
 import {milliSeconds} from '../tools/milliSeconds';
 import {getCredentials} from '../account/credentials/getConnectionCredentials';
 import {disconnect} from '../vpn/state/actions';
@@ -31,9 +32,12 @@ export const retryCredentials = (disconnectOnFailure = false) => {
 				const credentials = await getCredentials();
 
 				if (!credentials) {
-					throw new Error(
-						c('Error')
-							.t`Unable to reach the server, please try to reconnect, or to log out and log in again if the problem persists`,
+					throw withReportMessage(
+						new Error(
+							c('Error')
+								.t`Unable to reach the server, please try to reconnect, or to log out and log in again if the problem persists`,
+						),
+						'No credentials when retrying the connection',
 					);
 				}
 

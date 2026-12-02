@@ -15,6 +15,7 @@ import {getBrowser} from '../../tools/getBrowser';
 import type {Counts} from '../../vpn/Counts';
 import {getErrorAsString} from '../../tools/getErrorMessage';
 import {handleError} from '../../tools/sentry';
+import {getReportMessage, withReportMessage} from '../../tools/reportMessage';
 import {getStartupFailureMessage, showStartupError} from '../startupError';
 import {setDisplayStyle} from '../../tools/setDisplayStyle';
 import {getOauthConfig} from '../../account/partner/oauth';
@@ -146,11 +147,12 @@ const loadSigningView = async (
 		setDisplayStyle(paragraphs[1], 'none');
 		setDisplayStyle(signUp, 'none');
 
-		const report: Error & {previous?: unknown} = new Error(
-			context + ': ' + errorMessage,
+		handleError(
+			withReportMessage(
+				new Error(context + ': ' + errorMessage, {cause: error}),
+				context + ': ' + getReportMessage(error),
+			),
 		);
-		report.previous = error;
-		handleError(report);
 	};
 
 	prepareSigningView()?.catch(showUpdateError('prepareSigningView'));

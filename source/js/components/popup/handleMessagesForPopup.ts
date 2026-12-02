@@ -9,6 +9,7 @@ import type {LogicalBag} from './getLogicalsCitiesAndFeatures';
 import type {PopupConnectionState} from './loadConnectionState';
 import type {ErrorDump, ServerSummary} from '../../vpn/ConnectionState';
 import type {ApiError} from '../../api/ApiError';
+import {deserializeError} from '../../messaging/errorSerialization';
 
 export const handleMessagesForPopup = (
 	logicals: LogicalBag,
@@ -25,7 +26,17 @@ export const handleMessagesForPopup = (
 		logicalUpdate(logicalsInput: Logical[]) {
 			logicals.setIfNotEmpty(logicalsInput);
 		},
-		changeState(data: ChangeStateMessage['data']) {
+		changeState(message: ChangeStateMessage['data']) {
+			// Serialized by the background, see notifyStateChange()
+			const data = message.error
+				? {
+						...message,
+						error: deserializeError(
+							message.error,
+						) as ChangeStateMessage['data']['error'],
+					}
+				: message;
+
 			switch (data.state) {
 				case 'connected':
 					state.connected = true;
@@ -55,7 +66,7 @@ export const handleMessagesForPopup = (
 		},
 		updateExtension(data: ExtensionUpdate['data']) {
 			if (data?.error) {
-				setError(data.error);
+				setError(deserializeError(data.error) as ApiError);
 			}
 		},
 		error: setError,
