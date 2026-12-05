@@ -63,6 +63,22 @@ const warn = bind(warn_, '[state]');
 
 const hasWarning = () => !!(current()?.data?.error as ApiError)?.Warning;
 
+const getCredentialsUnavailableError = () =>
+	withReportMessage(
+		new Error(
+			c('Error')
+				.t`Unable to get connection credentials, check your internet connection and retry`,
+		),
+		'Unable to get connection credentials',
+		{reason: hasWarning() ? 'network' : 'expired'},
+	);
+
+/** Error to show when setProxy() failed */
+const getConnectionFailureError = async () =>
+	(await getCachedCredentialsExpirationTime()) < Date.now()
+		? getCredentialsUnavailableError()
+		: await getProxyNotConnectableError();
+
 // **** Logged in and connected ****
 export const onState = defineState(
 	asConnectionStateSwitch({
@@ -171,7 +187,7 @@ export const onState = defineState(
 			postponeLogicalCheckUp();
 
 			if (!(await this.connectCurrentServer())) {
-				disconnect(await getProxyNotConnectableError());
+				disconnect(await getConnectionFailureError());
 
 				return;
 			}

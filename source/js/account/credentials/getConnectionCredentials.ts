@@ -59,9 +59,10 @@ const updateLastCredentials = (
 	credentials: Credentials,
 	sessionUid: string | undefined,
 ) => {
-	const jwtExpiration =
-		getCredentialsData(lastCredentials?.credentials).expiration * 1000;
 	const now = Date.now();
+	const exp = getCredentialsData(credentials).expiration * 1000;
+	// exp is in server time, a fresh token already expired means the local clock is ahead
+	const jwtExpiration = exp > now ? exp : 0;
 	const jsonExpiration = milliSeconds.fromSeconds(credentials.Expire, now);
 	const halfTime = milliSeconds.fromSeconds(credentials.Expire / 2, now);
 

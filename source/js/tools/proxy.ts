@@ -13,6 +13,7 @@ import {timeoutAfter} from '../tools/delay';
 import {milliSeconds} from '../tools/milliSeconds';
 import {ErrorCode, getErrorCode} from '../tools/getErrorCode';
 import {retryCredentials} from './retryCredentials';
+import {isCurrentStateConnected} from '../vpn/state/stateStore';
 import {
 	apiDomainsExclusion,
 	excludeApiFromProxy,
@@ -278,6 +279,10 @@ const setProxy = (
 						if (!proxyErrorWatched) {
 							proxyErrorWatched = true;
 							chrome.proxy.onProxyError?.addListener?.(async (event) => {
+								if (!isCurrentStateConnected()) {
+									return;
+								}
+
 								switch (getErrorCode(event.error)) {
 									case ErrorCode.TIMED_OUT:
 									case ErrorCode.TUNNEL_CONNECTION_FAILED:

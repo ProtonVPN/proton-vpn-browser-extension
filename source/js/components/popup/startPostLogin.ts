@@ -1,7 +1,5 @@
 'use popup';
 import type {ServerSummary} from '../../vpn/ConnectionState';
-import {Feature} from '../../vpn/Feature';
-import {type Choice, setLastChoice} from '../../vpn/lastChoice';
 import {ServerRotator} from '../../vpn/ServerRotator';
 import {reloadWindow} from '../../tools/reloadWindow';
 import {setDisplayStyle} from '../../tools/setDisplayStyle';
@@ -14,7 +12,6 @@ import type {CountryList} from '../countryList';
 import {configureServerGroups} from '../configureServerGroups';
 import {configureLookupSearch} from '../configureLookupSearch';
 import {showConnectedItemMarker} from '../showConnectedItemMarker';
-import {each} from '../../tools/each';
 import {triggerPromise} from '../../tools/triggerPromise';
 import {StateChange} from '../../messaging/MessageType';
 import {showSigningView} from '../signIn/showSigningView';
@@ -49,6 +46,8 @@ import {configureLinksToAccountPage} from './configureLinksToAccountPage';
 import {handleMessagesForPopup} from './handleMessagesForPopup';
 import {finishPopupRendering} from './finishPopupRendering';
 import {showPrivateWindowsNotice} from './showPrivateWindowsNotice';
+import {configurePageNavigation} from './configurePageNavigation';
+import {getLastChoiceSetter} from './getLastChoiceSetter';
 import {getServerButtonsConfigurator} from './getServerButtonsConfigurator';
 import type {PreLoginContext} from './startPreLogin';
 import type {PopupState} from './PopupState';
@@ -136,33 +135,8 @@ export const startPostLogin = async (
 	>('refreshConnectionStatus');
 	const {callback: refresh, set: setRefresher} = configureCallback('refresh');
 
-	const setLastChoiceWithCurrentOptions = (choice: Choice) => {
-		const options = {
-			excludedFeatures: 0,
-			requiredFeatures: 0,
-		};
-
-		each(
-			{
-				[Feature.SECURE_CORE]: features.secureCore.config.value,
-			},
-			(feature, toggled) => {
-				const key = toggled ? 'requiredFeatures' : 'excludedFeatures';
-				options[key] = options[key] | Number(feature);
-			},
-		);
-
-		each(options, (key, value) => {
-			if (!value) {
-				delete options[key];
-			}
-		});
-
-		setLastChoice({
-			...options,
-			...choice,
-		});
-	};
+	const setLastChoiceWithCurrentOptions =
+		getLastChoiceSetter(isSecureCoreEnabled);
 
 	const rateUsModal = area.querySelector<HTMLDialogElement>('#rate-us');
 
@@ -370,61 +344,14 @@ export const startPostLogin = async (
 
 	translateArea(document);
 
-	area
-		.querySelectorAll('[data-page="region"] .page-title .back-button')
-		.forEach((button) => {
-			button.addEventListener('click', () => {
-				if (!region.back()) {
-					goTo('world');
-				}
-			});
-		});
-
-	configureGoTo((page: string): void => {
-		if (page !== 'region') {
-			region.leave();
-		}
-
-		const zone =
-			(page &&
-				{
-					// parent for each sub-page
-					region: 'world',
-					'split-tunneling': 'features',
-					fingerprint: 'features',
-				}[page]) ||
-			page;
-
-		area.querySelectorAll('[data-go-to]').forEach((b) => {
-			b.classList[b.getAttribute('data-go-to') === zone ? 'add' : 'remove'](
-				'active',
-			);
-			b.removeAttribute('aria-current');
-		});
-
-		if (page) {
-			area
-				.querySelectorAll<HTMLDivElement>('[data-page]')
-				.forEach((pageBlock) => {
-					const isActivePage = pageBlock.getAttribute('data-page') === page;
-					pageBlock.classList[isActivePage ? 'add' : 'remove']('selected-page');
-
-					if (isActivePage) {
-						configureButtons(pageBlock);
-					}
-				});
-		}
-
-		area
-			.querySelectorAll('.page-view, .page-view [data-page]')
-			.forEach((pageBlock) => {
-				pageBlock.scrollTop = 0;
-			});
-
-		if (loggedView) {
-			loggedView.scrollTop = 0;
-		}
-	});
+	configurePageNavigation(
+		area,
+		loggedView,
+		region,
+		goTo,
+		configureGoTo,
+		configureButtons,
+	);
 
 	configureGoToButtons(area, goTo);
 	configureCentralView(area);

@@ -1,3 +1,7 @@
+# 1.3.14
+
+- Improve connection stability (in particular when resuming after computer sleep)
+
 # 1.3.13
 
 - Improved reconnection times following a connection failure
