@@ -30,7 +30,7 @@
 				"Закрыць банер"
 			],
 			"Configure fingerprint protection": [
-				"Абарона ад адбітку браўзера"
+				"Сканфігурыраваць абарону ад адбітку браўзера"
 			],
 			"Configure split tunneling": [
 				"Сканфігурыраваць Split Tunneling"
@@ -97,6 +97,9 @@
 			],
 			"Remove ${domain}": [
 				"Выдаліць ${domain}"
+			],
+			"Retry": [
+				"Паўтарыць"
 			],
 			"Select a city in ${exitCountryName}": [
 				"Выберыце горад у ${exitCountryName}"
@@ -272,6 +275,12 @@
 			"Please try a different keyword": [
 				"Паспрабуйце іншае ключавое слова"
 			],
+			"Proton VPN failed to start.": [
+				"Не ўдалося запусціць Proton VPN."
+			],
+			"Proton VPN is taking too long to start.": [
+				"Proton VPN запускаецца занадта доўга."
+			],
 			"Server not found": [
 				"Сервер не знойдзены"
 			],
@@ -443,7 +452,7 @@
 				"Найхутчэйшы бясплатны сервер"
 			],
 			"Fingerprint protection": [
-				"Абарона па адбітку пальца"
+				"Абарона ад адбітку браўзера"
 			],
 			"Follow these simple steps to get the best experience using Proton VPN": [
 				"Прытрымлівайцеся гэтых простых крокаў, каб атрымаць лепшы досвед ад выкарыстання Proton VPN"

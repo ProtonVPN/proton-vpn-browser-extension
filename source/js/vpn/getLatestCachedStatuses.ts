@@ -1,10 +1,10 @@
 'use popup';
-import {type CacheWrappedValue, storage} from '../tools/storage';
 import type {Logical} from './Logical';
 import {
 	logicalServers,
 	type LogicalServersCacheMetadata,
 } from './logicalServers';
+import {readCachedLoads} from './serverStatusCache';
 
 export const getLatestCachedStatuses = async (
 	statusId?: LogicalServersCacheMetadata['statusId'],
@@ -15,9 +15,5 @@ export const getLatestCachedStatuses = async (
 		return [];
 	}
 
-	const cacheKey = 'server-status-' + statusId;
-	const cache =
-		await storage.getItem<CacheWrappedValue<Partial<Logical>[]>>(cacheKey);
-
-	return cache?.value ?? [];
+	return (await readCachedLoads(statusId))?.loads ?? [];
 };

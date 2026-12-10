@@ -29,6 +29,9 @@
 			"Close the banner": [
 				"Sulje banneri"
 			],
+			"Configure fingerprint protection": [
+				"Määritä sormenjälkisuojaus"
+			],
 			"Configure split tunneling": [
 				"Määritä jaettu tunnelointi"
 			],
@@ -104,6 +107,9 @@
 			"Select entry country with exit in ${exitCountryName}": [
 				"Valitse maa, josta poistutaan maan ${exitCountryName} kautta"
 			],
+			"Set up fingerprint protection": [
+				"Määritä sormenjälkisuojaus"
+			],
 			"Sign in": [
 				"Kirjaudu sisään"
 			],
@@ -112,6 +118,48 @@
 			],
 			"Sign out": [
 				"Kirjaudu ulos"
+			],
+			"Spoof canvas": [
+				"Väärennä canvas"
+			],
+			"Spoof graphics card": [
+				"Väärennä näytönohjain"
+			],
+			"Spoof hardware": [
+				"Väärennä laitteisto"
+			],
+			"Spoof language": [
+				"Väärennä kieli"
+			],
+			"Spoof operating system": [
+				"Väärennä käyttöjärjestelmä"
+			],
+			"Spoof screen": [
+				"Väärennä näyttö"
+			],
+			"Spoof timezone": [
+				"Väärenä aikavyöhyke"
+			],
+			"Stop spoofing canvas": [
+				"Lopeta canvasin väärentäminen"
+			],
+			"Stop spoofing graphics card": [
+				"Lopeta näytönohjaimen väärentäminen"
+			],
+			"Stop spoofing hardware": [
+				"Lopeta laitteiston väärentäminen"
+			],
+			"Stop spoofing language": [
+				"Lopeta kielen väärentäminen"
+			],
+			"Stop spoofing operating system": [
+				"Lopeta käyttöjärjestelmän väärentäminen"
+			],
+			"Stop spoofing screen": [
+				"Lopeta näytön väärentäminen"
+			],
+			"Stop spoofing timezone": [
+				"Lopeta aikavyöhykkeen väärentäminen"
 			],
 			"Subscribe to connect more devices": [
 				"Yhdistä lisää laitteita tilaamalla palvelu"
@@ -322,6 +370,9 @@
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
 				"Virheraportit auttavat meitä korjaaman vikoja, havaitsemaan palomuureja ja kiertämään VPN-estoja."
 			],
+			"Current version": [
+				"Nykyinen versio"
+			],
 			"Decide which websites are protected by VPN.": [
 				"Päätä, mitkä verkkosivustot suojataan VPN:llä."
 			],
@@ -354,6 +405,9 @@
 			],
 			"Fastest free server": [
 				"Nopein ilmainen palvelin"
+			],
+			"Fingerprint protection": [
+				"Sormenjälkisuojaus"
 			],
 			"Follow these simple steps to get the best experience using Proton VPN": [
 				"Noudata näitä yksinkertaisia ohjeita parasta Proton VPN -kokemusta varten"
@@ -516,6 +570,9 @@
 			"We prioritize your privacy above all. We don't track your browsing and keep no logs. To authenticate your connection, your account session ID is sent to our servers, this is required for the extension to work": [
 				"Pidämme yksityisyyttäsi ensisijaisena tavoitteenamme. Emme seuraa selaustasi emmekä säilytä lokitietoja. Yhteyden todentamiseksi tilisi istuntotunnus lähetetään palvelimillemme; tämä on välttämätöntä laajennuksen toimimiseksi"
 			],
+			"You're offline": [
+				"Ei yhteyttä"
+			],
 			"You're signed in": [
 				"Olet kirjautunut"
 			]
@@ -526,6 +583,9 @@
 			],
 			"Auto connect": [
 				"Automaattiyhteys"
+			],
+			"Canvas": [
+				"Canvas"
 			],
 			"Cities": [
 				"Kaupungit"
@@ -551,6 +611,9 @@
 			"Exact match": [
 				"Tarkka vastaavuus"
 			],
+			"Fingerprint protection": [
+				"Sormenjälkisuojaus"
+			],
 			"Free": [
 				"Free"
 			],
@@ -563,14 +626,26 @@
 			"Free servers (${count})": [
 				"Ilmaispalvelimet (${count})"
 			],
+			"Graphics card": [
+				"Näytönohjain"
+			],
+			"Hardware": [
+				"Laitteisto"
+			],
 			"Internal servers (${count})": [
 				"Sisäiset palvelimet (${count})"
+			],
+			"Language": [
+				"Kieli"
 			],
 			"Need help?": [
 				"Tarvitsetko apua?"
 			],
 			"Notifications": [
 				"Ilmoitukset"
+			],
+			"Operating system": [
+				"Käyttöjärjestelmä"
 			],
 			"Other": [
 				"Muu"
@@ -581,6 +656,9 @@
 			"Protected": [
 				"Suojattu"
 			],
+			"Screen": [
+				"Näyttö"
+			],
 			"Server": [
 				"Palvelin",
 				"Palvelimet"
@@ -590,6 +668,9 @@
 			],
 			"Split tunneling": [
 				"Jaettu tunnelointi"
+			],
+			"Timezone": [
+				"Aikavyöhyke"
 			],
 			"Unprotected": [
 				"Suojaamaton"

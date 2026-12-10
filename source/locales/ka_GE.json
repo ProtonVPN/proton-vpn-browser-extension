@@ -26,6 +26,12 @@
 			"Change server": [
 				"სერვერის შეცვლა"
 			],
+			"Close the banner": [
+				"ბანერის დახურვა"
+			],
+			"Configure fingerprint protection": [
+				"ბრაუზერის ანაბეჭდისგან დაცვის კონფიგურაცია"
+			],
 			"Configure split tunneling": [
 				"Split Tunneling-ის მორგება"
 			],
@@ -80,6 +86,9 @@
 			"Next": [
 				"შემდეგი"
 			],
+			"Open settings": [
+				"მორგების ფანჯრის გახსნა"
+			],
 			"Quick connect": [
 				"სწრაფი მიერთება"
 			],
@@ -98,6 +107,9 @@
 			"Select entry country with exit in ${exitCountryName}": [
 				"$${exitCountryName}-ში გასასვლელის მქონე ქვეყნის არჩევა"
 			],
+			"Set up fingerprint protection": [
+				"ბრაუზერის ანაბეჭდისგან დაცვის მორგება"
+			],
 			"Sign in": [
 				"შესვლა"
 			],
@@ -106,6 +118,48 @@
 			],
 			"Sign out": [
 				"გასვლა"
+			],
+			"Spoof canvas": [
+				"ტილოს გაყალბება"
+			],
+			"Spoof graphics card": [
+				"გრაფიკული ბარათის გაყალბება"
+			],
+			"Spoof hardware": [
+				"აპარატურის გაყალბება"
+			],
+			"Spoof language": [
+				"ენის გაყალბება"
+			],
+			"Spoof operating system": [
+				"ოპერაციული სისტემის გაყალბება"
+			],
+			"Spoof screen": [
+				"ეკრანსის გაყალბება"
+			],
+			"Spoof timezone": [
+				"დროის სარტყლის გაყალბება"
+			],
+			"Stop spoofing canvas": [
+				"ტილოს გაყალბების შეწყვეტა"
+			],
+			"Stop spoofing graphics card": [
+				"გრაფიკული ბარათის გაყალბების შეწყვეტა"
+			],
+			"Stop spoofing hardware": [
+				"აპარატურის გაყალბების შეწყვეტა"
+			],
+			"Stop spoofing language": [
+				"ენის გაყალბების შეწყვეტა"
+			],
+			"Stop spoofing operating system": [
+				"ოპერაციული სისტემის გაყალბების შეწყვეტა"
+			],
+			"Stop spoofing screen": [
+				"ეკრანის გაყალბების შეწყვეტა"
+			],
+			"Stop spoofing timezone": [
+				"დროის სარტყლის გაყალბების შეწყვეტა"
 			],
 			"Subscribe to connect more devices": [
 				"გამოწერა მეტი მოწყობილობის მისაერთებლად"
@@ -316,6 +370,9 @@
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
 				"ავარიის ანგარიშები გვეხმარება შეცდომების გამოსწორებაში, ფეიერვოლების აღმოჩენაში და VPN ბლოკების თავიდან აცილებაში."
 			],
+			"Current version": [
+				"მიმდინარე ვერსია"
+			],
 			"Decide which websites are protected by VPN.": [
 				"გადაწყვიტეთ, რომელი ვებსაიტებია დაცული VPN-ით."
 			],
@@ -348,6 +405,9 @@
 			],
 			"Fastest free server": [
 				"ყველაზე სწრაფი უფასო სერვერი"
+			],
+			"Fingerprint protection": [
+				"ბრაუზერის ანაბეჭდისგან დაცვა"
 			],
 			"Follow these simple steps to get the best experience using Proton VPN": [
 				"Proton VPN-ით სარგებლობისას საუკეთესო გამოცდილების მისაღებად ამ მარტივ ნაბიჯებს გაჰყევით"
@@ -401,6 +461,9 @@
 			"Open source VPN": [
 				"ღია კოდის მქონე VPN"
 			],
+			"Open the Details tab above": [
+				"გახსენით დეტალების ჩანართი ზემოთ"
+			],
 			"Open the Extensions menu": [
 				"გაფართოებების მენიუს გახსნა"
 			],
@@ -415,6 +478,9 @@
 			],
 			"Press <b>Next</b>, then click <b>Allow</b> on the pop-up from your browser.": [
 				"თქვენი ბრაუზერის მხტუნარაში დააწექით <b>შემდეგს</b>, შემდეგ კი <b>დაშვებას</b>."
+			],
+			"Promotion": [
+				"რეკლამა"
 			],
 			"Protect yourself online with Proton's free high‑speed VPN.": [
 				"დაიცავით თავი ინტერნეტში Proton-ის უფასო ჩქაროსნული VPN-ით."
@@ -437,6 +503,9 @@
 			],
 			"Remember the last countries/cities/servers I connected to and show them at the\ntop of the list.": [
 				"ბოლო ქვეყნების/ქალაქების სერვერების, რომელსაც დავუკავშირდი, დამახსოვრება და მათი სიის თავში ჩვენება."
+			],
+			"Report a common graphics card for your operating system instead of your real one.": [
+				"გავრცელებული გრაფიკული ბარათის გაგზავნა თქვენი ოპერაციული სისტემისთვის რეალურის მაგიერ."
 			],
 			"Retired server": [
 				"არაექსპლუატირებული სერვერი"
@@ -480,8 +549,14 @@
 			"To get started, you’ll need to enable VPN permissions on your browser.": [
 				"დასაწყისისთვის საჭიროა ბრაუზერში VPN-ისთვის წვდომები დაუშვათ."
 			],
+			"To protect traffic in private windows too:": [
+				"იმისათვის, რომ ტრაფიკის დაცვა პირად ფანჯრებშიც მოხდეს:"
+			],
 			"Tor servers such as ${logical.Name} are not currently supported in the browser extension": [
 				"Tor სერვერები, როგორიცაა ${logical.Name}, ბრაუზერის გაფართოებაში ამჟამად მხარდაჭერილი არაა"
+			],
+			"Under Run in Private Windows, select Allow": [
+				"'პირად ფანჯრებში გაშვების' ქვეშ აირჩიეთ 'დაშვება'"
 			],
 			"Upgrade": [
 				"ტარიფის აწევა"
@@ -507,6 +582,9 @@
 			"We prioritize your privacy above all. We don't track your browsing and keep no logs. To authenticate your connection, your account session ID is sent to our servers, this is required for the extension to work": [
 				"ჩვენ თქვენს კონფიდენციალობას ყველაფერზე წინ ვაყენებთ. ჩვენ არ ვადევნებთ თვალყურს თქვენს ბრაუზერს და არ ვინახავთ ჟურნალს. იმისათვის, რომ კავშირისთვის ავთენტიკაცია გაიაროთ, ჩვენს სერვერებთან იგზავნება თქვენი აგანრიშის სესიის ID. ეს აუცილებელია, რომ გაფართოებამ იმუშაოს"
 			],
+			"You're offline": [
+				"ქსელი გამორთულია"
+			],
 			"You're signed in": [
 				"შესული ბრძანდებით"
 			],
@@ -523,6 +601,9 @@
 			],
 			"Auto connect": [
 				"ავტომატური დაკავშირება"
+			],
+			"Canvas": [
+				"ტილო"
 			],
 			"Cities": [
 				"ქალაქები"
@@ -548,6 +629,9 @@
 			"Exact match": [
 				"ზუსტი დამთხვევა"
 			],
+			"Fingerprint protection": [
+				"ბრაუზერის ანაბეჭდისგან დაცვა"
+			],
 			"Free": [
 				"უფასო"
 			],
@@ -560,14 +644,26 @@
 			"Free servers (${count})": [
 				"უფასო სერვერები (${count})"
 			],
+			"Graphics card": [
+				"გრაფიკული ბარათი"
+			],
+			"Hardware": [
+				"აპარატურა"
+			],
 			"Internal servers (${count})": [
 				"შიდა სერვერები (${count})"
+			],
+			"Language": [
+				"ენა"
 			],
 			"Need help?": [
 				"დახმარება გჭირდებათ?"
 			],
 			"Notifications": [
 				"შეტყობინებები"
+			],
+			"Operating system": [
+				"ოპერაციული სისტემა"
 			],
 			"Other": [
 				"სხვა"
@@ -578,6 +674,9 @@
 			"Protected": [
 				"დაცულია"
 			],
+			"Screen": [
+				"ეკრანი"
+			],
 			"Server": [
 				"სერვერი",
 				"სერვერი"
@@ -587,6 +686,9 @@
 			],
 			"Split tunneling": [
 				"Split Tunneling"
+			],
+			"Timezone": [
+				"დროის სარტყელი"
 			],
 			"Unprotected": [
 				"დაუცველი"

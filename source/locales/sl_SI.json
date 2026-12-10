@@ -253,6 +253,9 @@
 			"Access Proton VPN via this icon": [
 				"Dostopajte do Proton VPN prek te ikone"
 			],
+			"Add invisible noise to images websites read from your browser, different for each site and each server, so they can't be used to follow you.": [
+				"Dodaj neviden šum slikam, ki jih spletna mesta berejo iz brskalnika, drugačen za vsako stran in strežnik, da vam ne morejo slediti z njihovo pomočjo."
+			],
 			"Allow VPN permissions": [
 				"Omogoči VPN dovoljenja"
 			],
@@ -321,6 +324,9 @@
 			],
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
 				"Poročila o zrušitvah nam pomagajo odpraviti napake, zaznati požarne zidove in se izogniti blokadam VPN."
+			],
+			"Current version": [
+				"Trenutna različica"
 			],
 			"Decide which websites are protected by VPN.": [
 				"Odločite se, katera spletna mesta so zaščitena z VPN."
@@ -421,6 +427,9 @@
 			"Please help us spread the word with a Web Store rating.": [
 				"Pomagajte nam širiti glas z oceno spletne trgovine"
 			],
+			"Please upgrade your browser first to enable those options (Firefox ${version} or later).": [
+				"Nadgradite svoj brskalnik da omogočite te nastavitve (Firefox ${version} ali novejši)."
+			],
 			"Press <b>Next</b>, then click <b>Allow</b> on the pop-up from your browser.": [
 				"Pritisnite <b>Naprej</b>, nato kliknite <b>Dovoli</b> na pojavnem oknu v brskalniku."
 			],
@@ -447,6 +456,15 @@
 			],
 			"Remember the last countries/cities/servers I connected to and show them at the\ntop of the list.": [
 				"Shrani zadnje države/mesta/strežnike, s katerimi sem se povezal, in jih prikaži na\nvrhu seznama."
+			],
+			"Report a common graphics card for your operating system instead of your real one.": [
+				"Poročaj pogosto grafično kartico za vaš operacijski sistem namesto dejanske."
+			],
+			"Report a single, common screen (1920×1080) instead of your real resolution and number of screens.": [
+				"Poročaj en, pogost zaslon (1920x1080) namesto dejanske ločljivosti in števila zaslonov."
+			],
+			"Report the most common operating system (Windows) for your browser.": [
+				"Poročaj najpogostejši operacijski sistem (Windows) za vaš brskalnik."
 			],
 			"Retired server": [
 				"Strežnik, ki je bil umaknjen iz uporabe"
@@ -517,8 +535,17 @@
 			"We prioritize your privacy above all. We don't track your browsing and keep no logs. To authenticate your connection, your account session ID is sent to our servers, this is required for the extension to work": [
 				"Vaša zasebnost nam je najpomembnejša. Ne spremljamo vašega brskanja in ne hranimo dnevnikov. Za preverjanje vaše povezave se našim strežnikom pošlje ID vaše uporabniške seje, kar je potrebno za delovanje razširitve."
 			],
+			"You're offline": [
+				"Niste povezani"
+			],
 			"You're signed in": [
 				"Prijavljeni ste"
+			],
+			"Your IP address is hidden, but your browser can still be recognized by its timezone, language, screen and more. Blend in with the crowd?": [
+				"Vaš IP naslov je skrit, brskalnik pa kljub temu lahko prepoznajo preko časovnega pasu, jezika, zaslona, in drugih lastnosti. Bi se zlili z množico?"
+			],
+			"Your network appears to be blocking Proton, and this extension can't bypass this block. The desktop app likely can, ${link}.": [
+				"Zdi se, da vaše omrežje blokira Proton in ta razširitev ne more zaobiti blokade. Namizna aplikacija verjetno lahko: ${link}."
 			]
 		},
 		"Label": {
@@ -570,8 +597,17 @@
 			"Free servers (${count})": [
 				"Brezplačni strežniki (${count})"
 			],
+			"Graphics card": [
+				"Grafična kartica"
+			],
+			"Hardware": [
+				"Strojna oprema"
+			],
 			"Internal servers (${count})": [
 				"Notranji strežniki (${count})"
+			],
+			"Language": [
+				"Jezik"
 			],
 			"Need help?": [
 				"Potrebujete pomoč?"
@@ -588,6 +624,9 @@
 			"Protected": [
 				"Zaščiteni"
 			],
+			"Screen": [
+				"Zaslon"
+			],
 			"Server": [
 				"Strežnik",
 				"Strežnika",
@@ -599,6 +638,9 @@
 			],
 			"Split tunneling": [
 				"Razdeljeno tuneliranje"
+			],
+			"Timezone": [
+				"Časovni pas"
 			],
 			"Unprotected": [
 				"Nezaščiten"

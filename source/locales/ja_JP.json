@@ -29,6 +29,9 @@
 			"Close the banner": [
 				"バナーを閉じる"
 			],
+			"Configure fingerprint protection": [
+				"フィンガープリント保護を設定"
+			],
 			"Configure split tunneling": [
 				"スプリットトンネリングを設定"
 			],
@@ -83,6 +86,9 @@
 			"Next": [
 				"次へ"
 			],
+			"Open settings": [
+				"設定を開く"
+			],
 			"Quick connect": [
 				"クイック接続"
 			],
@@ -101,6 +107,9 @@
 			"Select entry country with exit in ${exitCountryName}": [
 				"${exitCountryName} が出口の入口国を選択"
 			],
+			"Set up fingerprint protection": [
+				"フィンガープリント保護を設定"
+			],
 			"Sign in": [
 				"サインイン"
 			],
@@ -109,6 +118,48 @@
 			],
 			"Sign out": [
 				"サインアウト"
+			],
+			"Spoof canvas": [
+				"Canvas を偽装"
+			],
+			"Spoof graphics card": [
+				"グラフィックカードを偽装"
+			],
+			"Spoof hardware": [
+				"ハードウェア情報を偽装"
+			],
+			"Spoof language": [
+				"言語を偽装"
+			],
+			"Spoof operating system": [
+				"オペレーティングシステムを偽装"
+			],
+			"Spoof screen": [
+				"画面情報を偽装"
+			],
+			"Spoof timezone": [
+				"タイムゾーンを偽装"
+			],
+			"Stop spoofing canvas": [
+				"Canvas の偽装を停止"
+			],
+			"Stop spoofing graphics card": [
+				"グラフィックカードの偽装を停止"
+			],
+			"Stop spoofing hardware": [
+				"ハードウェア情報の偽装を停止"
+			],
+			"Stop spoofing language": [
+				"言語のスプーフィングを停止"
+			],
+			"Stop spoofing operating system": [
+				"オペレーティングシステムの偽装を停止"
+			],
+			"Stop spoofing screen": [
+				"画面情報の偽装を停止"
+			],
+			"Stop spoofing timezone": [
+				"タイムゾーンの偽装を停止"
 			],
 			"Subscribe to connect more devices": [
 				"登録して、さらに多くのデバイスを接続します"
@@ -188,6 +239,12 @@
 			"Connect from your browser with ${planName}": [
 				"${planName} を使用してブラウザから接続します"
 			],
+			"Disconnection detected: another extension took control over the proxy parameters. Proton VPN will reconnect automatically once the other VPN or proxy extension is disabled.": [
+				"切断が検出されました: 別の拡張機能がプロキシのパラメーターの制御権を取得しました。他の VPN またはプロキシ拡張機能が無効になると、Proton VPN は自動的に再接続します。"
+			],
+			"Disconnection detected: proxy parameters have been locked by your browser configuration or your organization": [
+				"切断が検出されました: ブラウザの設定または所属組織によって、プロキシのパラメーターがロックされています"
+			],
 			"Network error.": [
 				"ネットワークエラーが発生しました。"
 			],
@@ -214,6 +271,12 @@
 			],
 			"Something went wrong. If the problem persists, please try to re-install the extension": [
 				"なにかが間違っています。問題が解決しない場合は、拡張機能の再インストールをお試しください。"
+			],
+			"Unable to connect as another extension controls the proxy parameters, disable other VPN or proxy extensions and retry": [
+				"別の拡張機能がプロキシのパラメーターを制御しているため接続できません。他の VPN またはプロキシ拡張機能を無効にして再試行してください"
+			],
+			"Unable to connect as the proxy parameters are locked by your browser configuration or your organization": [
+				"ブラウザの設定または所属組織によってプロキシのパラメーターがロックされているため、接続できません"
 			],
 			"Unable to find appropriate server, try to logout and login again if it persists.": [
 				"適切なサーバーが見つかりません。しばらく問題が解決しない場合は、一度ログアウトして再度ログインしてください。"
@@ -246,6 +309,15 @@
 			],
 			"Access Proton VPN via this icon": [
 				"このアイコンから Proton VPN にアクセス"
+			],
+			"Add invisible noise to images websites read from your browser, different for each site and each server, so they can't be used to follow you.": [
+				"Web サイトがブラウザから読み取る画像に、サイトやサーバーごとに異なる目に見えないノイズを追加し、追跡に使用されないようにします。"
+			],
+			"Allow Proton VPN to protect your traffic in incognito windows. Open the menu → Extensions → Manage Extensions → Proton VPN → Details → Allow in Incognito.": [
+				"シークレットウィンドウでも Proton VPN が通信を保護できるように許可してください。メニューを開く → 拡張機能 → 拡張機能を管理 → Proton VPN → 詳細 → シークレット モードでの実行を許可する。"
+			],
+			"Allow Proton VPN to protect your traffic in private windows. Open the menu → Add-ons and themes → Proton VPN → Details → Run in Private Windows: Allow.": [
+				"プライベートウィンドウでも Proton VPN が通信を保護できるように許可してください。メニューを開く → アドオンとテーマ → Proton VPN → 詳細 → プライベートウィンドウでの実行: 許可する。"
 			],
 			"Allow VPN permissions": [
 				"VPN 権限の許可"
@@ -316,6 +388,9 @@
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
 				"クラッシュレポートはバグを修正し、ファイアウォールを検出し、VPN 検閲を回避するために使用されます。"
 			],
+			"Current version": [
+				"現在のバージョン"
+			],
 			"Decide which websites are protected by VPN.": [
 				"どのウェブサイトがVPNによって保護されるかを決定します。"
 			],
@@ -337,6 +412,9 @@
 			"Disconnected, settings were overridden to ${newProxyName}": [
 				"切断されました。設定は ${newProxyName}に上書きされました"
 			],
+			"Disconnection detected: the proxy parameters were locked by your browser configuration or your organization": [
+				"切断が検出されました: ブラウザの設定または所属組織によってプロキシのパラメーターがロックされました"
+			],
 			"Emit system notifications on connection and disconnection events.": [
 				"接続や接続解除が発生した際にシステム通知を表示します。"
 			],
@@ -354,6 +432,9 @@
 			],
 			"Fastest free server": [
 				"最速の無料サーバー"
+			],
+			"Fingerprint protection": [
+				"フィンガープリント保護"
 			],
 			"Follow these simple steps to get the best experience using Proton VPN": [
 				"以下の手順で、Proton VPN が使いやすくなります。"
@@ -403,8 +484,14 @@
 			"On": [
 				"オン"
 			],
+			"Only applied while connected, real values are restored when you disconnect. Pages opened before connecting need to be reloaded.": [
+				"接続中のみ適用され、切断すると実際の値に戻ります。接続前に開いていたページは再読み込みする必要があります。"
+			],
 			"Open source VPN": [
 				"オープンソースVPN"
+			],
+			"Open the Details tab above": [
+				"上の「詳細」タブを開く"
 			],
 			"Open the Extensions menu": [
 				"拡張機能メニューを開く"
@@ -417,6 +504,12 @@
 			],
 			"Please help us spread the word with a Web Store rating.": [
 				"弊社の活動を広めるため、ウェブストアでの評価へのご協力をお願いいたします。"
+			],
+			"Please upgrade your browser first to enable those options (Firefox ${version} or later).": [
+				"これらのオプションを有効にするには、先にブラウザをアップグレードしてください (Firefox ${version} 以降)。"
+			],
+			"Present the main language of the VPN server country. Websites may then be displayed in that language.": [
+				"VPN サーバーがある国の主要言語を提示します。これにより、Web サイトがその言語で表示される場合があります。"
 			],
 			"Press <b>Next</b>, then click <b>Allow</b> on the pop-up from your browser.": [
 				"<b>次へ</b>を押し、ブラウザのポップアップで<b>許可</b>をクリックします。"
@@ -444,6 +537,18 @@
 			],
 			"Remember the last countries/cities/servers I connected to and show them at the\ntop of the list.": [
 				"最後に接続した国/都市/サーバーを記憶し、リストの先頭に表示する。"
+			],
+			"Report a common graphics card for your operating system instead of your real one.": [
+				"実際のグラフィックカードの代わりに、お使いのオペレーティングシステムで一般的なグラフィックカードを報告します。"
+			],
+			"Report a common number of processor cores and amount of memory.": [
+				"一般的なプロセッサコア数とメモリ容量を報告します。"
+			],
+			"Report a single, common screen (1920×1080) instead of your real resolution and number of screens.": [
+				"実際の解像度や画面数の代わりに、単一の一般的な画面 (1920×1080) を報告します。"
+			],
+			"Report the most common operating system (Windows) for your browser.": [
+				"お使いのブラウザについて、最も一般的なオペレーティングシステム (Windows) を報告します。"
 			],
 			"Retired server": [
 				"廃止されたサーバー"
@@ -487,14 +592,23 @@
 			"To get started, you’ll need to enable VPN permissions on your browser.": [
 				"まず、ブラウザの VPN 権限を有効にする必要があります。"
 			],
+			"To protect traffic in private windows too:": [
+				"プライベートウィンドウでも通信を保護するには:"
+			],
 			"Tor servers such as ${logical.Name} are not currently supported in the browser extension": [
 				"${logical.Name}などのTorサーバーは、ブラウザ拡張機能内ではサポートされていません。"
+			],
+			"Under Run in Private Windows, select Allow": [
+				"「プライベートウィンドウでの実行」で「許可する」を選択"
 			],
 			"Upgrade": [
 				"アップグレード"
 			],
 			"Usage data helps us overcome VPN blocks and improve app performance.": [
 				"使用状況データは VPN 検閲に打ち勝ち、アプリのパフォーマンスを改善するために使用されます。"
+			],
+			"Use the timezone of the VPN server location instead of your real one.": [
+				"実際のタイムゾーンの代わりに、VPN サーバーの所在地のタイムゾーンを使用します。"
 			],
 			"User": [
 				"ユーザー"
@@ -514,14 +628,23 @@
 			"We prioritize your privacy above all. We don't track your browsing and keep no logs. To authenticate your connection, your account session ID is sent to our servers, this is required for the extension to work": [
 				"私たちは何よりもお客様のプライバシーを最優先に考えています。ブラウジング履歴を追跡することはなく、ログも一切保持しません。接続を認証するためにアカウントのセッション ID がサーバーに送信されますが、これは拡張機能が動作するために必須の処理です。"
 			],
+			"Websites can recognize your browser from a combination of small details, even behind a VPN. Make those details look like the ones of many other users.": [
+				"VPN を使用していても、Web サイトは細かな情報の組み合わせからブラウザを識別できます。それらの情報を他の多くのユーザーと同じように見せかけます。"
+			],
 			"Websites won't load until your device is back online. This isn't caused by the VPN: your settings are kept and you'll be protected as soon as your internet connection returns.": [
 				"デバイスがオンラインに戻るまで、ウェブサイトを読み込むことはできません。これはVPNが原因ではありません。設定は保持されており、インターネット接続が復旧するとすぐに保護が再開されます。"
+			],
+			"While connected, blend in with the crowd: timezone, language, screen and more.": [
+				"接続中は他の大勢のユーザーに紛れ込みます: タイムゾーン、言語、画面情報など。"
 			],
 			"You're offline": [
 				"オフラインです"
 			],
 			"You're signed in": [
 				"サインインしました"
+			],
+			"Your IP address is hidden, but your browser can still be recognized by its timezone, language, screen and more. Blend in with the crowd?": [
+				"IP アドレスは隠されていますが、タイムゾーン、言語、画面情報などによってブラウザが識別される可能性があります。他の大勢のユーザーに紛れ込みますか？"
 			],
 			"Your network appears to be blocking Proton, and this extension can't bypass this block. The desktop app likely can, ${link}.": [
 				"お使いのネットワークが Proton をブロックしているようで、この拡張機能ではその制限を回避できません。デスクトップアプリであれば回避できる可能性があります。${link}"
@@ -536,6 +659,9 @@
 			],
 			"Auto connect": [
 				"自動接続"
+			],
+			"Canvas": [
+				"キャンバス"
 			],
 			"Cities": [
 				"都市"
@@ -558,6 +684,9 @@
 			"Exact match": [
 				"完全一致"
 			],
+			"Fingerprint protection": [
+				"フィンガープリント保護"
+			],
 			"Free": [
 				"Free"
 			],
@@ -570,14 +699,26 @@
 			"Free servers (${count})": [
 				"無料サーバー (${count})"
 			],
+			"Graphics card": [
+				"グラフィックカード"
+			],
+			"Hardware": [
+				"ハードウェア"
+			],
 			"Internal servers (${count})": [
 				"内部サーバー (${count})"
+			],
+			"Language": [
+				"言語"
 			],
 			"Need help?": [
 				"お困りですか？"
 			],
 			"Notifications": [
 				"通知"
+			],
+			"Operating system": [
+				"オペレーティングシステム"
 			],
 			"Other": [
 				"その他"
@@ -588,6 +729,9 @@
 			"Protected": [
 				"保護されています"
 			],
+			"Screen": [
+				"画面"
+			],
 			"Server": [
 				"サーバー"
 			],
@@ -596,6 +740,9 @@
 			],
 			"Split tunneling": [
 				"スプリットトンネル"
+			],
+			"Timezone": [
+				"タイムゾーン"
 			],
 			"Unprotected": [
 				"保護されていません"

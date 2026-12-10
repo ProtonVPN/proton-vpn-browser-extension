@@ -80,6 +80,9 @@
 			"Next": [
 				"다음"
 			],
+			"Open settings": [
+				"설정 열기"
+			],
 			"Quick connect": [
 				"빠른 연결"
 			],
@@ -501,6 +504,9 @@
 			],
 			"We prioritize your privacy above all. We don't track your browsing and keep no logs. To authenticate your connection, your account session ID is sent to our servers, this is required for the extension to work": [
 				"Proton은 회원님의 프라이버시를 최우선으로 합니다. 당사는 회원님의 브라우징을 추적하지 않으며 로그를 보관하지 않습니다. 연결을 인증하기 위해 계정 세션 ID가 당사 서버로 전송됩니다. 이는 확장 프로그램이 작동하기 위해 필요합니다."
+			],
+			"You're offline": [
+				"오프라인 상태입니다"
 			],
 			"You're signed in": [
 				"로그인됨"

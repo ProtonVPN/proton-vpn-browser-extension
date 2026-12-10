@@ -27,10 +27,10 @@
 				"Canvia de servidor"
 			],
 			"Close the banner": [
-				"Tancar el bàner"
+				"Tanca el bàner"
 			],
 			"Configure fingerprint protection": [
-				"Configura la protecció d'empremta dactilar"
+				"Configura la protecció contra l'empremta digital del navegador"
 			],
 			"Configure split tunneling": [
 				"Configureu la tunelització dividida"
@@ -97,6 +97,9 @@
 			],
 			"Remove ${domain}": [
 				"Esborra ${domain}"
+			],
+			"Retry": [
+				"Torneu-ho a provar"
 			],
 			"Select a city in ${exitCountryName}": [
 				"Selecciona una ciutat a ${exitCountryName}"
@@ -265,6 +268,12 @@
 			],
 			"Please try a different keyword": [
 				"Proveu una paraula clau diferent."
+			],
+			"Proton VPN failed to start.": [
+				"No s'ha pogut iniciar Proton VPN."
+			],
+			"Proton VPN is taking too long to start.": [
+				"Proton VPN està trigant massa a iniciar-se."
 			],
 			"Server not found": [
 				"No s'ha trobat el servidor"
@@ -565,7 +574,7 @@
 				"Llocs web seleccionats"
 			],
 			"Share anonymous crash reports": [
-				"Compartiu informes anònims d'errors"
+				"Compartiu informes d'error anònims"
 			],
 			"Share anonymous usage statistics": [
 				"Comparteix estadístiques d'ús de forma anònima"

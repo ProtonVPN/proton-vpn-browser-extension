@@ -98,6 +98,9 @@
 			"Remove ${domain}": [
 				"Αφαίρεση ${domain}"
 			],
+			"Retry": [
+				"Δοκιμάστε ξανά"
+			],
 			"Select a city in ${exitCountryName}": [
 				"Επιλέξτε μία πόλη στη ${exitCountryName}"
 			],
@@ -265,6 +268,12 @@
 			],
 			"Please try a different keyword": [
 				"Παρακαλούμε δοκιμάστε διαφορετική λέξη"
+			],
+			"Proton VPN failed to start.": [
+				"Το Proton VPN απέτυχε να ξεκινήσει."
+			],
+			"Proton VPN is taking too long to start.": [
+				"Το Proton VPN αργεί πολύ να ξεκινήσει."
 			],
 			"Server not found": [
 				"Δε βρέθηκε ο διακομιστής"
@@ -693,7 +702,7 @@
 				"Ακριβής αντιστοιχία"
 			],
 			"Fingerprint protection": [
-				"Προστασία με δακτυλικό αποτύπωμα"
+				"Προστασία από ψηφιακό αποτύπωμα"
 			],
 			"Free": [
 				"Δωρεάν"

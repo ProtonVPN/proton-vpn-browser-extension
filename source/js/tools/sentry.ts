@@ -240,6 +240,28 @@ const getBrowserContext = async (): Promise<
 	}
 };
 
+const sentryIdItem =
+	storage.item<CacheWrappedValue<string>>('sentry-random-id');
+let sentryUserId: Promise<string | undefined> | undefined;
+
+/** Random ID, so Sentry can count affected users without identifying them */
+const getSentryUserId = (): Promise<string | undefined> => {
+	sentryUserId ??= (async () => {
+		const storedId = (await sentryIdItem.get())?.value;
+
+		if (storedId) {
+			return storedId;
+		}
+
+		const id = crypto.randomUUID();
+		await sentryIdItem.setValue(id).catch(() => {});
+
+		return id;
+	})().catch(() => undefined);
+
+	return sentryUserId;
+};
+
 /** "background", or the page name: "popup", "options", "onboarding"... */
 export const getExtensionContext = (): string => {
 	if (isInBackground()) {
@@ -310,6 +332,12 @@ export const initSentry = (): Scope => {
 			}
 
 			sendings.push(now);
+
+			const id = await getSentryUserId();
+
+			if (id) {
+				event.user = {...event.user, id};
+			}
 
 			const browser = await getBrowserContext();
 
@@ -395,7 +423,9 @@ export const handleError = (
 	const errorTags = {...getApiTags(error), ...getReportTags(error)};
 	const reportTags = Object.keys(errorTags).length ? errorTags : undefined;
 	const route = reportTags?.['route'];
-	const reportKey = route ? `${message} ${route}` : message;
+	// So a broken storage on a cache item does not hide the same error on the session
+	const storageKey = context?.tags?.['storageKey'];
+	const reportKey = [message, route, storageKey].filter(Boolean).join(' ');
 
 	const now = Date.now();
 
@@ -420,9 +450,7 @@ export const handleError = (
 	);
 };
 
-setStorageErrorHandler((error, context) => {
-	handleError(error, undefined, context);
-});
+setStorageErrorHandler(handleError);
 
 export const watchWithSentry = <T>(action: () => T): T => {
 	try {

@@ -4,6 +4,7 @@ import type {ProxyInfo} from '../vpn/proxy/ProxyInfo';
 import {getCurrentStateIfDefined} from '../vpn/state/stateStore';
 import {initProxySettingsWatcher} from '../vpn/proxy/initProxySettingsWatcher';
 import {isApiRequest} from '../vpn/proxy/proxyExclusion';
+import {isBrowserDnsOverHttpsRequest} from '../vpn/proxy/isBrowserDnsOverHttpsRequest';
 import {waiterHostProxyInfo} from '../vpn/proxy/waiterHost';
 import {delay} from './delay';
 import {milliSeconds} from './milliSeconds';
@@ -52,6 +53,12 @@ const handleProxyRequest = (
 	// The state restoration itself calls the API, holding its requests
 	// would be a deadlock, and the API is never proxied anyway
 	if (isApiRequest(requestInfo)) {
+		return null; // direct
+	}
+
+	// With DNS over HTTPS only (network.trr.mode = 3), the API requests above
+	// cannot be resolved while their DNS lookups are held
+	if (isBrowserDnsOverHttpsRequest(requestInfo)) {
 		return null; // direct
 	}
 

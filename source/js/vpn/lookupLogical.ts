@@ -21,6 +21,7 @@ import {
 	recordLookupNameNotFound,
 	wasLookupNameRecentlyNotFound,
 } from './lookups';
+import {slimLogicalServers} from './slimLogicalServers';
 
 /**
  * Should not happen because we called getSortedLogicals() before that builds the cache
@@ -103,7 +104,7 @@ const fetchLogicalLookup = async (name: string, init?: RequestInit) => {
 			}
 		}
 
-		pushLogicalToCache(logical, country, coordinates);
+		pushLogicalToCache(slimLogicalServers(logical), country, coordinates);
 
 		return logical;
 	} catch (error) {

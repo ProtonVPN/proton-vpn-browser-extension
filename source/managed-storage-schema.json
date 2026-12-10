@@ -53,7 +53,7 @@
 				},
 				"prevent-webrtc-leak": {
 					"title": "Prevent IP leak via WebRTC",
-					"description": "If toggled, policy disable_non_proxied_udp will be used so IP cannot be discovered via WebRTC peer-to-peer, however some website using this feature without any fallback may cease to work.",
+					"description": "If toggled, policy disable_non_proxied_udp (or proxy_only on Firefox) will be used so IP cannot be discovered via WebRTC peer-to-peer, however some website using this feature without any fallback may cease to work.",
 					"type": "object",
 					"properties": {
 						"controllable": {"$ref": "controllable"},

@@ -1,3 +1,12 @@
+# 1.3.15
+
+- Firefox: fix a WebRTC leak that could expose your real IP address on pages loaded from the browser cache
+- Firefox: fix connection failures when DNS over HTTPS is set to "Max Protection"
+- Faster server list loading with much less storage used for server load data
+- More reliable behavior when browser storage is temporarily unavailable
+- Update translations
+- Improve error tracing
+
 # 1.3.14
 
 - Improve connection stability (in particular when resuming after computer sleep)

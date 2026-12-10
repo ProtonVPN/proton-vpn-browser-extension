@@ -1,5 +1,7 @@
 import type {Logical} from '../vpn/Logical';
-import {getCachedLocation} from '../account/getLocation';
+import {getCachedLocation, getLocation} from '../account/getLocation';
+import type {IpLocation} from '../account/IpLocation';
+import type {User} from '../account/user/User';
 import {loadCachedUser} from '../account/user/loadCachedUser';
 import {fetchWithUserInfo} from '../account/fetchWithUserInfo';
 import {Feature} from '../vpn/Feature';
@@ -11,13 +13,14 @@ import {telemetryEnabled} from '../config';
 import {getBrowser} from './getBrowser';
 import {planTierDimensionMapper} from './planTierDimensionMapper';
 
-const NO_VALUE = 'n/a';
+export const NO_VALUE = 'n/a';
 
 export enum Event {
 	VPN_CONNECTION = 'vpn_connection',
 	VPN_DISCONNECTION = 'vpn_disconnection',
 	UPSELL_DISPLAY = 'upsell_display',
 	UPSELL_UPGRADE_ATTEMPT = 'upsell_upgrade_attempt',
+	UPSELL_SUCCESS = 'upsell_success',
 }
 
 export enum EventOutcome {
@@ -65,71 +68,113 @@ const getVpnTrigger = (choice?: Choice) => {
 	return 'quick';
 };
 
-export const recordEvent = (
+type TelemetryDestinations = {
+	stats: boolean;
+	business: boolean;
+};
+
+// Disabled on Firefox for Mozilla Add-ons compliance.
+const isTelemetryAllowed = () =>
+	telemetryEnabled && getBrowser().type !== 'firefox';
+
+const getTelemetryDestinations = async (
+	user: User | undefined,
+): Promise<TelemetryDestinations> => {
+	if (!isTelemetryAllowed()) {
+		return {stats: false, business: false};
+	}
+
+	const {value: optIn} = await telemetryOptIn.load();
+
+	return {
+		stats: optIn === true,
+		business: Boolean(user?.VPN?.BusinessEvents),
+	};
+};
+
+/**
+ * Events can be recorded right after sign-in, before anything
+ * has filled the location cache, so it is fetched when missing.
+ */
+const getTelemetryLocation = async (): Promise<IpLocation | undefined> => {
+	const {location} = await getCachedLocation();
+
+	if (location) {
+		return location;
+	}
+
+	try {
+		return await getLocation();
+	} catch {
+		return undefined;
+	}
+};
+
+/**
+ * Resolves to true when the event has been sent to at least one destination.
+ */
+export const recordEvent = async (
 	group: MeasurementGroup,
 	event: Event,
 	dimensions: Record<string, string | number> = {},
 	logical?: Logical,
-): void => {
-	// Disabled on Firefox for Mozilla Add-ons compliance.
-	const isTelemetryAllowed =
-		telemetryEnabled && getBrowser().type !== 'firefox';
-
-	Promise.all([
-		isTelemetryAllowed
-			? telemetryOptIn.load()
-			: new Promise<{value: false}>((resolve) => {
-					resolve({value: false});
-				}),
-		getCachedLocation(),
+): Promise<boolean> => {
+	const [{user}, lastChoice] = await Promise.all([
 		loadCachedUser(),
 		getLastChoice(),
-	]).then(async ([{value: optIn}, {location}, {user}, lastChoice]) => {
-		const userTier = planTierDimensionMapper(user?.VPN?.MaxTier);
-		const formattedDimensions: Record<string, string> = {};
-		const rawDimensions: Record<string, unknown> = {
-			vpn_trigger: getVpnTrigger(lastChoice),
-			...(logical
-				? {
-						vpn_country: logical.ExitCountry || null,
-						server: logical.Name || null,
-						server_features: getFeatureNames(logical.Tier, logical.Features),
-					}
-				: {}),
-			user_country: location?.Country || null,
-			isp: location?.ISP || null,
-			user_tier: userTier,
-			...dimensions,
-		};
+	]);
+	const destinations = await getTelemetryDestinations(user);
 
-		Object.keys(rawDimensions).forEach((dimensionName) => {
-			const value = rawDimensions[dimensionName];
-			formattedDimensions[dimensionName] =
-				typeof value === 'undefined' || value === null ? NO_VALUE : `${value}`;
-		});
+	if (!destinations.stats && !destinations.business) {
+		return false;
+	}
 
-		const body = {
-			MeasurementGroup: group,
-			Event: event,
-			Values: {}, // time_to_connection, session_length
-			Dimensions: formattedDimensions,
-		};
-		const calls = [];
-		const headers = getPriorityHeaders(RequestPriority.OPTIONAL);
+	const location = await getTelemetryLocation();
+	const formattedDimensions: Record<string, string> = {};
+	const rawDimensions: Record<string, unknown> = {
+		vpn_trigger: getVpnTrigger(lastChoice),
+		...(logical
+			? {
+					vpn_country: logical.ExitCountry || null,
+					server: logical.Name || null,
+					server_features: getFeatureNames(logical.Tier, logical.Features),
+				}
+			: {}),
+		user_country: location?.Country || null,
+		isp: location?.ISP || null,
+		user_tier: planTierDimensionMapper(user?.VPN?.MaxTier),
+		...dimensions,
+	};
 
-		if (optIn) {
-			calls.push(fetchApi('data/v1/stats', jsonRequest('POST', body, headers)));
-		}
-
-		if (isTelemetryAllowed && user?.VPN?.BusinessEvents) {
-			calls.push(
-				fetchWithUserInfo(
-					'vpn/v1/business/events',
-					jsonRequest('POST', body, headers),
-				),
-			);
-		}
-
-		await Promise.all(calls);
+	Object.keys(rawDimensions).forEach((dimensionName) => {
+		const value = rawDimensions[dimensionName];
+		formattedDimensions[dimensionName] =
+			typeof value === 'undefined' || value === null ? NO_VALUE : `${value}`;
 	});
+
+	const body = {
+		MeasurementGroup: group,
+		Event: event,
+		Values: {}, // time_to_connection, session_length
+		Dimensions: formattedDimensions,
+	};
+	const calls = [];
+	const headers = getPriorityHeaders(RequestPriority.OPTIONAL);
+
+	if (destinations.stats) {
+		calls.push(fetchApi('data/v1/stats', jsonRequest('POST', body, headers)));
+	}
+
+	if (destinations.business) {
+		calls.push(
+			fetchWithUserInfo(
+				'vpn/v1/business/events',
+				jsonRequest('POST', body, headers),
+			),
+		);
+	}
+
+	await Promise.all(calls);
+
+	return true;
 };

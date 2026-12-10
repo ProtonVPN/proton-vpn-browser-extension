@@ -27,10 +27,17 @@ export const handlePromotionDisplay = async ({
 			return;
 		}
 
-		recordUpsellEvent(Event.UPSELL_DISPLAY, notification, surface, vpnStatus);
-
-		// Only mark as tracked once the event has been handed off to telemetry
-		await addTrackedPromotion(userId, id);
+		// A display not sent (e.g. before opt-in) stays untracked so it can be sent later
+		if (
+			await recordUpsellEvent(
+				Event.UPSELL_DISPLAY,
+				notification,
+				surface,
+				vpnStatus,
+			)
+		) {
+			await addTrackedPromotion(userId, id);
+		}
 	} finally {
 		pendingDisplays.delete(id);
 	}

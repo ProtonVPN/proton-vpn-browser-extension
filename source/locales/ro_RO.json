@@ -98,6 +98,9 @@
 			"Remove ${domain}": [
 				"Eliminare ${domain}"
 			],
+			"Retry": [
+				"Reîncercare"
+			],
 			"Select a city in ${exitCountryName}": [
 				"Selectare un oraș din ${exitCountryName}"
 			],
@@ -268,6 +271,12 @@
 			],
 			"Please try a different keyword": [
 				"Încercați alt cuvânt cheie."
+			],
+			"Proton VPN failed to start.": [
+				"Proton VPN a eșuat să pornească."
+			],
+			"Proton VPN is taking too long to start.": [
+				"Proton VPN durează prea mult să pornească."
 			],
 			"Server not found": [
 				"Server negăsit"

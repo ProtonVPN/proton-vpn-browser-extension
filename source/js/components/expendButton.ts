@@ -1,3 +1,4 @@
+'use popup';
 import {connectionAttributes, describeButton} from './connectionButton';
 
 export const expandButton = <T extends Record<string, string | number>>(

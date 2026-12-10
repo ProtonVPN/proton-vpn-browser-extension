@@ -1,3 +1,4 @@
+'use popup';
 import type {CountryItem} from '../components/countryList';
 
 export const hasSearchScore = (group: CountryItem): boolean =>

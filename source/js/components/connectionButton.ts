@@ -1,3 +1,4 @@
+'use popup';
 import {c} from '../tools/translate';
 import {escapeHtml} from '../tools/escapeHtml';
 import {getKeysAndValues} from '../tools/getKeysAndValues';

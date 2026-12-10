@@ -1,3 +1,4 @@
+'use background';
 /// <reference types="firefox-webext-browser"/>
 import {isHostMatchedByIpMask} from './ip';
 import OnRequestDetails = browser.proxy._OnRequestDetails;

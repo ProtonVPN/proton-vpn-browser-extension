@@ -98,6 +98,9 @@
 			"Remove ${domain}": [
 				"Rimuovi ${domain}"
 			],
+			"Retry": [
+				"Riprova"
+			],
 			"Select a city in ${exitCountryName}": [
 				"Seleziona una città in ${exitCountryName}"
 			],
@@ -120,7 +123,7 @@
 				"Esci dall'account"
 			],
 			"Spoof canvas": [
-				"Falsifica area di lavoro"
+				"Falsifica l'area di lavoro"
 			],
 			"Spoof graphics card": [
 				"Falsifica la scheda grafica"
@@ -265,6 +268,12 @@
 			],
 			"Please try a different keyword": [
 				"Prova con un termine diverso"
+			],
+			"Proton VPN failed to start.": [
+				"Avvio di Proton VPN non riuscito."
+			],
+			"Proton VPN is taking too long to start.": [
+				"Proton VPN sta impiegando troppo tempo ad avviarsi."
 			],
 			"Server not found": [
 				"Server non trovato"
@@ -510,7 +519,7 @@
 				"Aiutaci a diffondere la voce con una valutazione sul Web Store."
 			],
 			"Please upgrade your browser first to enable those options (Firefox ${version} or later).": [
-				"Per prima cosa aggiornare il browser per abilitare quelle opzioni (Firefox ${version} o versioni successive)."
+				"Per prima cosa aggiorna il browser per abilitare quelle opzioni (Firefox ${version} o versioni successive)."
 			],
 			"Present the main language of the VPN server country. Websites may then be displayed in that language.": [
 				"Imposta la lingua principale del paese del server VPN. I siti potranno quindi essere visualizzati in quella lingua."

@@ -1,3 +1,4 @@
+'use popup';
 import {getCountryCode} from './getCountryCode';
 
 export const getCountryFlag = (country: string, vocalized = false) => {

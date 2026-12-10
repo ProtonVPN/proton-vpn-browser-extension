@@ -1,7 +1,8 @@
 import {TransactionError} from './TransactionError';
 import {delay} from './delay';
-import {unsafeRandom} from './random';
 import {milliSeconds} from './milliSeconds';
+import {isObject} from './isObject';
+import {hasOwnKey} from './hasOwnKey';
 
 /** Browser Storage API https://developer.chrome.com/docs/extensions/reference/api/storage */
 export enum Storage {
@@ -32,14 +33,26 @@ export type StorageErrorContext = {tags: Record<string, string>};
 
 export type StorageErrorHandler = (
 	error: unknown,
+	sampleRate: number | undefined,
 	context: StorageErrorContext,
 ) => void;
+
+type StorageOperation = 'get' | 'load' | 'set' | 'delete';
 
 /** Max errors kept while no handler is registered yet */
 const maxPendingStorageErrors = 10;
 
 let storageErrorHandler: StorageErrorHandler | undefined;
-const pendingStorageErrors: [unknown, StorageErrorContext][] = [];
+const pendingStorageErrors: [unknown, number, StorageErrorContext][] = [];
+
+export const storageConfig = {
+	// Measure only 20% of the storage failure for trend analysis
+	failureMeasureRatio: 0.2,
+	/** Data we cannot fetch again (losing the session signs the user out), failures always reported */
+	criticalKeys: ['session'],
+	/** Wait before retrying an operation that failed with a transient error */
+	retryDelay: 200,
+};
 
 export const setStorageErrorHandler = (
 	handler: StorageErrorHandler | undefined,
@@ -49,28 +62,52 @@ export const setStorageErrorHandler = (
 	if (handler) {
 		pendingStorageErrors
 			.splice(0, pendingStorageErrors.length)
-			.forEach(([error, context]) => handler(error, context));
+			.forEach(([error, sampleRate, context]) =>
+				handler(error, sampleRate, context),
+			);
 	}
 };
 
-const reportStorageError = (error: unknown, context: StorageErrorContext) => {
+const reportStorageError = (
+	error: unknown,
+	key: string,
+	storage: Storage,
+	operation: StorageOperation,
+	extraTags: Record<string, string> = {},
+) => {
+	const context: StorageErrorContext = {
+		tags: {
+			storageKey: key,
+			storageArea: storage,
+			storageOperation: operation,
+			...extraTags,
+		},
+	};
+
+	const sampleRate = storageConfig.criticalKeys.includes(key)
+		? 1
+		: storageConfig.failureMeasureRatio;
+
 	if (storageErrorHandler) {
-		storageErrorHandler(error, context);
+		storageErrorHandler(error, sampleRate, context);
 
 		return;
 	}
 
 	if (pendingStorageErrors.length < maxPendingStorageErrors) {
-		pendingStorageErrors.push([error, context]);
+		pendingStorageErrors.push([error, sampleRate, context]);
 	}
 };
 
-const getFallbackStorage = (storage: Storage) =>
-	storage === Storage.SESSION ? sessionStorage : localStorage;
+/** Web Storage API, undefined where it does not exist (e.g. MV3 service worker) */
+const getFallbackStorage = (
+	storage: Storage,
+): typeof localStorage | undefined => {
+	if (storage === Storage.SESSION) {
+		return typeof sessionStorage === 'undefined' ? undefined : sessionStorage;
+	}
 
-export const storageConfig = {
-	// Measure only 1% of the storage failure for trend analyze
-	failureMeasureRatio: 0.01,
+	return typeof localStorage === 'undefined' ? undefined : localStorage;
 };
 
 const withoutPersistentStorage = <T>(
@@ -89,17 +126,89 @@ const withoutPersistentStorage = <T>(
 		throw error;
 	}
 
-	// Only send a sample of the errors, randomness for sampling doesn't need
-	// to be cryptographically secure.
-	if (unsafeRandom() < storageConfig.failureMeasureRatio) {
-		// Throw async so it does not block the fallback but can be collected by Sentry
-		setTimeout(() => {
-			throw error;
-		}, 1);
-	}
-
 	return callback(root.bexStorage || (root.bexStorage = {}));
 };
+
+/**
+ * With a callback, failures are only visible in runtime.lastError.
+ * A returned promise is followed too, for implementations ignoring the callback.
+ */
+const callStorage = <R = void>(
+	call: (callback: (result?: R) => void) => unknown,
+) =>
+	new Promise<R | undefined>((resolve, reject) => {
+		const returned = call((result) => {
+			const lastError = chrome.runtime?.lastError;
+
+			if (lastError) {
+				reject(new Error(lastError.message));
+
+				return;
+			}
+
+			resolve(result);
+		});
+
+		if (typeof (returned as Promise<R> | undefined)?.then === 'function') {
+			(returned as Promise<R>).then(resolve, reject);
+		}
+	});
+
+const readArea = (storage: Storage, prefixedKey: string) =>
+	callStorage<Record<string, unknown>>((callback) =>
+		chrome.storage[storage].get(prefixedKey, callback),
+	);
+
+const transientErrors = [
+	// Chrome LevelDB, e.g. "IO error: .../LOCK: File currently in use."
+	/^IO error:/i,
+	// Firefox hides the IndexedDB error behind this message, so we can't tell
+	/^An unexpected error occurred/i,
+];
+
+const isTransientStorageError = (error: unknown) => {
+	const message = error instanceof Error ? error.message : String(error);
+
+	return transientErrors.some((pattern) => pattern.test(message));
+};
+
+const retriedErrors = new WeakSet<object>();
+
+/** Retry once after a delay if the error may be transient */
+const retryIfTransient = async <R>(
+	action: () => Promise<R>,
+	onRecovered: (error: unknown) => void,
+): Promise<R> => {
+	try {
+		return await action();
+	} catch (error) {
+		if (!isTransientStorageError(error)) {
+			throw error;
+		}
+
+		await delay(storageConfig.retryDelay);
+
+		try {
+			const result = await action();
+			onRecovered(error);
+
+			return result;
+		} catch (retryError) {
+			if (isObject(retryError)) {
+				retriedErrors.add(retryError);
+			}
+
+			throw retryError;
+		}
+	}
+};
+
+const getRetryTags = (error: unknown): Record<string, string> =>
+	isObject(error) && retriedErrors.has(error) ? {storageRetry: 'failed'} : {};
+
+const recoveredTags = {storageRetry: 'recovered'};
+
+const fallbackTags = {storageFallback: 'webStorage'};
 
 export const storage = {
 	async getItem<T extends object, D extends T | undefined = T | undefined>(
@@ -110,51 +219,56 @@ export const storage = {
 		const prefixedKey = storagePrefix + key;
 
 		try {
-			const data = await new Promise((resolve) => {
-				chrome.storage[storage].get(prefixedKey, resolve);
-			});
+			return await retryIfTransient(
+				async () => {
+					const data = await readArea(storage, prefixedKey);
 
-			if (
-				typeof data === 'object' &&
-				Object.prototype.hasOwnProperty.call(data, prefixedKey)
-			) {
-				return (data as Record<string, T>)[prefixedKey] as T;
-			}
+					if (hasOwnKey(data, prefixedKey)) {
+						return data[prefixedKey] as T;
+					}
 
-			if (storage === Storage.LOCAL && Storage.SESSION in chrome.storage) {
-				const data = await new Promise((resolve) => {
-					chrome.storage[Storage.SESSION].get(prefixedKey, resolve);
-				});
+					if (storage === Storage.LOCAL && Storage.SESSION in chrome.storage) {
+						const fallbackData = await readArea(Storage.SESSION, prefixedKey);
 
-				if (
-					typeof data === 'object' &&
-					Object.prototype.hasOwnProperty.call(data, prefixedKey)
-				) {
-					return (data as Record<string, T>)[prefixedKey] as T;
-				}
-			}
+						if (hasOwnKey(fallbackData, prefixedKey)) {
+							return fallbackData[prefixedKey] as T;
+						}
+					}
 
-			return defaultValue;
+					return defaultValue;
+				},
+				(error) => {
+					reportStorageError(error, key, storage, 'get', recoveredTags);
+				},
+			);
 		} catch (firstError) {
-			reportStorageError(firstError, {tags: {storageKey: key}});
+			reportStorageError(
+				firstError,
+				key,
+				storage,
+				'get',
+				getRetryTags(firstError),
+			);
 
 			try {
 				const fallbackStorage = getFallbackStorage(storage);
 
-				const rawItem = await fallbackStorage.getItem(prefixedKey);
+				if (fallbackStorage) {
+					const rawItem = fallbackStorage.getItem(prefixedKey);
 
-				if (typeof rawItem === 'string') {
-					return JSON.parse(rawItem);
+					if (typeof rawItem === 'string') {
+						return JSON.parse(rawItem);
+					}
+
+					return defaultValue;
 				}
-
-				return defaultValue;
-			} catch {
-				return withoutPersistentStorage(firstError, (lastStorage) =>
-					Object.prototype.hasOwnProperty.call(lastStorage, key)
-						? (lastStorage[key] as T)
-						: defaultValue,
-				);
+			} catch (secondError) {
+				reportStorageError(secondError, key, storage, 'get', fallbackTags);
 			}
+
+			return withoutPersistentStorage(firstError, (lastStorage) =>
+				hasOwnKey(lastStorage, key) ? (lastStorage[key] as T) : defaultValue,
+			);
 		}
 	},
 	async setItem(
@@ -165,19 +279,41 @@ export const storage = {
 		const prefixedKey = storagePrefix + key;
 
 		try {
-			await chrome.storage[storage].set({[prefixedKey]: value});
+			await retryIfTransient(
+				() =>
+					callStorage((callback) =>
+						chrome.storage[storage].set({[prefixedKey]: value}, callback),
+					),
+				(error) => {
+					reportStorageError(error, key, storage, 'set', recoveredTags);
+				},
+			);
 		} catch (firstError) {
-			reportStorageError(firstError, {tags: {storageKey: key}});
+			reportStorageError(
+				firstError,
+				key,
+				storage,
+				'set',
+				getRetryTags(firstError),
+			);
 
 			const rawItem = JSON.stringify(value);
 
 			try {
-				getFallbackStorage(storage).setItem(prefixedKey, rawItem);
-			} catch {
-				withoutPersistentStorage(firstError, (lastStorage) => {
-					lastStorage[key] = value;
-				});
+				const fallbackStorage = getFallbackStorage(storage);
+
+				if (fallbackStorage) {
+					fallbackStorage.setItem(prefixedKey, rawItem);
+
+					return;
+				}
+			} catch (secondError) {
+				reportStorageError(secondError, key, storage, 'set', fallbackTags);
 			}
+
+			withoutPersistentStorage(firstError, (lastStorage) => {
+				lastStorage[key] = value;
+			});
 		}
 	},
 	async removeItem(
@@ -187,17 +323,39 @@ export const storage = {
 		const prefixedKey = storagePrefix + key;
 
 		try {
-			await chrome.storage[storage].remove(prefixedKey);
+			await retryIfTransient(
+				() =>
+					callStorage((callback) =>
+						chrome.storage[storage].remove(prefixedKey, callback),
+					),
+				(error) => {
+					reportStorageError(error, key, storage, 'delete', recoveredTags);
+				},
+			);
 		} catch (firstError) {
-			reportStorageError(firstError, {tags: {storageKey: key}});
+			reportStorageError(
+				firstError,
+				key,
+				storage,
+				'delete',
+				getRetryTags(firstError),
+			);
 
 			try {
-				getFallbackStorage(storage).removeItem(prefixedKey);
-			} catch {
-				withoutPersistentStorage(firstError, (lastStorage) => {
-					delete lastStorage[key];
-				});
+				const fallbackStorage = getFallbackStorage(storage);
+
+				if (fallbackStorage) {
+					fallbackStorage.removeItem(prefixedKey);
+
+					return;
+				}
+			} catch (secondError) {
+				reportStorageError(secondError, key, storage, 'delete', fallbackTags);
 			}
+
+			withoutPersistentStorage(firstError, (lastStorage) => {
+				delete lastStorage[key];
+			});
 		}
 	},
 	item<
@@ -261,7 +419,13 @@ export const storage = {
 
 					return typeof value === 'object' ? value : {};
 				} catch (e) {
-					reportStorageError(e, {tags: {storageKey: key}});
+					// Already reported by getItem()
+					// But we'll record it for now with a separate operation name
+					// Because here we can have either cache loss (user, list of servers) that are fine
+					// (they'll just get re-fetched).
+					// Or returning {} for storedSession or storedCredentials which is way worse as it cause silent
+					// bugs (respectively logout and disconnection).
+					reportStorageError(e, key, storage, 'load');
 
 					return {};
 				}

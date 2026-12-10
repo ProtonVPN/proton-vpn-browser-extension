@@ -1,3 +1,4 @@
+'use background';
 /// <reference types="firefox-webext-browser"/>
 import {apiDomainsExclusion} from '../../config';
 import {matchDomainList} from '../../tools/matchDomainList';

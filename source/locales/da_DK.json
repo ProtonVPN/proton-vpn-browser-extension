@@ -29,6 +29,9 @@
 			"Close the banner": [
 				"Luk banneret"
 			],
+			"Configure fingerprint protection": [
+				"Konfigurer beskyttelse mod fingerprinting"
+			],
 			"Configure split tunneling": [
 				"Konfigurér split tunneling"
 			],
@@ -104,6 +107,9 @@
 			"Select entry country with exit in ${exitCountryName}": [
 				"Vælg indgangsland med udgang i ${exitCountryName}."
 			],
+			"Set up fingerprint protection": [
+				"Konfigurer beskyttelses mod fingerprinting"
+			],
 			"Sign in": [
 				"Log ind"
 			],
@@ -112,6 +118,48 @@
 			],
 			"Sign out": [
 				"Log ud"
+			],
+			"Spoof canvas": [
+				"Spoof kanvas"
+			],
+			"Spoof graphics card": [
+				"Spoof grafikkort"
+			],
+			"Spoof hardware": [
+				"Spoof hardware"
+			],
+			"Spoof language": [
+				"Spoof sprog"
+			],
+			"Spoof operating system": [
+				"Spoof operativsystem"
+			],
+			"Spoof screen": [
+				"Spoof skærm"
+			],
+			"Spoof timezone": [
+				"Spoof tidszone"
+			],
+			"Stop spoofing canvas": [
+				"Stop spoofing af kanvas"
+			],
+			"Stop spoofing graphics card": [
+				"Stop spoofing af graffikort"
+			],
+			"Stop spoofing hardware": [
+				"Stop spoofing af hardware"
+			],
+			"Stop spoofing language": [
+				"Stop spoofing af sprog"
+			],
+			"Stop spoofing operating system": [
+				"Stop spoofing af operativsystem"
+			],
+			"Stop spoofing screen": [
+				"Stop spoofing af skærm"
+			],
+			"Stop spoofing timezone": [
+				"Stop spoofing af tidszone"
 			],
 			"Subscribe to connect more devices": [
 				"Abonner for at forbinde flere enheder"
@@ -265,6 +313,9 @@
 			"Access Proton VPN via this icon": [
 				"Få adgang til Proton VPN via denne ikon"
 			],
+			"Add invisible noise to images websites read from your browser, different for each site and each server, so they can't be used to follow you.": [
+				"Tilføj usynlig støj til billeder, som hjemmesider læser fra din browser. Støjen er unik for hver hjemmeside og hver server, så det kan ikke bruges til at tracke dig."
+			],
 			"Allow Proton VPN to protect your traffic in incognito windows. Open the menu → Extensions → Manage Extensions → Proton VPN → Details → Allow in Incognito.": [
 				"Giv Proton VPN tilladelse til at beskytte din traffik i inkognitovinduer. Åbn menuen → Udvidelser → Administrer Udvidelser → Proton VPN → Detaljer → Tillad i Inkognito."
 			],
@@ -385,6 +436,9 @@
 			"Fastest free server": [
 				"Hurtigste gratis server"
 			],
+			"Fingerprint protection": [
+				"Beskyttelse mod fingerprinting"
+			],
 			"Follow these simple steps to get the best experience using Proton VPN": [
 				"Følg disse enkle trin for at få den bedste oplevelse med Proton VPN"
 			],
@@ -434,6 +488,9 @@
 			"On": [
 				"Til"
 			],
+			"Only applied while connected, real values are restored when you disconnect. Pages opened before connecting need to be reloaded.": [
+				"Kun anvendt når du er forbundet. De rigtige værdier vender tilbage når du slår forbindelsen fra. Sider som allerede var åbnet du blev forbundet skal genindlæses."
+			],
 			"Open source VPN": [
 				"Open source-VPN"
 			],
@@ -451,6 +508,12 @@
 			],
 			"Please help us spread the word with a Web Store rating.": [
 				"Hjælp os med at sprede budskabet med en vurdering i webbutikken."
+			],
+			"Please upgrade your browser first to enable those options (Firefox ${version} or later).": [
+				"Opgrader først din browser for at aktivere disse indstillinger (Firefox ${version} eller senere)."
+			],
+			"Present the main language of the VPN server country. Websites may then be displayed in that language.": [
+				"Angiv det mest almindelige sprog for landet, som VPN-serveren er placeret i. Hjemmesider bliver muligvis vist på det sprog."
 			],
 			"Press <b>Next</b>, then click <b>Allow</b> on the pop-up from your browser.": [
 				"Tryk <b>Næste</b>, og klik så på <b>Tillad</b> på din browsers pop-up."
@@ -479,6 +542,18 @@
 			],
 			"Remember the last countries/cities/servers I connected to and show them at the\ntop of the list.": [
 				"Husk de seneste lande/byer/servere, jeg har forbundet til, og vis dem øverst på listen."
+			],
+			"Report a common graphics card for your operating system instead of your real one.": [
+				"Angiv et almindeligt grafikkort for dit operativsystem i stedet for dit rigtige."
+			],
+			"Report a common number of processor cores and amount of memory.": [
+				"Angiv et almindeligt antal processor-kerner og en almindelig mængde hukommelse."
+			],
+			"Report a single, common screen (1920×1080) instead of your real resolution and number of screens.": [
+				"Angiv en enkelt, almindelig skærm (1920x1080) i stedet din rigtige opløsning og dit antal af skærme."
+			],
+			"Report the most common operating system (Windows) for your browser.": [
+				"Angiv det mest almindelige operativsystem (Windows) for din browser."
 			],
 			"Retired server": [
 				"Udgået server"
@@ -537,6 +612,9 @@
 			"Usage data helps us overcome VPN blocks and improve app performance.": [
 				"Brugsdata hjælper os med at overvinde VPN-blokeringer og forbedre appens ydeevne."
 			],
+			"Use the timezone of the VPN server location instead of your real one.": [
+				"Brug tidszonen for landet, som VPN-serveren er placeret i, i stedet for din egen."
+			],
 			"User": [
 				"Bruger"
 			],
@@ -555,14 +633,23 @@
 			"We prioritize your privacy above all. We don't track your browsing and keep no logs. To authenticate your connection, your account session ID is sent to our servers, this is required for the extension to work": [
 				"Vi sætter dit privatliv højere end alt andet. Vi sporer ikke din browsing og fører ingen logfiler. For at godkende din forbindelse bliver dit kontosessions-ID sendt til vores severe, hvilket kræves for at udvidelsen virker"
 			],
+			"Websites can recognize your browser from a combination of small details, even behind a VPN. Make those details look like the ones of many other users.": [
+				"Hjemmesider kan genkende din browser fra en kombination af små detaljer, selv bag en VPN. Få de detaljer til at ligne mange andres."
+			],
 			"Websites won't load until your device is back online. This isn't caused by the VPN: your settings are kept and you'll be protected as soon as your internet connection returns.": [
 				"Websider bliver ikke indlæst før du er online igen. Dette skyldes ikke VPN-forbindelsen: dine indstillinger bevares og du bliver beskyttet så snart din internetforbindelse er tilbage."
+			],
+			"While connected, blend in with the crowd: timezone, language, screen and more.": [
+				"Skjul dig i mængden når du er forbundet: tidszone, sprog, skærm og mere."
 			],
 			"You're offline": [
 				"Du er offline"
 			],
 			"You're signed in": [
 				"Du er logget ind"
+			],
+			"Your IP address is hidden, but your browser can still be recognized by its timezone, language, screen and more. Blend in with the crowd?": [
+				"Din IP-adresse er skjult, men din browser kan stadig genkendes af dens tidszone, sprog, skærm og mere. Skjul dig i mængden?"
 			],
 			"Your network appears to be blocking Proton, and this extension can't bypass this block. The desktop app likely can, ${link}.": [
 				"Dit netværk ser ud til at blokere Proton, og denne udvidelse kan ikke omgå denne blokering. Det kan desktop-appen sandsynligvis, ${link}."
@@ -577,6 +664,9 @@
 			],
 			"Auto connect": [
 				"Forbind automatisk"
+			],
+			"Canvas": [
+				"Kanvas"
 			],
 			"Cities": [
 				"Byer"
@@ -602,6 +692,9 @@
 			"Exact match": [
 				"Nøjagtigt match"
 			],
+			"Fingerprint protection": [
+				"Beskyttelse mod fingerprinting"
+			],
 			"Free": [
 				"Gratis"
 			],
@@ -614,14 +707,26 @@
 			"Free servers (${count})": [
 				"Gratis servere (${count})"
 			],
+			"Graphics card": [
+				"Grafikkort"
+			],
+			"Hardware": [
+				"Hardware"
+			],
 			"Internal servers (${count})": [
 				"Interne servere (${count})"
+			],
+			"Language": [
+				"Sprog"
 			],
 			"Need help?": [
 				"Behov for hjælp?"
 			],
 			"Notifications": [
 				"Meddelelser"
+			],
+			"Operating system": [
+				"Operativsystem"
 			],
 			"Other": [
 				"Andet"
@@ -632,6 +737,9 @@
 			"Protected": [
 				"Beskyttet"
 			],
+			"Screen": [
+				"Skærm"
+			],
 			"Server": [
 				"Server",
 				"Servere"
@@ -641,6 +749,9 @@
 			],
 			"Split tunneling": [
 				"Split tunneling"
+			],
+			"Timezone": [
+				"Tidszone"
 			],
 			"Unprotected": [
 				"Ubeskyttet"

@@ -1,3 +1,4 @@
+'use popup';
 import {connectionAttributes, describeButton} from './connectionButton';
 import {upgradeButton} from './upgradeButton';
 import {via} from './via';

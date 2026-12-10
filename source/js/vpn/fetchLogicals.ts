@@ -13,6 +13,7 @@ import {
 	updateLogicalCacheLoads,
 } from './storeLogicalListInCache';
 import {getCities} from './getCities';
+import {slimLogicalServers} from './slimLogicalServers';
 
 type RawResponseData = {
 	LogicalServers: Logical[];
@@ -47,7 +48,7 @@ const formatResponse = (
 	response: Response,
 	data: RawResponseData,
 ): FormattedResponse => ({
-	logicals: data.LogicalServers,
+	logicals: data.LogicalServers.map(slimLogicalServers),
 	lastModified: response.headers.get('Last-Modified'),
 	statusId: data.StatusID,
 });

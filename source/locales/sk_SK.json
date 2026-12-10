@@ -98,6 +98,9 @@
 			"Remove ${domain}": [
 				"Odstrániť ${domain}"
 			],
+			"Retry": [
+				"Skúsiť znova"
+			],
 			"Select a city in ${exitCountryName}": [
 				"Vyberte mesto v štáte ${exitCountryName}"
 			],
@@ -271,6 +274,12 @@
 			],
 			"Please try a different keyword": [
 				"Skúste iné kľúčové slovo, prosím"
+			],
+			"Proton VPN failed to start.": [
+				"Proton VPN sa nepodarilo spustiť."
+			],
+			"Proton VPN is taking too long to start.": [
+				"Spúšťanie Proton VPN trvá príliš dlho."
 			],
 			"Server not found": [
 				"Server nebol nájdený"

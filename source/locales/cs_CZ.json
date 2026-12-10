@@ -29,6 +29,9 @@
 			"Close the banner": [
 				"Zavřít banner"
 			],
+			"Configure fingerprint protection": [
+				"Nastavit ochranu digitálního otisku"
+			],
 			"Configure split tunneling": [
 				"Nastavit split tunneling"
 			],
@@ -95,6 +98,9 @@
 			"Remove ${domain}": [
 				"Odstranit ${domain}"
 			],
+			"Retry": [
+				"Opakovat"
+			],
 			"Select a city in ${exitCountryName}": [
 				"Vyberte město v ${exitCountryName}"
 			],
@@ -104,6 +110,9 @@
 			"Select entry country with exit in ${exitCountryName}": [
 				"Vyberte vstupní zemi s výstupem v ${exitCountryName}"
 			],
+			"Set up fingerprint protection": [
+				"Nastavit ochranu digitálního otisku"
+			],
 			"Sign in": [
 				"Přihlásit se"
 			],
@@ -112,6 +121,48 @@
 			],
 			"Sign out": [
 				"Odhlásit se"
+			],
+			"Spoof canvas": [
+				"Podvrhnout plátno"
+			],
+			"Spoof graphics card": [
+				"Podvržená grafická karta"
+			],
+			"Spoof hardware": [
+				"Podvrhnout hardware"
+			],
+			"Spoof language": [
+				"Podvržený jazyk"
+			],
+			"Spoof operating system": [
+				"Podvrhnout operační systém"
+			],
+			"Spoof screen": [
+				"Podvrhnout obrazovku"
+			],
+			"Spoof timezone": [
+				"Podvrhnout časové pásmo"
+			],
+			"Stop spoofing canvas": [
+				"Zastavit podvrhování plátna"
+			],
+			"Stop spoofing graphics card": [
+				"Zastavit podvrhování grafické karty"
+			],
+			"Stop spoofing hardware": [
+				"Vypnout podvrhování hardwaru"
+			],
+			"Stop spoofing language": [
+				"Vypnout podvrhování jazyka"
+			],
+			"Stop spoofing operating system": [
+				"Zastavit podvrhování operačního systému"
+			],
+			"Stop spoofing screen": [
+				"Zastavit podvrhování obrazovky"
+			],
+			"Stop spoofing timezone": [
+				"Zastavit podvrhování časového pásma"
 			],
 			"Subscribe to connect more devices": [
 				"Pro připojení více zařízení si kupte předplatné"
@@ -224,6 +275,12 @@
 			"Please try a different keyword": [
 				"Prosím zkuste jiné klíčové slovo"
 			],
+			"Proton VPN failed to start.": [
+				"Spuštění Proton VPN se nepodařilo."
+			],
+			"Proton VPN is taking too long to start.": [
+				"Spuštění Proton VPN trvá příliš dlouho."
+			],
 			"Server not found": [
 				"Server nenalezen"
 			],
@@ -270,6 +327,9 @@
 			],
 			"Access Proton VPN via this icon": [
 				"Přistupujte k Proton VPN přes tuto ikonu"
+			],
+			"Add invisible noise to images websites read from your browser, different for each site and each server, so they can't be used to follow you.": [
+				"Přidat neviditelný šum do obrázků, které weby čtou z vašeho prohlížeče, pokaždé jiný pro každý web i server, aby vás podle nich nešlo sledovat."
 			],
 			"Allow Proton VPN to protect your traffic in incognito windows. Open the menu → Extensions → Manage Extensions → Proton VPN → Details → Allow in Incognito.": [
 				"Povolte Proton VPN, aby chránila váš provoz v oknech v anonymním režimu. Otevřete nabídku → Rozšíření → Spravovat rozšíření → Proton VPN → Detaily → Povolit v anonymním režimu."
@@ -346,6 +406,9 @@
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
 				"Hlášení o pádech nám pomáhají opravovat chyby, rozpoznat firewally a předcházet blokování VPN."
 			],
+			"Current version": [
+				"Aktuální verze"
+			],
 			"Decide which websites are protected by VPN.": [
 				"Rozhodněte se, které webové stránky budou chráněny VPN."
 			],
@@ -387,6 +450,9 @@
 			],
 			"Fastest free server": [
 				"Nejrychlejší bezplatný server"
+			],
+			"Fingerprint protection": [
+				"Ochrana digitálního otisku"
 			],
 			"Follow these simple steps to get the best experience using Proton VPN": [
 				"Postupujte podle následujících jednoduchých kroků, abyste měli co nejlepší zážitek s používáním Proton VPN"
@@ -439,6 +505,9 @@
 			"On": [
 				"Zap."
 			],
+			"Only applied while connected, real values are restored when you disconnect. Pages opened before connecting need to be reloaded.": [
+				"Platí pouze po dobu připojení, po odpojení se obnoví původní hodnoty. Stránky otevřené před připojením je nutné znovu načíst."
+			],
 			"Open source VPN": [
 				"VPN s otevřeným zdrojovým kódem"
 			],
@@ -456,6 +525,12 @@
 			],
 			"Please help us spread the word with a Web Store rating.": [
 				"Prosím, pomozte nám šířit povědomí hodnocením ve webovém obchodě."
+			],
+			"Please upgrade your browser first to enable those options (Firefox ${version} or later).": [
+				"Pro aktivaci těchto možností nejprve aktualizujte svůj prohlížeč (Firefox ${version} nebo novější)."
+			],
+			"Present the main language of the VPN server country. Websites may then be displayed in that language.": [
+				"Nastaví hlavní jazyk země, ve které se nachází VPN server. Webové stránky se pak mohou zobrazovat v tomto jazyce."
 			],
 			"Press <b>Next</b>, then click <b>Allow</b> on the pop-up from your browser.": [
 				"Stiskněte <b>Další</b>, pak klikněte na <b>Povolit</b> ve vyskakovacím okně vašeho prohlížeče."
@@ -486,6 +561,18 @@
 			],
 			"Remember the last countries/cities/servers I connected to and show them at the\ntop of the list.": [
 				"Pamatovat poslední země/města/servery, ke kterým jsem se připojil(a) a zobrazit je v\nhorní části seznamu."
+			],
+			"Report a common graphics card for your operating system instead of your real one.": [
+				"Místo skutečné grafické karty hlásit běžnou grafickou kartu pro váš operační systém."
+			],
+			"Report a common number of processor cores and amount of memory.": [
+				"Uvést běžný počet jader procesoru a množství paměti."
+			],
+			"Report a single, common screen (1920×1080) instead of your real resolution and number of screens.": [
+				"Hlásit jednu běžnou obrazovku (1920×1080) místo skutečného rozlišení a počtu obrazovek."
+			],
+			"Report the most common operating system (Windows) for your browser.": [
+				"Nahlásit webům nejběžnější operační systém (Windows) pro váš prohlížeč."
 			],
 			"Retired server": [
 				"Zastaralý server"
@@ -544,6 +631,9 @@
 			"Usage data helps us overcome VPN blocks and improve app performance.": [
 				"Údaje o používání nám pomáhají obcházet blokování VPN a vylepšovat výkon aplikace."
 			],
+			"Use the timezone of the VPN server location instead of your real one.": [
+				"Použít časové pásmo umístění VPN serveru místo vašeho skutečného."
+			],
 			"User": [
 				"Uživatel"
 			],
@@ -562,14 +652,23 @@
 			"We prioritize your privacy above all. We don't track your browsing and keep no logs. To authenticate your connection, your account session ID is sent to our servers, this is required for the extension to work": [
 				"Vaše soukromí je pro nás na prvním místě. Nesledujeme vaši aktivitu při procházení webu a neuchováváme žádné logy. K ověření vašeho připojení se na naše servery odesílá ID relace vašeho účtu; to je nezbytné pro správnou funkci rozšíření."
 			],
+			"Websites can recognize your browser from a combination of small details, even behind a VPN. Make those details look like the ones of many other users.": [
+				"Weby dokážou váš prohlížeč poznat podle kombinace drobných detailů, i když používáte VPN. Sjednoťte tyto údaje tak, aby splynuly s ostatními uživateli."
+			],
 			"Websites won't load until your device is back online. This isn't caused by the VPN: your settings are kept and you'll be protected as soon as your internet connection returns.": [
 				"Webové stránky se nenačtou, dokud nebude vaše zařízení opět online. Tento stav nezpůsobuje VPN: vaše nastavení zůstává zachováno a jakmile se připojení k internetu obnoví, budete opět chráněni."
+			],
+			"While connected, blend in with the crowd: timezone, language, screen and more.": [
+				"Během připojení splyňte s davem: časové pásmo, jazyk, rozlišení obrazovky a další."
 			],
 			"You're offline": [
 				"Jste v režimu offline"
 			],
 			"You're signed in": [
 				"Jste přihlášeni"
+			],
+			"Your IP address is hidden, but your browser can still be recognized by its timezone, language, screen and more. Blend in with the crowd?": [
+				"IP adresu máte skrytou, prohlížeč vás ale pořád prozradí časovým pásmem, jazykem, obrazovkou a dalším. Splynout s davem?"
 			],
 			"Your network appears to be blocking Proton, and this extension can't bypass this block. The desktop app likely can, ${link}.": [
 				"Zdá se, že vaše síť blokuje Proton a toto rozšíření nedokáže toto blokování obejít. Desktopová aplikace to pravděpodobně dokáže, ${link}."
@@ -584,6 +683,9 @@
 			],
 			"Auto connect": [
 				"Automatické připojení"
+			],
+			"Canvas": [
+				"Plátno"
 			],
 			"Cities": [
 				"Města"
@@ -615,6 +717,9 @@
 			"Exact match": [
 				"Přesná shoda"
 			],
+			"Fingerprint protection": [
+				"Ochrana digitálního otisku"
+			],
 			"Free": [
 				"Zdarma"
 			],
@@ -627,14 +732,26 @@
 			"Free servers (${count})": [
 				"Bezplatné servery (${count})"
 			],
+			"Graphics card": [
+				"Grafická karta"
+			],
+			"Hardware": [
+				"Hardware"
+			],
 			"Internal servers (${count})": [
 				"Interní servery (${count})"
+			],
+			"Language": [
+				"Jazyk"
 			],
 			"Need help?": [
 				"Potřebujete poradit?"
 			],
 			"Notifications": [
 				"Upozornění"
+			],
+			"Operating system": [
+				"Operační systém"
 			],
 			"Other": [
 				"Ostatní"
@@ -644,6 +761,9 @@
 			],
 			"Protected": [
 				"Chráněno"
+			],
+			"Screen": [
+				"Obrazovka"
 			],
 			"Server": [
 				"Server",
@@ -656,6 +776,9 @@
 			],
 			"Split tunneling": [
 				"Split tunneling"
+			],
+			"Timezone": [
+				"Časové pásmo"
 			],
 			"Unprotected": [
 				"Nechráněno"

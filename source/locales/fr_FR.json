@@ -98,6 +98,9 @@
 			"Remove ${domain}": [
 				"Retirer ${domain}"
 			],
+			"Retry": [
+				"Réessayer"
+			],
 			"Select a city in ${exitCountryName}": [
 				"Sélectionner une ville du pays ${exitCountryName}"
 			],
@@ -265,6 +268,12 @@
 			],
 			"Please try a different keyword": [
 				"Nous vous invitons à essayer un autre mot-clé."
+			],
+			"Proton VPN failed to start.": [
+				"Proton VPN n'a pas pu démarrer."
+			],
+			"Proton VPN is taking too long to start.": [
+				"Proton VPN prend trop de temps à démarrer."
 			],
 			"Server not found": [
 				"Le serveur n'a pas été trouvé."

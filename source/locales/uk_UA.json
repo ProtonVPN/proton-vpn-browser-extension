@@ -26,6 +26,12 @@
 			"Change server": [
 				"Змінити сервер"
 			],
+			"Close the banner": [
+				"Закрити банер"
+			],
+			"Configure fingerprint protection": [
+				"Налаштувати захист від зчитування цифрового відбитка"
+			],
 			"Configure split tunneling": [
 				"Налаштувати роздільне тунелювання"
 			],
@@ -80,6 +86,9 @@
 			"Next": [
 				"Далі"
 			],
+			"Open settings": [
+				"Відкрити налаштування"
+			],
 			"Quick connect": [
 				"Швидке з'єднання"
 			],
@@ -88,6 +97,9 @@
 			],
 			"Remove ${domain}": [
 				"Вилучити ${domain}"
+			],
+			"Retry": [
+				"Повторити"
 			],
 			"Select a city in ${exitCountryName}": [
 				"Вибрати місто в ${exitCountryName}"
@@ -98,6 +110,9 @@
 			"Select entry country with exit in ${exitCountryName}": [
 				"Оберіть країну входу з виходом у ${exitCountryName}"
 			],
+			"Set up fingerprint protection": [
+				"Налаштувати захист від зчитування цифрового відбитка"
+			],
 			"Sign in": [
 				"Увійти"
 			],
@@ -106,6 +121,48 @@
 			],
 			"Sign out": [
 				"Вийти"
+			],
+			"Spoof canvas": [
+				"Підробляти canvas"
+			],
+			"Spoof graphics card": [
+				"Підробляти графічний процесор"
+			],
+			"Spoof hardware": [
+				"Підробляти обладнання"
+			],
+			"Spoof language": [
+				"Підробляти мову"
+			],
+			"Spoof operating system": [
+				"Підробляти операційну систему"
+			],
+			"Spoof screen": [
+				"Підробляти дисплей"
+			],
+			"Spoof timezone": [
+				"Підробляти часовий пояс"
+			],
+			"Stop spoofing canvas": [
+				"Зупинити підробку canvas"
+			],
+			"Stop spoofing graphics card": [
+				"Зупинити підробку графічного процесора"
+			],
+			"Stop spoofing hardware": [
+				"Зупинити підробку обладнання"
+			],
+			"Stop spoofing language": [
+				"Зупинити підробку мови"
+			],
+			"Stop spoofing operating system": [
+				"Зупинити підробку операційної системи"
+			],
+			"Stop spoofing screen": [
+				"Зупинити підробку дисплея"
+			],
+			"Stop spoofing timezone": [
+				"Зупинити підробку часового поясу"
 			],
 			"Subscribe to connect more devices": [
 				"Придбайте передплату, щоб під'єднати більше пристроїв"
@@ -197,6 +254,9 @@
 			"Disconnection detected: another extension took control over the proxy parameters. Proton VPN will reconnect automatically once the other VPN or proxy extension is disabled.": [
 				"Виявлено відключення: інше розширення взяло під контроль параметри проксі. Proton VPN відновить підключення автоматично, коли інше розширення VPN або проксі буде вимкнено."
 			],
+			"Disconnection detected: proxy parameters have been locked by your browser configuration or your organization": [
+				"Виявлено від'єднання: параметри проксі блокуються конфігурацією вашого браузера або вашою організацією"
+			],
 			"Network error.": [
 				"Помилка мережі."
 			],
@@ -215,6 +275,12 @@
 			"Please try a different keyword": [
 				"Спробуйте інше ключове слово"
 			],
+			"Proton VPN failed to start.": [
+				"Proton VPN не вдалося запустити."
+			],
+			"Proton VPN is taking too long to start.": [
+				"Proton VPN занадто довго запускається."
+			],
 			"Server not found": [
 				"Сервер не знайдено"
 			],
@@ -223,6 +289,12 @@
 			],
 			"Something went wrong. If the problem persists, please try to re-install the extension": [
 				"Щось пішло не так. Якщо проблема не зникне, спробуйте перевстановити розширення"
+			],
+			"Unable to connect as another extension controls the proxy parameters, disable other VPN or proxy extensions and retry": [
+				"Неможливо встановити з'єднання, оскільки інше розширення контролює параметри проксі. Вимкніть інші розширення проксі або VPN і повторіть спробу."
+			],
+			"Unable to connect as the proxy parameters are locked by your browser configuration or your organization": [
+				"Не вдається встановити з'єднання, оскільки параметри проксі заблоковано конфігурацією вашого браузера або вашою організацією"
 			],
 			"Unable to find appropriate server, try to logout and login again if it persists.": [
 				"Не вдалося знайти відповідний сервер. Якщо проблема не зникне, спробуйте вийти з системи та увійти знову."
@@ -255,6 +327,15 @@
 			],
 			"Access Proton VPN via this icon": [
 				"Відкрийте Proton VPN цією піктограмою"
+			],
+			"Add invisible noise to images websites read from your browser, different for each site and each server, so they can't be used to follow you.": [
+				"Додавати невидимий шум до зображень, які вебсайти зчитують у вашому браузері, окремо для кожного сайту і сервера, щоб запобігти відстеженню вас."
+			],
+			"Allow Proton VPN to protect your traffic in incognito windows. Open the menu → Extensions → Manage Extensions → Proton VPN → Details → Allow in Incognito.": [
+				"Дозвольте Proton VPN захищати ваш трафік у вікнах анонімного перегляду. Відкрийте меню → Розширення → Керувати розширеннями → Proton VPN → Деталі → Дозволити в анонімному режимі."
+			],
+			"Allow Proton VPN to protect your traffic in private windows. Open the menu → Add-ons and themes → Proton VPN → Details → Run in Private Windows: Allow.": [
+				"Дозвольте Proton VPN захищати ваш трафік у приватних вікнах. Відкрийте меню → Розширення і теми → Proton VPN → Подробиці → Виконувати в приватних вікнах: Дозволити."
 			],
 			"Allow VPN permissions": [
 				"Надати дозволи для VPN"
@@ -349,6 +430,9 @@
 			"Disconnected, settings were overridden to ${newProxyName}": [
 				"Від'єднано, налаштування перевизначено на ${newProxyName}"
 			],
+			"Disconnection detected: the proxy parameters were locked by your browser configuration or your organization": [
+				"Виявлено від'єднання: параметри проксі заблоковано конфігурацією вашого браузера або вашою організацією"
+			],
 			"Emit system notifications on connection and disconnection events.": [
 				"Надсилати системні сповіщення про події з'єднання та від'єднання."
 			],
@@ -366,6 +450,9 @@
 			],
 			"Fastest free server": [
 				"Найшвидший безплатний сервер"
+			],
+			"Fingerprint protection": [
+				"Захист від зчитування цифрового відбитка"
 			],
 			"Follow these simple steps to get the best experience using Proton VPN": [
 				"Дотримуйтеся цих простих кроків для найкращої роботи з Proton VPN"
@@ -418,8 +505,14 @@
 			"On": [
 				"Увімкнено"
 			],
+			"Only applied while connected, real values are restored when you disconnect. Pages opened before connecting need to be reloaded.": [
+				"Застосовується лише під час з'єднання. Після від'єднання відновлюються реальні значення. Сторінки, відкриті до під'єднання, потрібно перезавантажити."
+			],
 			"Open source VPN": [
 				"VPN із відкритим програмним кодом"
+			],
+			"Open the Details tab above": [
+				"Відкрити вкладку подробиць вище"
 			],
 			"Open the Extensions menu": [
 				"Відкрийте меню розширень"
@@ -433,8 +526,17 @@
 			"Please help us spread the word with a Web Store rating.": [
 				"Будь ласка, допоможіть поширити інформацію, оцінивши нас у вебмагазині."
 			],
+			"Please upgrade your browser first to enable those options (Firefox ${version} or later).": [
+				"Щоб активувати ці функції, спершу оновіть свій браузер (Firefox ${version} або новіше)."
+			],
+			"Present the main language of the VPN server country. Websites may then be displayed in that language.": [
+				"Представляти основну мову країни VPN-сервера. Вебсайти можуть показуватися цією мовою."
+			],
 			"Press <b>Next</b>, then click <b>Allow</b> on the pop-up from your browser.": [
 				"Натисніть <b>Далі</b>, потім натисніть <b>Дозволити</b> у діалоговому повідомленні браузера."
+			],
+			"Promotion": [
+				"Промоакція"
 			],
 			"Protect yourself online with Proton's free high‑speed VPN.": [
 				"Захистіть себе онлайн за допомогою безплатної, високошвидкісної VPN."
@@ -459,6 +561,18 @@
 			],
 			"Remember the last countries/cities/servers I connected to and show them at the\ntop of the list.": [
 				"Запам'ятовувати останні під'єднані країни/міста/сервери й показувати їх вгорі списку."
+			],
+			"Report a common graphics card for your operating system instead of your real one.": [
+				"Звітувати універсальне значення графічного процесора для вашої операційної системи замість вашого справжнього."
+			],
+			"Report a common number of processor cores and amount of memory.": [
+				"Звіт про загальну кількість ядер процесора та обсяг оперативної пам'яті."
+			],
+			"Report a single, common screen (1920×1080) instead of your real resolution and number of screens.": [
+				"Звітувати універсальне значення дисплея (1920×1080) замість вашої справжньої роздільної здатності та кількості дисплеїв."
+			],
+			"Report the most common operating system (Windows) for your browser.": [
+				"Звітувати універсальне значення операційної системи (Windows) для вашого браузера."
 			],
 			"Retired server": [
 				"Виведений сервер"
@@ -502,14 +616,23 @@
 			"To get started, you’ll need to enable VPN permissions on your browser.": [
 				"Для початку роботи потрібно надати дозволи для VPN у вашому браузері."
 			],
+			"To protect traffic in private windows too:": [
+				"Щоб також захистити трафік у приватних вікнах:"
+			],
 			"Tor servers such as ${logical.Name} are not currently supported in the browser extension": [
 				"Сервери Tor, як-от ${logical.Name}, наразі не підтримуються в розширенні браузера"
+			],
+			"Under Run in Private Windows, select Allow": [
+				"Для пункту \"Виконувати в приватних вікнах\" виберіть \"Дозволити\""
 			],
 			"Upgrade": [
 				"Покращити"
 			],
 			"Usage data helps us overcome VPN blocks and improve app performance.": [
 				"Дані про використання допомагають нам обходити блокування VPN і вдосконалювати швидкодію програми."
+			],
+			"Use the timezone of the VPN server location instead of your real one.": [
+				"Використовувати часовий пояс розташування сервера VPN замість вашого справжнього."
 			],
 			"User": [
 				"Користувач"
@@ -529,8 +652,23 @@
 			"We prioritize your privacy above all. We don't track your browsing and keep no logs. To authenticate your connection, your account session ID is sent to our servers, this is required for the extension to work": [
 				"Ми цінуємо вашу приватність понад усе. Ми не стежимо за вашими діями та не зберігаємо журнали. Щоб засвідчити ваше з'єднання, ID сеансу вашого облікового запису надсилається на наші сервери. Це потрібно для належної роботи розширення."
 			],
+			"Websites can recognize your browser from a combination of small details, even behind a VPN. Make those details look like the ones of many other users.": [
+				"Вебсайти можуть розпізнавати ваш браузер за сукупністю різних подробиць, навіть із захистом VPN. Зробіть так, щоб ці подробиці змішалися з даними багатьох інших користувачів."
+			],
+			"Websites won't load until your device is back online. This isn't caused by the VPN: your settings are kept and you'll be protected as soon as your internet connection returns.": [
+				"Вебсайти не завантажуватимуться доки не відновиться інтернет-з'єднання. Це не є причиною VPN: ваші налаштування збережено і ви будете захищені після відновлення інтернет-з'єднання."
+			],
+			"While connected, blend in with the crowd: timezone, language, screen and more.": [
+				"Під час активного з'єднання дані сеансу змішуються з іншими: часовий пояс, мова, дисплей тощо."
+			],
+			"You're offline": [
+				"Ви не в мережі"
+			],
 			"You're signed in": [
 				"Ви увійшли до системи"
+			],
+			"Your IP address is hidden, but your browser can still be recognized by its timezone, language, screen and more. Blend in with the crowd?": [
+				"Ваша IP-адреса приховується, але браузер все ще можна розпізнати за допомогою даних про часовий пояс, мову, дисплей тощо. Змішати ці дані з іншими даними з мережі?"
 			],
 			"Your network appears to be blocking Proton, and this extension can't bypass this block. The desktop app likely can, ${link}.": [
 				"Здається, ваша мережа блокує Proton, і розширення не може встановити з'єднання. Комп'ютерна програма може впоратися з цією проблемою, ${link}."
@@ -545,6 +683,9 @@
 			],
 			"Auto connect": [
 				"Автоз'єднання"
+			],
+			"Canvas": [
+				"Canvas"
 			],
 			"Cities": [
 				"Міста"
@@ -576,6 +717,9 @@
 			"Exact match": [
 				"Точний збіг"
 			],
+			"Fingerprint protection": [
+				"Захист від зчитування цифрового відбитка"
+			],
 			"Free": [
 				"Free"
 			],
@@ -588,14 +732,26 @@
 			"Free servers (${count})": [
 				"Сервери Free (${count})"
 			],
+			"Graphics card": [
+				"Графічний процесор"
+			],
+			"Hardware": [
+				"Обладнання"
+			],
 			"Internal servers (${count})": [
 				"Внутрішні сервери (${count})"
+			],
+			"Language": [
+				"Мова"
 			],
 			"Need help?": [
 				"Потрібна допомога?"
 			],
 			"Notifications": [
 				"Сповіщення"
+			],
+			"Operating system": [
+				"Операційна система"
 			],
 			"Other": [
 				"Інше"
@@ -605,6 +761,9 @@
 			],
 			"Protected": [
 				"Захищено"
+			],
+			"Screen": [
+				"Дисплей"
 			],
 			"Server": [
 				"Сервер",
@@ -617,6 +776,9 @@
 			],
 			"Split tunneling": [
 				"Роздільне тунелювання"
+			],
+			"Timezone": [
+				"Часовий пояс"
 			],
 			"Unprotected": [
 				"Незахищено"

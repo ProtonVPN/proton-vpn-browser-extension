@@ -13,7 +13,9 @@ let checkingCredentials = false;
 let lastRetry = 0;
 let lastTimeout: NodeJS.Timeout | undefined = undefined;
 
-const getMissingCredentialsReason = async (): Promise<string> => {
+const getMissingCredentialsReason = async (): Promise<
+	'noSession' | 'emptyCredentials' | 'noSessionUid'
+> => {
 	const session = await readSession();
 
 	if (!session) {

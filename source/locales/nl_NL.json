@@ -29,6 +29,9 @@
 			"Close the banner": [
 				"Sluit de banner"
 			],
+			"Configure fingerprint protection": [
+				"Stel bescherming tegen fingerprinting in"
+			],
 			"Configure split tunneling": [
 				"Split tunneling configureren"
 			],
@@ -109,6 +112,9 @@
 			],
 			"Sign out": [
 				"Uitloggen"
+			],
+			"Stop spoofing language": [
+				"Stop met het vervalsen van de taal"
 			],
 			"Subscribe to connect more devices": [
 				"Abonneer om meer apparaten te verbinden"
@@ -331,6 +337,9 @@
 			"Disconnected": [
 				"Verbinding verbroken"
 			],
+			"Disconnected by another extension, it connected to ${newProxyName}. Proton VPN will reconnect automatically once that extension is disabled.": [
+				"Verbinding verbroken door een andere extensie, die verbond met ${newProxyName}. Proton VPN zal automatisch opnieuw verbinden als de extensie is uitgeschakeld."
+			],
 			"Disconnected, settings were overridden": [
 				"Verbinding verbroken, instellingen zijn overschreven"
 			],
@@ -403,6 +412,9 @@
 			],
 			"On": [
 				"Aan"
+			],
+			"Only applied while connected, real values are restored when you disconnect. Pages opened before connecting need to be reloaded.": [
+				"Wordt alleen toegepast tijdens verbinding, echte waarden worden hersteld wanneer u de verbinding verbreekt. Geopende pagina's, voor het verbinden, moeten opnieuw geladen worden."
 			],
 			"Open source VPN": [
 				"Open source VPN"

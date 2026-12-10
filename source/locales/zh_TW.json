@@ -65,6 +65,9 @@
 			"Remove ${domain}": [
 				"移除 ${domain}"
 			],
+			"Retry": [
+				"重試"
+			],
 			"Select a city in ${exitCountryName}": [
 				"選擇${exitCountryName}的一個城市"
 			],
