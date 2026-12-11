@@ -1,3 +1,7 @@
+# 1.3.16
+
+- Firefox: fix connection failures when DNS over HTTPS is set to "Max Protection" and restarting the browser without connection token in cache
+
 # 1.3.15
 
 - Firefox: fix a WebRTC leak that could expose your real IP address on pages loaded from the browser cache
