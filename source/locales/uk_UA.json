@@ -299,6 +299,9 @@
 			"Unable to find appropriate server, try to logout and login again if it persists.": [
 				"Не вдалося знайти відповідний сервер. Якщо проблема не зникне, спробуйте вийти з системи та увійти знову."
 			],
+			"Unable to get connection credentials, check your internet connection and retry": [
+				"Не вдалося отримати дані для підключення. Перевірте підключення до Інтернету та спробуйте ще раз"
+			],
 			"Unable to load the list": [
 				"Не вдається завантажити список"
 			],

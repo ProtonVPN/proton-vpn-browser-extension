@@ -17,14 +17,24 @@ const removeAccents = (text: string): string => {
 	}
 };
 
+const normalizedTexts = new Map<string, string>();
+
 export const normalize = (text: string): string => {
-	text = text.toLowerCase().replace(/\s/g, '');
+	let result = normalizedTexts.get(text);
+
+	if (result !== undefined) {
+		return result;
+	}
+
+	result = text.toLowerCase().replace(/\s/g, '');
 
 	try {
-		text = removeAccents(text);
+		result = removeAccents(result);
 	} catch {
 		/* empty */
 	}
 
-	return text;
+	normalizedTexts.set(text, result);
+
+	return result;
 };

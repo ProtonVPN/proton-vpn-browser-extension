@@ -299,6 +299,9 @@
 			"Unable to find appropriate server, try to logout and login again if it persists.": [
 				"Není možné najít vhodný server, zkuste se odhlásit a znovu přihlásit, pokud problém přetrvává."
 			],
+			"Unable to get connection credentials, check your internet connection and retry": [
+				"Nepodařilo se získat přihlašovací údaje, zkontrolujte připojení k internetu a zkuste to znovu"
+			],
 			"Unable to load the list": [
 				"Seznam nelze načíst"
 			],
@@ -452,7 +455,7 @@
 				"Nejrychlejší bezplatný server"
 			],
 			"Fingerprint protection": [
-				"Ochrana digitálního otisku"
+				"Ochrana otiskem prstu"
 			],
 			"Follow these simple steps to get the best experience using Proton VPN": [
 				"Postupujte podle následujících jednoduchých kroků, abyste měli co nejlepší zážitek s používáním Proton VPN"

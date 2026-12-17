@@ -299,6 +299,9 @@
 			"Unable to find appropriate server, try to logout and login again if it persists.": [
 				"Nie je možné nájsť príslušný server, skúste sa odhlásiť a znovu prihlásiť, ak to pretrváva."
 			],
+			"Unable to get connection credentials, check your internet connection and retry": [
+				"Nepodarilo sa získať prihlasovacie údaje pre pripojenie. Skontrolujte pripojenie na internet a skúste to znova"
+			],
 			"Unable to load the list": [
 				"Nie je možné načítať zoznam"
 			],

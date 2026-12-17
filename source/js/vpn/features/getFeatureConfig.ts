@@ -1,6 +1,9 @@
 import {storage, Storage} from '../../tools/storage';
 
-const managedConfig = storage.selfItem('config', Storage.MANAGED);
+const managedConfig = storage.selfItem('config', Storage.MANAGED, {
+	// Firefox fails when no managed storage manifest is installed, which is the common case
+	ignoredErrors: [/^Managed storage manifest not found/i],
+});
 
 export interface FeatureConfig<T extends object = object> {
 	controllable: boolean;

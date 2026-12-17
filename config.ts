@@ -1,4 +1,4 @@
-export const appVersion = '1.3.16';
+export const appVersion = '1.3.17';
 export const appId = 'jplgfhpmjnbigmhklmmbgecoobifkmpa';
 export const baseDomainURL = 'https://account.proton.me';
 export const tokenDuration = 1200; // seconds
@@ -28,16 +28,19 @@ export const signupEnabled = true;
  * so connecting to Proton TOR servers will just be like connecting to non-TOR servers.
  */
 export const torEnabled = false;
-export const incompatibleSoftware = [
-	'ANSES',
-	'Bitdefender',
-	'eblocker.org',
-	'ESET Endpoint Security',
-	'Kaspersky',
-	'McAfee',
-	'opendns.com',
-	'Sophos',
-	'Zscaler',
-];
+export const incompatibleSoftware = {
+	ANSES: true,
+	Bitdefender: true,
+	'eblocker.org': true,
+	'ESET Endpoint Security': true,
+	InterSafe: true,
+	Kaspersky: true,
+	McAfee: true,
+	'opendns.com': true,
+	'blockScreen-customSchoolName': 'School Firewall',
+	'your school email': 'School Firewall',
+	Sophos: true,
+	Zscaler: true,
+} as const;
 export const sentry =
 	'https://5c4abb94f5a644b38cf8e3261dfad0e3@reports.proton.me/api/core/v4/reports/sentry/67';

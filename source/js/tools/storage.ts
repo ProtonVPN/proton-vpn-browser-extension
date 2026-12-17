@@ -39,6 +39,11 @@ export type StorageErrorHandler = (
 
 type StorageOperation = 'get' | 'load' | 'set' | 'delete';
 
+export type StorageItemOptions = {
+	/** Expected failures (matched against the error message) not sent to the error handler */
+	ignoredErrors?: RegExp[];
+};
+
 /** Max errors kept while no handler is registered yet */
 const maxPendingStorageErrors = 10;
 
@@ -74,7 +79,14 @@ const reportStorageError = (
 	storage: Storage,
 	operation: StorageOperation,
 	extraTags: Record<string, string> = {},
+	{ignoredErrors = []}: StorageItemOptions = {},
 ) => {
+	const message = error instanceof Error ? error.message : String(error);
+
+	if (ignoredErrors.some((pattern) => pattern.test(message))) {
+		return;
+	}
+
 	const context: StorageErrorContext = {
 		tags: {
 			storageKey: key,
@@ -215,6 +227,7 @@ export const storage = {
 		key: string,
 		defaultValue: D = undefined as D,
 		storage: Storage = defaultStorage,
+		options: StorageItemOptions = {},
 	): Promise<T | D> {
 		const prefixedKey = storagePrefix + key;
 
@@ -238,7 +251,14 @@ export const storage = {
 					return defaultValue;
 				},
 				(error) => {
-					reportStorageError(error, key, storage, 'get', recoveredTags);
+					reportStorageError(
+						error,
+						key,
+						storage,
+						'get',
+						recoveredTags,
+						options,
+					);
 				},
 			);
 		} catch (firstError) {
@@ -248,6 +268,7 @@ export const storage = {
 				storage,
 				'get',
 				getRetryTags(firstError),
+				options,
 			);
 
 			try {
@@ -263,7 +284,14 @@ export const storage = {
 					return defaultValue;
 				}
 			} catch (secondError) {
-				reportStorageError(secondError, key, storage, 'get', fallbackTags);
+				reportStorageError(
+					secondError,
+					key,
+					storage,
+					'get',
+					fallbackTags,
+					options,
+				);
 			}
 
 			return withoutPersistentStorage(firstError, (lastStorage) =>
@@ -275,6 +303,7 @@ export const storage = {
 		key: string,
 		value: object,
 		storage: Storage = defaultStorage,
+		options: StorageItemOptions = {},
 	): Promise<void> {
 		const prefixedKey = storagePrefix + key;
 
@@ -285,7 +314,14 @@ export const storage = {
 						chrome.storage[storage].set({[prefixedKey]: value}, callback),
 					),
 				(error) => {
-					reportStorageError(error, key, storage, 'set', recoveredTags);
+					reportStorageError(
+						error,
+						key,
+						storage,
+						'set',
+						recoveredTags,
+						options,
+					);
 				},
 			);
 		} catch (firstError) {
@@ -295,6 +331,7 @@ export const storage = {
 				storage,
 				'set',
 				getRetryTags(firstError),
+				options,
 			);
 
 			const rawItem = JSON.stringify(value);
@@ -308,7 +345,14 @@ export const storage = {
 					return;
 				}
 			} catch (secondError) {
-				reportStorageError(secondError, key, storage, 'set', fallbackTags);
+				reportStorageError(
+					secondError,
+					key,
+					storage,
+					'set',
+					fallbackTags,
+					options,
+				);
 			}
 
 			withoutPersistentStorage(firstError, (lastStorage) => {
@@ -319,6 +363,7 @@ export const storage = {
 	async removeItem(
 		key: string,
 		storage: Storage = defaultStorage,
+		options: StorageItemOptions = {},
 	): Promise<void> {
 		const prefixedKey = storagePrefix + key;
 
@@ -329,7 +374,14 @@ export const storage = {
 						chrome.storage[storage].remove(prefixedKey, callback),
 					),
 				(error) => {
-					reportStorageError(error, key, storage, 'delete', recoveredTags);
+					reportStorageError(
+						error,
+						key,
+						storage,
+						'delete',
+						recoveredTags,
+						options,
+					);
 				},
 			);
 		} catch (firstError) {
@@ -339,6 +391,7 @@ export const storage = {
 				storage,
 				'delete',
 				getRetryTags(firstError),
+				options,
 			);
 
 			try {
@@ -350,7 +403,14 @@ export const storage = {
 					return;
 				}
 			} catch (secondError) {
-				reportStorageError(secondError, key, storage, 'delete', fallbackTags);
+				reportStorageError(
+					secondError,
+					key,
+					storage,
+					'delete',
+					fallbackTags,
+					options,
+				);
 			}
 
 			withoutPersistentStorage(firstError, (lastStorage) => {
@@ -370,6 +430,7 @@ export const storage = {
 		valueKey: string = 'value',
 		/** Max time a transaction waits in queue while another one is running on the same item */
 		transactionTimeout = milliSeconds.fromSeconds(2),
+		options: StorageItemOptions = {},
 	) {
 		// eslint-disable-next-line @typescript-eslint/no-this-alias
 		const self = this;
@@ -405,7 +466,7 @@ export const storage = {
 					return cache;
 				}
 
-				return self.getItem<T>(key, defaultValue, storage);
+				return self.getItem<T>(key, defaultValue, storage, options);
 			},
 			getOnceNoLongerFetching(
 				concurrencyDelay = 5_000,
@@ -415,7 +476,12 @@ export const storage = {
 			},
 			async load(defaultValue: T | undefined = undefined): Promise<Partial<T>> {
 				try {
-					const value = await self.getItem<T>(key, defaultValue, storage);
+					const value = await self.getItem<T>(
+						key,
+						defaultValue,
+						storage,
+						options,
+					);
 
 					return typeof value === 'object' ? value : {};
 				} catch (e) {
@@ -425,13 +491,13 @@ export const storage = {
 					// (they'll just get re-fetched).
 					// Or returning {} for storedSession or storedCredentials which is way worse as it cause silent
 					// bugs (respectively logout and disconnection).
-					reportStorageError(e, key, storage, 'load');
+					reportStorageError(e, key, storage, 'load', {}, options);
 
 					return {};
 				}
 			},
 			set(value: T): Promise<void> {
-				return self.setItem(key, value, storage);
+				return self.setItem(key, value, storage, options);
 			},
 			setValue(
 				value: AllowedValue,
@@ -444,7 +510,7 @@ export const storage = {
 				} as unknown as T);
 			},
 			remove(): Promise<void> {
-				return self.removeItem(key, storage);
+				return self.removeItem(key, storage, options);
 			},
 			async transaction<D extends T | undefined = T | undefined>(
 				callback: (value: T | D) => T | D | undefined,
@@ -479,11 +545,11 @@ export const storage = {
 
 				try {
 					const result = callback(
-						await self.getItem<T, D>(key, defaultValue, storage),
+						await self.getItem<T, D>(key, defaultValue, storage, options),
 					);
 					await (typeof result === 'undefined'
-						? self.removeItem(key, storage)
-						: self.setItem(key, result, storage));
+						? self.removeItem(key, storage, options)
+						: self.setItem(key, result, storage, options));
 				} finally {
 					transactionStart = undefined;
 					// If more than one, it will be handled by the inner finally (recursive .transaction())
@@ -532,8 +598,12 @@ export const storage = {
 			},
 		};
 	},
-	selfItem<T extends object>(key: string, storage: Storage = defaultStorage) {
-		return this.item<T>(key, storage, key);
+	selfItem<T extends object>(
+		key: string,
+		storage: Storage = defaultStorage,
+		options: StorageItemOptions = {},
+	) {
+		return this.item<T>(key, storage, key, undefined, options);
 	},
 };
 

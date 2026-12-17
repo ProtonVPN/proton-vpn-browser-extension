@@ -293,6 +293,9 @@
 			"Unable to find appropriate server, try to logout and login again if it persists.": [
 				"No se encuentra un servidor apropiado. Intenta cerrar la sesión y volver a iniciarla si el problema persiste."
 			],
+			"Unable to get connection credentials, check your internet connection and retry": [
+				"No se han podido obtener las credenciales de conexión. Comprueba tu conexión a internet y vuelve a intentarlo"
+			],
 			"Unable to load the list": [
 				"No se puede cargar la lista."
 			],

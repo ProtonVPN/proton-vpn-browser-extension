@@ -47,6 +47,7 @@ export const getServerButtonsConfigurator = (
 		setLastChoiceWithCurrentOptions({
 			connected: true,
 			...choice,
+			...(button.closest('.recents-block') ? {trigger: 'recent'} : {}),
 		});
 		goTo('world');
 		await connectToServer(logical);

@@ -1,3 +1,11 @@
+# 1.3.17
+
+- Performance improvements (server search, Split-Tunneling rules, toolbar icon updates)
+- Update translations
+- Improve error tracing
+- Show a clearer error message when the connection is blocked by a school firewall, and detect more incompatible security software
+- Split-Tunneling "Include" mode: protonvpn.com is no longer forced through the VPN
+
 # 1.3.16
 
 - Firefox: fix connection failures when DNS over HTTPS is set to "Max Protection" and restarting the browser without connection token in cache

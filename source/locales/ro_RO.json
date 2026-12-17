@@ -296,6 +296,9 @@
 			"Unable to find appropriate server, try to logout and login again if it persists.": [
 				"Nu se poate găsi serverul adecvat. Deconectați-vă și reconectați-vă dacă eroarea persistă."
 			],
+			"Unable to get connection credentials, check your internet connection and retry": [
+				"Nu s-au putut obține datele de conectare; verificați conexiunea la internet și reîncercați."
+			],
 			"Unable to load the list": [
 				"Nu se poate încărca lista."
 			],

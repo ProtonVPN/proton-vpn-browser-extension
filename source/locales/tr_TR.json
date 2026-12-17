@@ -293,6 +293,9 @@
 			"Unable to find appropriate server, try to logout and login again if it persists.": [
 				"Uygun bir sunucu bulunamadı. Sorun sürerse oturumu kapatıp yeniden açmayı deneyin."
 			],
+			"Unable to get connection credentials, check your internet connection and retry": [
+				"Bağlantı kimlik doğrulama bilgileri alınamadı, internet bağlantınızı kontrol edin ve tekrar deneyin"
+			],
 			"Unable to load the list": [
 				"Liste yüklenemedi"
 			],

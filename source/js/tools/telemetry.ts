@@ -53,6 +53,10 @@ const getVpnTrigger = (choice?: Choice) => {
 		return NO_VALUE;
 	}
 
+	if (choice.trigger) {
+		return choice.trigger;
+	}
+
 	if (choice.logicalId) {
 		return 'server';
 	}

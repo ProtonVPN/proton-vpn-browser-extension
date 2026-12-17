@@ -2,7 +2,6 @@
 import {dirname, join, resolve} from 'path';
 import {fileURLToPath} from 'url';
 import type {Compiler} from 'webpack';
-import {CleanWebpackPlugin} from 'clean-webpack-plugin';
 import type {Pattern} from 'copy-webpack-plugin';
 import CopyWebpackPlugin from 'copy-webpack-plugin';
 import TerserPlugin from 'terser-webpack-plugin';
@@ -190,7 +189,6 @@ export default function (
 	];
 
 	if (!dev) {
-		plugins.unshift(new CleanWebpackPlugin());
 		minimizers.push(new CssMinimizerPlugin());
 	}
 
@@ -248,6 +246,7 @@ export default function (
 		output: {
 			path: join(__dirname, options.distribution || 'distribution'),
 			filename: 'js/[name].js',
+			clean: !dev,
 		},
 		plugins: plugins,
 		optimization: {

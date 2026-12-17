@@ -6,9 +6,12 @@ import {withReportMessage} from '../tools/reportMessage';
 const startLikeHtml = (text: string) => /^\s*</.test(text);
 
 const guessBlockerFromHtml = (html: string) => {
-	for (const blocker of incompatibleSoftware) {
+	for (const blocker in incompatibleSoftware) {
 		if (html.includes(blocker)) {
-			return blocker;
+			const name =
+				incompatibleSoftware[blocker as keyof typeof incompatibleSoftware];
+
+			return typeof name === 'string' ? name : blocker;
 		}
 	}
 

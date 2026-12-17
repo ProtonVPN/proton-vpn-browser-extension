@@ -299,6 +299,9 @@
 			"Unable to find appropriate server, try to logout and login again if it persists.": [
 				"Немагчыма знайсці адпаведны сервер. Паспрабуйце выйсці і ўвайсці паўторна, калі гэта праблема застанецца."
 			],
+			"Unable to get connection credentials, check your internet connection and retry": [
+				"Немагчыма атрымаць уліковыя даныя падключэння. Праверце, ці падключаны вы да інтэрнэту і паўтарыце спробу"
+			],
 			"Unable to load the list": [
 				"Немагчыма загрузіць спіс"
 			],

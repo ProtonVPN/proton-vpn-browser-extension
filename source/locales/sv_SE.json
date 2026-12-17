@@ -284,6 +284,9 @@
 			"Unable to find appropriate server, try to logout and login again if it persists.": [
 				"Kan inte hitta lämplig server, prova att logga ut och logga in igen om det kvarstår."
 			],
+			"Unable to get connection credentials, check your internet connection and retry": [
+				"Det gick inte att hämta anslutningsuppgifter; kontrollera din internetanslutning och försök igen"
+			],
 			"Unable to load the list": [
 				"Kan inte ladda listan"
 			],
