@@ -1,3 +1,4 @@
+'use popup';
 import type {Notification} from '../notifications/getNotifications';
 import {BackgroundAction} from '../messaging/MessageType';
 import {sendMessageToBackground} from '../tools/sendMessageToBackground';
@@ -23,6 +24,7 @@ export type PromotionDisplayData = PromotionEventData & {
 
 export type OpenPromotionData = PromotionEventData & {
 	url: string;
+	userId: string;
 };
 
 const getEventData = (
@@ -60,6 +62,7 @@ export const sendPromotionDisplay = (
 export const sendOpenPromotion = (
 	url: string,
 	notification: Notification,
+	userId: string,
 	surface: PromotionSurface,
 	vpnStatus: VpnStatus,
 ) => {
@@ -67,6 +70,7 @@ export const sendOpenPromotion = (
 		sendMessageToBackground(BackgroundAction.OPEN_PROMOTION, {
 			...getEventData(notification, surface, vpnStatus),
 			url,
+			userId,
 		} satisfies OpenPromotionData),
 	);
 };

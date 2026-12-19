@@ -121,6 +121,12 @@ button {
 	.spinner-slow-info {
 		margin-top: 16px;
 	}
+
+	.startup-error p {
+		margin-bottom: 20px;
+		line-height: 1.4em;
+		overflow-wrap: anywhere;
+	}
 }
 
 .feature-row {
@@ -1598,7 +1604,6 @@ summary {
 	a.text-link {
 		color: var(--primary-color);
 		text-decoration: none;
-		white-space: nowrap;
 	}
 }
 

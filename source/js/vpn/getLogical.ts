@@ -3,6 +3,7 @@ import type {CountryItem} from '../components/countryList';
 import type {UserContext} from '../account/user/UserContext';
 import {isLogicalUp} from './getLogicals';
 import {c} from '../tools/translate';
+import {withReportMessage} from '../tools/reportMessage';
 import {unsafeRandomPick} from '../tools/random';
 
 const getAutoConnectableFilter =
@@ -54,9 +55,12 @@ export const requireBestLogical = (
 
 	if (!bestServer) {
 		errorPreHandler?.(
-			new Error(
-				c('Error')
-					.t`Unable to find appropriate server, try to logout and login again if it persists.`,
+			withReportMessage(
+				new Error(
+					c('Error')
+						.t`Unable to find appropriate server, try to logout and login again if it persists.`,
+				),
+				'Unable to find appropriate server',
 			),
 		);
 
@@ -75,9 +79,12 @@ export const requireRandomLogical = (
 
 	if (!randomServer) {
 		errorPreHandler?.(
-			new Error(
-				c('Error')
-					.t`Unable to find appropriate server, try to logout and login again if it persists.`,
+			withReportMessage(
+				new Error(
+					c('Error')
+						.t`Unable to find appropriate server, try to logout and login again if it persists.`,
+				),
+				'Unable to find appropriate server',
 			),
 		);
 

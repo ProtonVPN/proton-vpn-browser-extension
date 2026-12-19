@@ -2,10 +2,7 @@
 import {SplitTunnelingMode} from './WebsiteFilter';
 import type {SplitTunnelingConfig} from './ConnectionState';
 
-const vpnDomainsNeededForIncludeMode: readonly string[] = [
-	'.protonvpn.net',
-	'.protonvpn.com',
-];
+const vpnDomainsNeededForIncludeMode: readonly string[] = ['.protonvpn.net'];
 
 export const getIncludeOnlyList = (
 	splitTunneling: SplitTunnelingConfig | undefined,

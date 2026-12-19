@@ -1,6 +1,7 @@
 import type {DataResult, ResponseResult} from './ApiError';
 import {checkIfResponseWasBlocked} from './blockingSoftware';
 import {c} from '../tools/translate';
+import {withReportMessage} from '../tools/reportMessage';
 import {warn} from '../log/log';
 
 /**
@@ -24,9 +25,10 @@ const getJsonContent = async <T extends ResponseResult = ResponseResult>(
 
 		warn(response.status, e);
 
-		throw new Error(c('Error').t`Service temporarily unavailable`, {
-			cause: e,
-		});
+		throw withReportMessage(
+			new Error(c('Error').t`Service temporarily unavailable`, {cause: e}),
+			'Service temporarily unavailable (unreadable response)',
+		);
 	}
 };
 

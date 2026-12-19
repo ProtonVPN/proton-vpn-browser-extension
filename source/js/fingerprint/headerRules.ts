@@ -1,3 +1,4 @@
+'use background';
 import type {SpoofedProfile} from './SpoofedProfile';
 import {baseAPIURL} from '../config';
 import {warn} from '../log/log';

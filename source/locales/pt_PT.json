@@ -59,6 +59,9 @@
 			"Remove ${domain}": [
 				"Remover ${domain}"
 			],
+			"Retry": [
+				"Repetir"
+			],
 			"Select a city in ${exitCountryName}": [
 				"Selecione uma cidade em ${exitCountryName}"
 			],
@@ -113,6 +116,9 @@
 			],
 			"Connect to ${logical.Name}": [
 				"Ligar a ${logical.Name}"
+			],
+			"Connect to the fastest country": [
+				"Ligar ao país mais rápido"
 			]
 		},
 		"Action: Server-level button": {
@@ -170,6 +176,12 @@
 			"Please try a different keyword": [
 				"Tente uma palavra-chave diferente."
 			],
+			"Proton VPN failed to start.": [
+				"Proton VPN não conseguiu iniciar.."
+			],
+			"Proton VPN is taking too long to start.": [
+				"Proton VPN está a demorar muito tempo para iniciar."
+			],
 			"Server not found": [
 				"O servidor não foi encontrado."
 			],
@@ -181,6 +193,9 @@
 			],
 			"Unable to find appropriate server, try to logout and login again if it persists.": [
 				"Não foi possível encontrar o servidor apropriado. Tente terminar sessão e início de sessão novamente se ele persistir."
+			],
+			"Unable to get connection credentials, check your internet connection and retry": [
+				"Não é possível obter as credenciais de ligação, verifique a sua ligação à Internet e repita"
 			],
 			"Unable to load the list": [
 				"Não é possível carregar a lista."
@@ -260,7 +275,7 @@
 				"Erro"
 			],
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
-				"Os relatórios de erros ajudam-nos a corrigir os problemas, a detetar firewalls e a evitar bloqueios de VPN."
+				"Os relatórios de crache ajudam-nos a corrigir erros, a detetar firewalls e a evitar bloqueios de VPN."
 			],
 			"Disconnected": [
 				"Desligado"
@@ -303,6 +318,9 @@
 			],
 			"Help us fight censorship": [
 				"Ajude-nos a combater a censura"
+			],
+			"Help us improve Proton VPN": [
+				"Ajude-nos a melhor Proton VPN"
 			],
 			"High performance Swiss VPN that protects your privacy. Maximum security, more than ${count} server and no restrictions.": [
 				"VPN suíço de alto desempenho que protege a sua privacidade. Segurança máxima, mais de ${count} servidor e sem restrições.",
@@ -530,6 +548,9 @@
 			],
 			"Proton VPN for Vivaldi": [
 				"Proton VPN para o Vivaldi"
+			],
+			"Random server": [
+				"Servidor aleatório"
 			],
 			"Recents": [
 				"Recentes"

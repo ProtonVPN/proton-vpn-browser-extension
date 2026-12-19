@@ -16,6 +16,7 @@ export type Choice = {
 	excludedFeatures?: Logical['Features'];
 	tier?: Logical['Tier'];
 	filter?: 'other';
+	trigger?: 'recent';
 };
 
 type ChoiceCacheItem = CacheWrappedValue<Choice>;
@@ -71,6 +72,9 @@ export const setLastChoice = (choice: Choice): void => {
 		return;
 	}
 
+	const rawChoice = {...choice};
+	delete rawChoice.trigger;
+
 	Recents.create().then(async (recents) => {
 		const config = await recents.getConfig();
 
@@ -79,14 +83,14 @@ export const setLastChoice = (choice: Choice): void => {
 		}
 
 		await lastChoices.transactionValue((choices) => {
-			removeFirstMatchingChoice(choices, choice);
+			removeFirstMatchingChoice(choices, rawChoice);
 
 			while (choices.length >= lastChoicesMemoryLimit) {
 				choices.shift();
 			}
 
 			choices.push({
-				value: choice,
+				value: rawChoice,
 				time: Date.now(),
 			});
 

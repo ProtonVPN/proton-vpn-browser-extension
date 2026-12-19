@@ -86,8 +86,9 @@ export const renderPromotionBanner = async (
 	if (promotionUrl) {
 		anchor.addEventListener('click', () => {
 			sendOpenPromotion(
-				getPromotionUrl(promotionUrl, notification),
+				getPromotionUrl(promotionUrl, notification, 'banner'),
 				notification,
+				userId,
 				'banner',
 				getVpnStatus(),
 			);

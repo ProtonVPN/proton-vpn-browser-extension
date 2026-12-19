@@ -24,6 +24,9 @@ import {
 	readSessionOnceRefreshed,
 } from './fetchApi';
 import {buildResponseResult, getResponseContent} from './responseContent';
+import {getRoute} from './getRoute';
+import {withReportTags} from '../tools/reportMessage';
+import {serializeError} from '../messaging/errorSerialization';
 
 /**
  * Have the background refresh the session token, and replay the request with
@@ -100,7 +103,11 @@ export const fetchJson = async <T, D extends ResponseResult = ResponseResult>(
 
 	if (!isSuccessfulResponse(response)) {
 		const data = (await getResponseContent(response)) as unknown;
-		const error = (data as ApiError)?.Error ? data : new Error(data as string);
+		const error = withReportTags(
+			(data as ApiError)?.Error ? data : new Error(data as string),
+			// Same API code on different routes are reported as distinct issues
+			{route: getRoute(init?.method || 'GET', url)},
+		);
 		(error as WithResponse).response = response;
 
 		if (isObject(error)) {
@@ -109,7 +116,7 @@ export const fetchJson = async <T, D extends ResponseResult = ResponseResult>(
 
 		if (needsUpdate(data)) {
 			broadcastMessage<ExtensionUpdate>('updateExtension', {
-				error: error as ApiError,
+				error: serializeError(error) as ApiError,
 			});
 			setUpdateError(data);
 

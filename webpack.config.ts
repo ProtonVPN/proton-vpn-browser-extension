@@ -1,16 +1,18 @@
 /// <reference types="firefox-webext-browser"/>
 import {dirname, join, resolve} from 'path';
 import {fileURLToPath} from 'url';
-import {CleanWebpackPlugin} from 'clean-webpack-plugin';
+import type {Compiler} from 'webpack';
 import type {Pattern} from 'copy-webpack-plugin';
 import CopyWebpackPlugin from 'copy-webpack-plugin';
 import TerserPlugin from 'terser-webpack-plugin';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
 import CssMinimizerPlugin from 'css-minimizer-webpack-plugin';
-import type {Compiler} from 'webpack';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error
-import {baseDomainURL} from './config.ts';
+import {SentryReleaseFilesPlugin} from './sentry-upload.ts';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-expect-error
+import {appVersion, baseDomainURL} from './config.ts';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error
 import * as specTokens from './source/js/fingerprint/specTokens.ts';
@@ -187,8 +189,37 @@ export default function (
 	];
 
 	if (!dev) {
-		plugins.unshift(new CleanWebpackPlugin());
 		minimizers.push(new CssMinimizerPlugin());
+	}
+
+	// Upload source maps only for GitLab tag pipelines (releases): every build of
+	// the same version uploads to the same release + dist, so the last one wins
+	const releaseTag = process.env['CI_COMMIT_TAG'] || null;
+	const sentryAuthToken =
+		(releaseTag && process.env['SENTRY_AUTH_TOKEN']) || null;
+
+	console.log(
+		sentryAuthToken
+			? `Tag ${releaseTag}: uploading source maps to Sentry`
+			: 'Not a tag pipeline or SENTRY_AUTH_TOKEN missing: skipping Sentry source maps upload',
+	);
+
+	if (sentryAuthToken) {
+		plugins.push(
+			new SentryReleaseFilesPlugin({
+				authToken: sentryAuthToken,
+				url: 'https://sentry-new.protontech.ch',
+				org: 'proton',
+				project: 'bex-vpn',
+				// Must match `release` and `dist` set in source/js/tools/sentry.ts
+				release: `browser-vpn@${appVersion}`,
+				dist: options.gecko ? 'firefox' : 'chromium',
+				// Matches chrome-extension://<id>/js/... and moz-extension://<id>/js/...
+				urlPrefix: '~/',
+				// Webpack bundles and their maps only (not js/fp/, js/translation/...)
+				test: /^js\/[^/]+\.js(\.map)?$/,
+			}),
+		);
 	}
 
 	return {
@@ -216,6 +247,7 @@ export default function (
 		output: {
 			path: join(__dirname, options.distribution || 'distribution'),
 			filename: 'js/[name].js',
+			clean: !dev,
 		},
 		plugins: plugins,
 		optimization: {
@@ -257,6 +289,11 @@ export default function (
 				},
 			],
 		},
-		...(dev ? {devtool: 'source-map'} : {}),
+		...(dev
+			? {devtool: 'source-map'}
+			: sentryAuthToken
+				? // Maps for Sentry only: no sourceMappingURL in the shipped JS
+					{devtool: 'hidden-source-map'}
+				: {}),
 	};
 }

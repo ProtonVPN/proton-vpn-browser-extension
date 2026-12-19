@@ -79,13 +79,7 @@ export const offState = defineState({
 		const error = config?.data?.error;
 
 		if (error) {
-			state.data.error =
-				error instanceof Error
-					? {
-							message: error.message,
-							stack: error.stack,
-						}
-					: error;
+			state.data.error = error;
 		}
 
 		// Kill switch: keep the dead-end instead of going direct. If it can't be

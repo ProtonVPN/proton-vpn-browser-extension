@@ -6,6 +6,7 @@ import {GroupResponder} from '../tools/GroupResponder';
 import {StateChange} from '../messaging/MessageType';
 import {warn} from '../log/log';
 import {handleError} from '../tools/sentry';
+import {withReportMessage} from '../tools/reportMessage';
 import {readSession} from './readSession';
 import {fetchJson} from '../api/fetchJson';
 import {jsonRequest} from '../api/fetchApi';
@@ -15,6 +16,8 @@ import type {Session} from './Session';
 import {RefreshTokenError} from './RefreshTokenError';
 import {getRefreshTokenFingerprint} from './refreshTokenFingerprint';
 import {keepBackgroundAliveDuring} from '../tools/keepBackgroundAlive';
+
+const AUTH_REFRESH_TOKEN_INVALID = 10013;
 
 const tokenRequestsGroup = new GroupResponder<
 	Session,
@@ -50,7 +53,7 @@ const reportInvalidRefreshTokenSignOut = (
 		{
 			tags: {signOut: 'invalidRefreshToken'},
 			extra: {
-				apiError: getErrorAsString(error),
+				code: (error as {Code?: number}).Code,
 				httpStatus: (error as {httpStatus?: number}).httpStatus,
 				persistentSession: Boolean(session.persistent),
 				contextAgeMs: now - contextStartedAt,
@@ -166,10 +169,13 @@ export const refreshToken = async (
 				await saveSession(nextSession);
 			}
 
-			if ((error as {Code: number}).Code === 10013) {
+			if ((error as {Code: number}).Code === AUTH_REFRESH_TOKEN_INVALID) {
 				warn(error, new Error().stack);
 				reportInvalidRefreshTokenSignOut(error, session, now);
-				error = new RefreshTokenError(getErrorAsString(error));
+				error = withReportMessage(
+					new RefreshTokenError(getErrorAsString(error)),
+					'Invalid refresh token',
+				);
 
 				// Let the initial error throw, expiration failure is only logged.
 				triggerPromise(

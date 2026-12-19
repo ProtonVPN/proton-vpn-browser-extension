@@ -11,12 +11,14 @@ import {BackgroundAction} from '../messaging/MessageType';
 import {warn} from '../log/log';
 import {getBrowserSubType} from '../tools/getBrowserSubType';
 import {isNetworkError, isRetriableResponse} from './errorGuards';
-import {getRoute, getThrottledResponse, rememberRetryAfter} from './retryAfter';
+import {getThrottledResponse, rememberRetryAfter} from './retryAfter';
+import {withReportTags} from '../tools/reportMessage';
 import {
 	getPriorityHeaders,
 	priorityHeaderName,
 	RequestPriority,
 } from './RequestPriority';
+import {getRoute} from './getRoute';
 
 export const jsonRequest = (
 	method: string,
@@ -191,7 +193,12 @@ export const fetchApi = async (
 		options,
 		retryOnNetworkError ??
 			idempotentMethods.includes(`${options.method}`.toUpperCase()),
-	);
+	).catch((error: unknown) => {
+		// E.g. "Failed to fetch": tell which route in Sentry reports
+		throw withReportTags(error, {
+			route: getRoute(`${options.method}`, url),
+		});
+	});
 
 	// If 429 / 503, check the Retry-After header
 	// We don't handle the retry-logic here, it must be handled case by case if and

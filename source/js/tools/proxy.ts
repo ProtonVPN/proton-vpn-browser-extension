@@ -13,6 +13,7 @@ import {timeoutAfter} from '../tools/delay';
 import {milliSeconds} from '../tools/milliSeconds';
 import {ErrorCode, getErrorCode} from '../tools/getErrorCode';
 import {retryCredentials} from './retryCredentials';
+import {isCurrentStateConnected} from '../vpn/state/stateStore';
 import {
 	apiDomainsExclusion,
 	excludeApiFromProxy,
@@ -279,7 +280,7 @@ const setProxy = (
 							proxyErrorWatched = true;
 							chrome.proxy.onProxyError?.addListener?.(async (event) => {
 								// Expected on the waiter host dead-end (kill switch)
-								if (!(await isConnected())) {
+								if (!isCurrentStateConnected()) {
 									return;
 								}
 

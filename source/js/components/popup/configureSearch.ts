@@ -14,7 +14,7 @@ import {forgetLastChoices} from '../../vpn/lastChoice';
 import {preventLeak} from '../../webrtc/preventLeak';
 import {setWebRTCState} from '../../webrtc/setWebRTCState';
 import {WebRTCState} from '../../webrtc/state';
-import {configureSplitTunneling} from '../configureSplitTunneling';
+import {configureSplitTunneling} from '../splitTunneling/configureSplitTunneling';
 import {sendMessageToBackground} from '../../tools/sendMessageToBackground';
 import {SettingChange} from '../../messaging/MessageType';
 import {getSplitTunnelingConfig} from '../../vpn/getSplitTunnelingConfig';

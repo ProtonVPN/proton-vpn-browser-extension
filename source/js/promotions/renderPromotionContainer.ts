@@ -101,8 +101,9 @@ export const renderPromotionContainer = (
 	if (promotionUrl) {
 		getPromotionButton.addEventListener('click', () => {
 			sendOpenPromotion(
-				getPromotionUrl(promotionUrl, notification),
+				getPromotionUrl(promotionUrl, notification, 'popup'),
 				notification,
+				userId,
 				'popup',
 				getVpnStatus(),
 			);

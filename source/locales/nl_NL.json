@@ -29,6 +29,9 @@
 			"Close the banner": [
 				"Sluit de banner"
 			],
+			"Configure fingerprint protection": [
+				"Stel bescherming tegen fingerprinting in"
+			],
 			"Configure split tunneling": [
 				"Split tunneling configureren"
 			],
@@ -83,6 +86,9 @@
 			"Next": [
 				"Volgende"
 			],
+			"Open settings": [
+				"Instellingen openen"
+			],
 			"Quick connect": [
 				"Snel verbinden"
 			],
@@ -91,6 +97,9 @@
 			],
 			"Remove ${domain}": [
 				"Verwijder ${domain}"
+			],
+			"Retry": [
+				"Opnieuw proberen"
 			],
 			"Select a city in ${exitCountryName}": [
 				"Selecteer een stad in ${exitCountryName}"
@@ -101,6 +110,9 @@
 			"Select entry country with exit in ${exitCountryName}": [
 				"Selecteer beginland met een exit in ${exitCountryName}"
 			],
+			"Set up fingerprint protection": [
+				"Bescherming tegen vingerafdrukken instellen"
+			],
 			"Sign in": [
 				"Inloggen"
 			],
@@ -109,6 +121,48 @@
 			],
 			"Sign out": [
 				"Uitloggen"
+			],
+			"Spoof canvas": [
+				"Canvas spoofen"
+			],
+			"Spoof graphics card": [
+				"Grafische kaart spoofen"
+			],
+			"Spoof hardware": [
+				"Hardware spoofen"
+			],
+			"Spoof language": [
+				"Taal spoofen"
+			],
+			"Spoof operating system": [
+				"Besturingssysteem spoofen"
+			],
+			"Spoof screen": [
+				"Scherm spoofen"
+			],
+			"Spoof timezone": [
+				"Tijdzone spoofen"
+			],
+			"Stop spoofing canvas": [
+				"Canvas niet meer spoofen"
+			],
+			"Stop spoofing graphics card": [
+				"Grafische kaart niet meer spoofen"
+			],
+			"Stop spoofing hardware": [
+				"Hardware niet meer spoofen"
+			],
+			"Stop spoofing language": [
+				"Stop met het vervalsen van de taal"
+			],
+			"Stop spoofing operating system": [
+				"Besturingssysteem niet meer spoofen"
+			],
+			"Stop spoofing screen": [
+				"Scherm niet meer spoofen"
+			],
+			"Stop spoofing timezone": [
+				"Tijdzone niet meer spoofen"
 			],
 			"Subscribe to connect more devices": [
 				"Abonneer om meer apparaten te verbinden"
@@ -191,6 +245,12 @@
 			"Connect from your browser with ${planName}": [
 				"Verbind vanuit uw browser met ${planName}"
 			],
+			"Disconnection detected: another extension took control over the proxy parameters. Proton VPN will reconnect automatically once the other VPN or proxy extension is disabled.": [
+				"Verbreking gedetecteerd: een andere extensie heeft de controle over de proxyparameters overgenomen. Proton VPN maakt automatisch opnieuw verbinding zodra de andere VPN- of proxyextensie is uitgeschakeld."
+			],
+			"Disconnection detected: proxy parameters have been locked by your browser configuration or your organization": [
+				"Verbreking gedetecteerd: de proxyparameters zijn vergrendeld door uw browserconfiguratie of uw organisatie"
+			],
 			"Network error.": [
 				"Netwerkfout."
 			],
@@ -209,6 +269,12 @@
 			"Please try a different keyword": [
 				"Probeer een ander sleutelwoord."
 			],
+			"Proton VPN failed to start.": [
+				"Proton VPN kon niet worden gestart."
+			],
+			"Proton VPN is taking too long to start.": [
+				"Het starten van Proton VPN duurt te lang."
+			],
 			"Server not found": [
 				"Server niet gevonden"
 			],
@@ -218,8 +284,17 @@
 			"Something went wrong. If the problem persists, please try to re-install the extension": [
 				"Er is iets fout gegaan. Als het probleem aanhoudt, probeer de extensie opnieuw te installeren"
 			],
+			"Unable to connect as another extension controls the proxy parameters, disable other VPN or proxy extensions and retry": [
+				"Verbinden is niet mogelijk omdat een andere extensie de proxyparameters beheert. Schakel andere VPN- of proxyextensies uit en probeer het opnieuw"
+			],
+			"Unable to connect as the proxy parameters are locked by your browser configuration or your organization": [
+				"Verbinden is niet mogelijk omdat de proxyparameters zijn vergrendeld door uw browserconfiguratie of uw organisatie"
+			],
 			"Unable to find appropriate server, try to logout and login again if it persists.": [
 				"Kan de juiste server niet vinden, probeer opnieuw uit- en in te loggen als het zich voor blijft doen."
+			],
+			"Unable to get connection credentials, check your internet connection and retry": [
+				"Inloggegevens voor de verbinding konden niet worden opgehaald. Controleer uw internetverbinding en probeer het opnieuw."
 			],
 			"Unable to load the list": [
 				"Kan de lijst niet laden"
@@ -249,6 +324,15 @@
 			],
 			"Access Proton VPN via this icon": [
 				"Toegang tot Proton VPN via dit icoon"
+			],
+			"Add invisible noise to images websites read from your browser, different for each site and each server, so they can't be used to follow you.": [
+				"Voeg onzichtbare ruis toe aan afbeeldingen die websites uit uw browser lezen, verschillend voor elke site en elke server, zodat ze niet kunnen worden gebruikt om u te volgen."
+			],
+			"Allow Proton VPN to protect your traffic in incognito windows. Open the menu → Extensions → Manage Extensions → Proton VPN → Details → Allow in Incognito.": [
+				"Sta toe dat Proton VPN uw verkeer beschermt in incognitovensters. Open het menu → Extensies → Extensies beheren → Proton VPN → Details → Toestaan in incognito."
+			],
+			"Allow Proton VPN to protect your traffic in private windows. Open the menu → Add-ons and themes → Proton VPN → Details → Run in Private Windows: Allow.": [
+				"Sta toe dat Proton VPN uw verkeer beschermt in privévensters. Open het menu → Add-ons en thema’s → Proton VPN → Details → In privévensters uitvoeren: Toestaan."
 			],
 			"Allow VPN permissions": [
 				"VPN-machtigingen toestaan"
@@ -319,6 +403,9 @@
 			"Crash reports help us fix bugs, detect firewalls, and avoid VPN blocks.": [
 				"Crashrapporten helpen ons om bugs op te lossen, firewalls te detecteren en VPN-blokkeringen te vermijden."
 			],
+			"Current version": [
+				"Huidige versie"
+			],
 			"Decide which websites are protected by VPN.": [
 				"Bepaal welke websites door VPN worden beschermd."
 			],
@@ -328,11 +415,20 @@
 			"Disconnected": [
 				"Verbinding verbroken"
 			],
+			"Disconnected by another extension, it connected to ${newProxyName}. Proton VPN will reconnect automatically once that extension is disabled.": [
+				"Verbinding verbroken door een andere extensie, die verbond met ${newProxyName}. Proton VPN zal automatisch opnieuw verbinden als de extensie is uitgeschakeld."
+			],
+			"Disconnected by another extension. Proton VPN will reconnect automatically once that extension is disabled.": [
+				"Verbinding verbroken door een andere extensie. Proton VPN maakt automatisch opnieuw verbinding zodra die extensie is uitgeschakeld."
+			],
 			"Disconnected, settings were overridden": [
 				"Verbinding verbroken, instellingen zijn overschreven"
 			],
 			"Disconnected, settings were overridden to ${newProxyName}": [
 				"Verbinding verbroken, instellingen zijn overschreven naar ${newProxyName}"
+			],
+			"Disconnection detected: the proxy parameters were locked by your browser configuration or your organization": [
+				"Verbreking gedetecteerd: de proxyparameters zijn vergrendeld door uw browserconfiguratie of uw organisatie"
 			],
 			"Emit system notifications on connection and disconnection events.": [
 				"Systeemmeldingen sturen bij verbindingsgebeurtenissen."
@@ -351,6 +447,9 @@
 			],
 			"Fastest free server": [
 				"Snelste gratis server"
+			],
+			"Fingerprint protection": [
+				"Bescherming tegen vingerafdrukken"
 			],
 			"Follow these simple steps to get the best experience using Proton VPN": [
 				"Volg deze eenvoudige stappen om de beste ervaring te krijgen met Proton VPN"
@@ -401,8 +500,14 @@
 			"On": [
 				"Aan"
 			],
+			"Only applied while connected, real values are restored when you disconnect. Pages opened before connecting need to be reloaded.": [
+				"Wordt alleen toegepast tijdens verbinding, echte waarden worden hersteld wanneer u de verbinding verbreekt. Geopende pagina's, voor het verbinden, moeten opnieuw geladen worden."
+			],
 			"Open source VPN": [
 				"Open source VPN"
+			],
+			"Open the Details tab above": [
+				"Open hierboven het tabblad Details"
 			],
 			"Open the Extensions menu": [
 				"Open het Extensie-menu"
@@ -415,6 +520,12 @@
 			],
 			"Please help us spread the word with a Web Store rating.": [
 				"Help ons het woord te verspreiden met een beoordeling in de Web Store."
+			],
+			"Please upgrade your browser first to enable those options (Firefox ${version} or later).": [
+				"Upgrade eerst uw browser om die opties in te schakelen (Firefox ${version} of hoger)."
+			],
+			"Present the main language of the VPN server country. Websites may then be displayed in that language.": [
+				"Geef de hoofdtaal van het land van de VPN-server door. Websites kunnen dan in die taal worden weergegeven."
 			],
 			"Press <b>Next</b>, then click <b>Allow</b> on the pop-up from your browser.": [
 				"Druk <b>Volgende</b>, klik daarna op <b>Toestaan</b> in de pop-up van uw browser."
@@ -443,6 +554,18 @@
 			],
 			"Remember the last countries/cities/servers I connected to and show them at the\ntop of the list.": [
 				"Onthoud de laatste landen/steden/servers waarmee ik verbinding heb gemaakt en toon ze bovenaan de lijst."
+			],
+			"Report a common graphics card for your operating system instead of your real one.": [
+				"Geef een gangbare grafische kaart voor uw besturingssysteem door in plaats van uw echte kaart."
+			],
+			"Report a common number of processor cores and amount of memory.": [
+				"Geef een gangbaar aantal processorkernen en een gangbare hoeveelheid geheugen door."
+			],
+			"Report a single, common screen (1920×1080) instead of your real resolution and number of screens.": [
+				"Geef één gangbaar scherm (1920×1080) door in plaats van uw echte resolutie en aantal schermen."
+			],
+			"Report the most common operating system (Windows) for your browser.": [
+				"Geef het meestgebruikte besturingssysteem (Windows) door voor uw browser."
 			],
 			"Retired server": [
 				"Oude server"
@@ -486,14 +609,23 @@
 			"To get started, you’ll need to enable VPN permissions on your browser.": [
 				"Om te starten, moet u VPN-machtigingen inschakelen in uw browser."
 			],
+			"To protect traffic in private windows too:": [
+				"Om ook het verkeer in privévensters te beschermen:"
+			],
 			"Tor servers such as ${logical.Name} are not currently supported in the browser extension": [
 				"Tor servers zoals ${logical.Name} worden momenteel niet ondersteund in de browserextensie."
+			],
+			"Under Run in Private Windows, select Allow": [
+				"Selecteer onder In privévensters uitvoeren de optie Toestaan"
 			],
 			"Upgrade": [
 				"Upgraden"
 			],
 			"Usage data helps us overcome VPN blocks and improve app performance.": [
 				"Gebruiksgegevens helpen ons om VPN-blokkering te omzeilen en de prestaties van de app te verbeteren."
+			],
+			"Use the timezone of the VPN server location instead of your real one.": [
+				"Gebruik de tijdzone van de locatie van de VPN-server in plaats van uw echte tijdzone."
 			],
 			"User": [
 				"Gebruiker"
@@ -513,14 +645,29 @@
 			"We prioritize your privacy above all. We don't track your browsing and keep no logs. To authenticate your connection, your account session ID is sent to our servers, this is required for the extension to work": [
 				"Wij geven bovenal prioriteit aan uw privacy. We volgen uw surfgedrag niet en houden geen logbestanden bij. Om uw verbinding te verifiëren, wordt uw accountsessie-ID naar onze servers verzonden. Dit is nodig om de extensie te laten werken"
 			],
+			"Websites can recognize your browser from a combination of small details, even behind a VPN. Make those details look like the ones of many other users.": [
+				"Websites kunnen uw browser herkennen aan een combinatie van kleine details, zelfs achter een VPN. Zorg dat die details lijken op die van veel andere gebruikers."
+			],
 			"Websites won't load until your device is back online. This isn't caused by the VPN: your settings are kept and you'll be protected as soon as your internet connection returns.": [
 				"Websites worden pas geladen zodra uw apparaat weer online is. Dit wordt niet veroorzaakt door de VPN: uw instellingen blijven behouden en u bent weer beschermd zodra uw internetverbinding is hersteld."
+			],
+			"While connected, blend in with the crowd: timezone, language, screen and more.": [
+				"Ga tijdens de verbinding op in de massa: tijdzone, taal, scherm en meer."
 			],
 			"You're offline": [
 				"U bent offline"
 			],
 			"You're signed in": [
 				"U bent ingelogd"
+			],
+			"Your IP address is hidden, but your browser can still be recognized by its timezone, language, screen and more. Blend in with the crowd?": [
+				"Uw IP-adres is verborgen, maar uw browser kan nog steeds worden herkend aan tijdzone, taal, scherm en meer. Opgaan in de massa?"
+			],
+			"Your network appears to be blocking Proton, and this extension can't bypass this block. The desktop app likely can, ${link}.": [
+				"Uw netwerk lijkt Proton te blokkeren en deze extensie kan die blokkade niet omzeilen. De desktop-app kan dat waarschijnlijk wel, ${link}."
+			],
+			"Your network seems to be blocking Proton. The extension can't bypass this. Try the desktop app instead.": [
+				"Uw netwerk lijkt Proton te blokkeren. De extensie kan dit niet omzeilen. Probeer in plaats daarvan de desktop-app."
 			]
 		},
 		"Label": {
@@ -529,6 +676,9 @@
 			],
 			"Auto connect": [
 				"Automatisch verbinden"
+			],
+			"Canvas": [
+				"Canvas"
 			],
 			"Cities": [
 				"Steden"
@@ -554,6 +704,9 @@
 			"Exact match": [
 				"Exacte overeenkomst."
 			],
+			"Fingerprint protection": [
+				"Bescherming tegen vingerafdrukken"
+			],
 			"Free": [
 				"Gratis"
 			],
@@ -566,14 +719,26 @@
 			"Free servers (${count})": [
 				"Free servers (${count})"
 			],
+			"Graphics card": [
+				"Grafische kaart"
+			],
+			"Hardware": [
+				"Hardware"
+			],
 			"Internal servers (${count})": [
 				"Interne servers (${count})"
+			],
+			"Language": [
+				"Taal"
 			],
 			"Need help?": [
 				"Heeft u hulp nodig?"
 			],
 			"Notifications": [
 				"Meldingen"
+			],
+			"Operating system": [
+				"Besturingssysteem"
 			],
 			"Other": [
 				"Overig"
@@ -584,6 +749,9 @@
 			"Protected": [
 				"Beschermd"
 			],
+			"Screen": [
+				"Scherm"
+			],
 			"Server": [
 				"Server",
 				"Servers"
@@ -593,6 +761,9 @@
 			],
 			"Split tunneling": [
 				"Gefilterde apps"
+			],
+			"Timezone": [
+				"Tijdzone"
 			],
 			"Unprotected": [
 				"Onbeschermd"

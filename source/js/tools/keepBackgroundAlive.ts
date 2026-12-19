@@ -1,3 +1,4 @@
+'use background';
 import {getRuntime} from './getRuntime';
 import {milliSeconds} from './milliSeconds';
 

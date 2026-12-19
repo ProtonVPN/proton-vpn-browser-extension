@@ -1,7 +1,7 @@
 {
 	"name": "proton-vpn-browser-extension",
 	"private": true,
-	"packageManager": "pnpm@12.21.0",
+	"packageManager": "pnpm@12.29.0",
 	"scripts": {
 		"check": "ts-node test/check.ts",
 		"lint": "eslint . && run-p lint:*",
@@ -44,7 +44,6 @@
 		"archiver": "^8.0.0",
 		"babel-loader": "^10.1.1",
 		"chrome-webstore-upload-cli": "^4.0.2",
-		"clean-webpack-plugin": "^4.0.0",
 		"copy-webpack-plugin": "^14.0.0",
 		"crx3": "^2.0.0",
 		"css-loader": "^7.1.5",
@@ -54,7 +53,7 @@
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-import-resolver-typescript": "^4.4.5",
 		"eslint-plugin-prettier": "^5.5.7",
-		"glob": "^14.0.6",
+		"glob": "^15.0.0",
 		"html": "^1.0.0",
 		"husky": "^9.1.7",
 		"jsdom": "^31.0.1",

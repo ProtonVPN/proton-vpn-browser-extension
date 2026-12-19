@@ -1,3 +1,4 @@
+'use popup';
 import {upgradeAttributes} from '../account/upgradeAttributes';
 import {c} from '../tools/translate';
 

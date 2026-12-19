@@ -1,4 +1,3 @@
-import {triggerPromise} from './triggerPromise';
 import type {CacheWrappedValue} from './storage';
 import {storage} from './storage';
 
@@ -49,7 +48,9 @@ const checks: Record<ChromiumType, BrowserSubTypeCheck> = {
 };
 
 const storeAndReturn = (subType: ChromiumType) => {
-	triggerPromise(browserTypeStorage.setValue(subType));
+	browserTypeStorage.setValue(subType).catch(() => {
+		/* noop */
+	});
 
 	return subType;
 };

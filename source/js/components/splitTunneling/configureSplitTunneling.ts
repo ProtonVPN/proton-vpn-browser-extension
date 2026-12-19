@@ -1,47 +1,27 @@
 'use popup';
-import type {StoredWebsiteFilterList} from '../vpn/WebsiteFilter';
-import {SplitTunnelingMode} from '../vpn/WebsiteFilter';
-import {SplitTunnelingDomainManager} from '../vpn/SplitTunnelingDomainManager';
-import {getCurrentTab} from '../tools/getCurrentTab';
-import {getRegistrableDomain} from '../tools/getRegistrableDomain';
-import {parseFilterDomain} from '../tools/parseFilterDomain';
-import {triggerPromise} from '../tools/triggerPromise';
-import {escapeHtml} from '../tools/escapeHtml';
-import {c, translateToggleButtonTitle} from '../tools/translate';
-import {isBrave} from '../tools/getBrowserSubType';
-import {replaceWithUpgradeButton} from './upgradeButton';
-import {describeButton} from './connectionButton';
-import {warn} from '../log/log';
-import type {SplitTunneling} from '../vpn/features/SplitTunneling';
-import type {LoadedFeature} from '../vpn/features/loadAllFeatures';
+import {SplitTunnelingMode} from '../../vpn/WebsiteFilter';
+import {SplitTunnelingDomainManager} from '../../vpn/SplitTunnelingDomainManager';
+import {getCurrentTab} from '../../tools/getCurrentTab';
+import {getRegistrableDomain} from '../../tools/getRegistrableDomain';
+import {parseFilterDomain} from '../../tools/parseFilterDomain';
+import {triggerPromise} from '../../tools/triggerPromise';
+import {c} from '../../tools/translate';
+import {isBrave} from '../../tools/getBrowserSubType';
+import {replaceWithUpgradeButton} from '../upgradeButton';
+import {warn} from '../../log/log';
+import {updateDropdownUI} from './updateDropdownUI';
+import {initializeSplitTunnelingFeatureLocking} from './initializeSplitTunnelingFeatureLocking';
+import {getDomainListRenderer} from './renderDomainList';
+import {getEnabledRefresher} from './refreshEnabled';
+import {getAddFormToggler} from './toggleAddForm';
+import type {StoredWebsiteFilterList} from '../../vpn/WebsiteFilter';
+import type {SplitTunneling} from '../../vpn/features/SplitTunneling';
+import type {LoadedFeature} from '../../vpn/features/loadAllFeatures';
 
-const updateDropdownUI = (area: ParentNode) => {
-	const selectedMode = area.querySelector('#selectedMode')!;
-	const modeDropdownMenu =
-		area.querySelector<HTMLDivElement>('#modeDropdownMenu')!;
-	const includeModeTick =
-		modeDropdownMenu?.querySelector<HTMLDivElement>('#inlcude-mode-tick');
-	const excludeModeTick =
-		modeDropdownMenu?.querySelector<HTMLDivElement>('#exclude-mode-tick');
-
-	selectedMode.addEventListener('click', (event) => {
-		event.stopPropagation();
-		modeDropdownMenu.classList.toggle('open');
-		const isIncludeMode =
-			selectedMode.getAttribute('data-value') === SplitTunnelingMode.Include;
-		includeModeTick?.classList[isIncludeMode ? 'add' : 'remove']('show');
-		excludeModeTick?.classList[isIncludeMode ? 'remove' : 'add']('show');
-	});
-
-	area.addEventListener('click', (event) => {
-		const target = event.target as HTMLElement;
-
-		if (!selectedMode.contains(target) && !modeDropdownMenu.contains(target)) {
-			modeDropdownMenu.classList.remove('open');
-		}
-	});
-};
-
+/**
+ * Set up the Split-Tunneling page, the list of domain, dropdown to
+ * select the mode (include/exclude), field to add domain.
+ */
 export const configureSplitTunneling = (
 	feature: LoadedFeature<SplitTunneling>,
 	list: StoredWebsiteFilterList | undefined,
@@ -55,20 +35,7 @@ export const configureSplitTunneling = (
 		return;
 	}
 
-	area
-		.querySelectorAll<HTMLDivElement>('[data-page="split-tunneling"]')
-		.forEach((page) => {
-			page.classList[feature.feature.isControllable() ? 'remove' : 'add'](
-				'locked-feature-page',
-			);
-			page
-				.querySelectorAll<HTMLParagraphElement>(
-					'.locked-feature-page-warning p',
-				)
-				.forEach((paragraph) => {
-					paragraph.innerText = feature.feature.getControlMessage();
-				});
-		});
+	initializeSplitTunnelingFeatureLocking(area, feature);
 
 	list ??= feature.config;
 	const domainManager = new SplitTunnelingDomainManager(list);
@@ -100,109 +67,15 @@ export const configureSplitTunneling = (
 		storeList();
 	}
 
-	const renderDomainList = (addHandler = false) => {
-		const html = domainManager
-			.getDomainsForCurrentMode()
-			.map((exclusion, index) => {
-				const domain = escapeHtml(exclusion.originalDomain || exclusion.domain);
-				/* translator: this is a tooltip/vocalization for the button to remove an exclusion from split tunneling, domain can be "youtube.com" or "www.anysite.net" */
-				const title = c('Action').t`Remove ${domain}`;
+	const renderDomainList = getDomainListRenderer(
+		area,
+		domainManager,
+		applyListChange,
+	);
 
-				return `<div class="flex my1">
-					<div class="flex-1 ov-hidden"><div class="ellipsis">${domain}</div>${
-						exclusion.withSubDomains
-							? `<div class="fade-text small-text">${
-									/* translator: mention added after a domain such as "example.com" in the Split-tunneling exclusion list to explain that subdomains will also be excluded. */
-									c('Label').t`And all its subdomains`
-								}</div>`
-							: ''
-					}</div>
-					<button data-st-delete-index="${index}" ${describeButton(title)} class="small-button delete-button">
-						<svg fill="currentColor" viewBox="0 0 24 24">
-							<use xlink:href="img/icons.svg#delete"></use>
-						</svg>
-					</button>
-				</div>`;
-			})
-			.join('');
+	const toggleAddForm = getAddFormToggler(area, domainManager);
 
-		area
-			.querySelectorAll<HTMLDivElement>(
-				'.split-tunneling-filters .domains-list',
-			)
-			.forEach((element) => {
-				// nosemgrep:insecure-innerhtml
-				element.innerHTML = html;
-
-				if (!addHandler) {
-					return;
-				}
-
-				element.addEventListener('click', (e) => {
-					const button = (e.target as Element).closest(
-						'[data-st-delete-index]',
-					);
-					if (button) {
-						const indexToDelete = Number(
-							button.getAttribute('data-st-delete-index'),
-						);
-						const currentModeDomains = domainManager.getDomainsForCurrentMode();
-						const targetItem = currentModeDomains[indexToDelete];
-
-						if (targetItem && domainManager.removeDomain(targetItem.domain)) {
-							applyListChange();
-							renderDomainList();
-						}
-					}
-				});
-			});
-	};
-
-	const toggleAddForm = (open: boolean) => {
-		area
-			.querySelectorAll<HTMLDivElement>('.split-tunneling-filter-add')
-			.forEach((element) => {
-				element.style.display = open ? 'none' : 'block';
-			});
-
-		area
-			.querySelectorAll<HTMLDivElement>('.split-tunneling-filter-form')
-			.forEach((element) => {
-				element.style.display = open ? 'block' : 'none';
-
-				element
-					.querySelectorAll<HTMLButtonElement>('[data-st-action="cancel"]')
-					.forEach((cancelButton) => {
-						cancelButton.disabled =
-							domainManager.getCurrentModeDomainsCount() === 0;
-					});
-			});
-
-		area
-			.querySelectorAll<HTMLDivElement>('.split-tunneling-filters')
-			.forEach((element) => {
-				element.style.display = 'block';
-			});
-	};
-
-	const refreshEnabled = () => {
-		const isEnabled = domainManager.isEnabled();
-		const statusDiv = area.querySelector<HTMLDivElement>('.action-pretext')!;
-		statusDiv.textContent = isEnabled ? c('Info').t`On` : c('Info').t`Off`;
-
-		area
-			.querySelectorAll<HTMLDivElement>('.split-tunneling-configuration')
-			.forEach((configurationBlock) => {
-				configurationBlock.style.display = isEnabled ? 'block' : 'none';
-			});
-
-		area
-			.querySelectorAll<HTMLDivElement>('[data-st-action="toggle"]')
-			.forEach((toggle) => {
-				toggle.classList[isEnabled ? 'add' : 'remove']('activated');
-				translateToggleButtonTitle(toggle, isEnabled);
-			});
-	};
+	const refreshEnabled = getEnabledRefresher(area, domainManager);
 
 	const refreshMode = (addHandler = false) => {
 		area

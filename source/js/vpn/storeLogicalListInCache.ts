@@ -2,6 +2,7 @@ import {triggerPromise} from '../tools/triggerPromise';
 import {logicalServers} from './logicalServers';
 import type {LogicalServersCacheMetadata} from './logicalServers';
 import type {Logical} from './Logical';
+import {slimLogicalServers} from './slimLogicalServers';
 
 type StatusId = Exclude<LogicalServersCacheMetadata['statusId'], null>;
 
@@ -21,7 +22,8 @@ export const storeLogicalListInCache = (
 	// because the API always take into account all the logicals the user is allowed
 	// to see when generating those values
 	triggerPromise(
-		logicalServers.setValue(logicals, {
+		// Also slims caches stored by previous versions when re-saved on 304 Not Modified
+		logicalServers.setValue(logicals.map(slimLogicalServers), {
 			lastModified,
 			statusId,
 			...(typeof lastLoadUpdate === 'undefined' ? {} : {lastLoadUpdate}),

@@ -25,6 +25,7 @@ import {
 import {BackgroundData} from '../../messaging/MessageType';
 import {clearNotificationsCache} from '../../notifications/getNotifications';
 import {clearLogicalsCache} from '../../vpn/getLogicals';
+import {handleUpgradeSuccess} from '../../promotions/handleUpgradeSuccess';
 
 let tries: number[] = [];
 let lastUserMessageDispatched = 0;
@@ -84,6 +85,10 @@ const fetchUser = async (
 		if (prevMaxTier !== currentMaxTier || prevPlanName !== currentPlanName) {
 			await Promise.all([clearNotificationsCache(), clearLogicalsCache()]);
 			dispatchUserDataEvent(user, true);
+		}
+
+		if (cachedUser.user && prevMaxTier < 1 && currentMaxTier >= 1) {
+			triggerPromise(handleUpgradeSuccess(user));
 		}
 	}
 

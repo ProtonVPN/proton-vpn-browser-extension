@@ -6,6 +6,7 @@ import {
 	scheme,
 } from '../../config';
 import {isExcludedFromProxy, isIncludedIntoProxy} from './proxyExclusion';
+import {isBrowserDnsOverHttpsRequest} from './isBrowserDnsOverHttpsRequest';
 import type {Credentials} from '../../account/credentials/Credentials';
 import {
 	getCredentials,
@@ -104,6 +105,12 @@ export const getProxyInfoForRequest = (
 
 	if (cachedCredentials) {
 		return formatOutput(cachedCredentials);
+	}
+
+	// Fetching credentials needs the API host resolved, with DNS over HTTPS,
+	// holding its lookup until credentials are available would be a deadlock
+	if (isBrowserDnsOverHttpsRequest(requestDetails)) {
+		return null;
 	}
 
 	const tryCredentials = (retry: number): Promise<ProxyInfo> =>

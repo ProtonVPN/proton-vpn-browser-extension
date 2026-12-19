@@ -41,7 +41,7 @@ import {
 	SettingChange,
 } from '../../messaging/MessageType';
 import {bind, info as info_, warn as warn_} from '../../log/log';
-import {handleError} from '../../tools/sentry';
+import {withReportMessage} from '../../tools/reportMessage';
 import {mayReplaceCredentials} from '../../account/credentials/mayReplaceCredentials';
 import {transmitCredentialsToProxy} from '../transmitCredentialsToProxy';
 import {setReviewInfoStateLastSeenConnected} from '../reviewInfo';
@@ -58,9 +58,31 @@ import OnAuthRequiredDetails = chrome.webRequest.OnAuthRequiredDetails;
 import OnRequestDetails = browser.proxy._OnRequestDetails;
 
 const info = bind(info_, '[state]');
+
+const getServerNotFoundError = () =>
+	withReportMessage(
+		new Error(c('Error').t`Server not found`),
+		'Server not found',
+	);
 const warn = bind(warn_, '[state]');
 
 const hasWarning = () => !!(current()?.data?.error as ApiError)?.Warning;
+
+const getCredentialsUnavailableError = () =>
+	withReportMessage(
+		new Error(
+			c('Error')
+				.t`Unable to get connection credentials, check your internet connection and retry`,
+		),
+		'Unable to get connection credentials',
+		{reason: hasWarning() ? 'network' : 'expired'},
+	);
+
+/** Error to show when setProxy() failed */
+const getConnectionFailureError = async () =>
+	(await getCachedCredentialsExpirationTime()) < Date.now()
+		? getCredentialsUnavailableError()
+		: await getProxyNotConnectableError();
 
 // **** Logged in and connected ****
 export const onState = defineState(
@@ -164,7 +186,7 @@ export const onState = defineState(
 			const server = initialState?.data?.server;
 
 			if (!server) {
-				disconnect(new Error(c('Error').t`Server not found`));
+				disconnect(getServerNotFoundError());
 
 				return;
 			}
@@ -174,7 +196,7 @@ export const onState = defineState(
 			postponeLogicalCheckUp();
 
 			if (!(await this.connectCurrentServer())) {
-				disconnect(await getProxyNotConnectableError());
+				disconnect(await getConnectionFailureError());
 
 				return;
 			}
@@ -329,8 +351,8 @@ export const onState = defineState(
 						}
 					}
 				} catch (e) {
+					// Also reports the error
 					disconnect(e as ApiError);
-					handleError(e);
 				}
 			} finally {
 				this.refreshingState = false;
@@ -349,7 +371,7 @@ export const onState = defineState(
 					}
 
 					if (hasSession) {
-						disconnect(new Error(c('Error').t`Server not found`));
+						disconnect(getServerNotFoundError());
 
 						return;
 					}

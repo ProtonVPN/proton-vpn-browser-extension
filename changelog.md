@@ -1,3 +1,43 @@
+# 1.3.17
+
+- Performance improvements (server search, Split-Tunneling rules, toolbar icon updates)
+- Update translations
+- Improve error tracing
+- Show a clearer error message when the connection is blocked by a school firewall, and detect more incompatible security software
+- Split-Tunneling "Include" mode: protonvpn.com is no longer forced through the VPN
+
+# 1.3.16
+
+- Firefox: fix connection failures when DNS over HTTPS is set to "Max Protection" and restarting the browser without connection token in cache
+
+# 1.3.15
+
+- Firefox: fix a WebRTC leak that could expose your real IP address on pages loaded from the browser cache
+- Firefox: fix connection failures when DNS over HTTPS is set to "Max Protection"
+- Faster server list loading with much less storage used for server load data
+- More reliable behavior when browser storage is temporarily unavailable
+- Update translations
+- Improve error tracing
+
+# 1.3.14
+
+- Improve connection stability (in particular when resuming after computer sleep)
+
+# 1.3.13
+
+- Improved reconnection times following a connection failure
+- Fixed an issue on Firefox where error messages weren’t displayed in the popup
+- Prevented connection status checks from accumulating after repeated connection attempts
+- Resolved translation failures affecting some languages
+- Improved error tracing to make issues easier to diagnose
+
+# 1.3.12
+
+- Fix rounding issue in the cooldown counter
+- Prevent popup to get stuck on loading screen
+- Improve error tracing
+- Update translations
+
 # 1.3.11
 
 - Fix a rare issue that could sign you out unexpectedly

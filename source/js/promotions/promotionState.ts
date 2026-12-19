@@ -1,4 +1,5 @@
 import {storage} from '../tools/storage';
+import type {PromotionSurface, VpnStatus} from './promotionTelemetry';
 
 /**
  * Promotion state (seen banners, tracked displays) must be scoped per user,
@@ -33,3 +34,38 @@ export const hasTrackedPromotion = async (userId: string, id: string) =>
 
 export const addTrackedPromotion = (userId: string, id: string) =>
 	addToList(getScopedKey('trackedPromotions', userId), id);
+
+export type PendingUpgradeAttempt = {
+	reference: string;
+	surface: PromotionSurface;
+	vpnStatus: VpnStatus;
+	billingCycle: string;
+	time: number;
+};
+
+const getPendingUpgradeAttemptKey = (userId: string) =>
+	getScopedKey('pendingUpgradeAttempt', userId);
+
+export const setPendingUpgradeAttempt = (
+	userId: string,
+	attempt: PendingUpgradeAttempt,
+) => storage.setItem(getPendingUpgradeAttemptKey(userId), attempt);
+
+/**
+ * Consumes the last upgrade attempt, so a plan change is attributed at most once.
+ */
+export const takePendingUpgradeAttempt = async (
+	userId: string,
+	maxAge: number,
+): Promise<PendingUpgradeAttempt | undefined> => {
+	const key = getPendingUpgradeAttemptKey(userId);
+	const attempt = await storage.getItem<PendingUpgradeAttempt>(key);
+
+	if (!attempt) {
+		return undefined;
+	}
+
+	await storage.removeItem(key);
+
+	return Date.now() - attempt.time <= maxAge ? attempt : undefined;
+};

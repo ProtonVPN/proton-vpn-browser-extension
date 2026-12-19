@@ -242,6 +242,9 @@
 			"Unable to find appropriate server, try to logout and login again if it persists.": [
 				"تعذر العثور على خادم مناسب. إذا استمرت المشكلة، جرب تسجيل الخروج ثم الدخول مجدداً."
 			],
+			"Unable to get connection credentials, check your internet connection and retry": [
+				"تعذّر الحصول على بيانات اعتماد الاتصال، تحقّق اتصالك بالإنترنت وحاول مرة أخرى"
+			],
 			"Unable to load the list": [
 				"فشل تحميل القائمة"
 			],

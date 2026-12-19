@@ -1,3 +1,4 @@
+'use background';
 import type {SplitTunnelingConfig} from './ConnectionState';
 import {SplitTunnelingMode} from './WebsiteFilter';
 

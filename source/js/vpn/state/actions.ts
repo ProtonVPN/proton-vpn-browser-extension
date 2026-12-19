@@ -14,7 +14,7 @@ import type {
 	ErrorDump,
 	SplitTunnelingConfig,
 } from '../ConnectionState';
-import {current, switchState} from './stateStore';
+import {current, isCurrentStateConnected, switchState} from './stateStore';
 import {defineRestorationActions, getCurrentState} from './bootstrap';
 import type {ApiError} from '../../api/ApiError';
 import {clearAccountData} from '../../account/clearAccountData';
@@ -28,6 +28,7 @@ import {connectedServer} from '../connectedServer';
 import {bind, info as info_} from '../../log/log';
 import {setReviewInfoStateOnFailedConnection} from '../reviewInfo';
 import {toProxyServer} from '../toProxyServer';
+import {handleError} from '../../tools/sentry';
 import {getAutoConnectTarget} from '../getAutoConnectTarget';
 import {
 	cancelProxyTakeoverReconnection,
@@ -111,7 +112,23 @@ export function logOut(deleteSession: boolean) {
 	info('Logged out');
 }
 
+/**
+ * Error arriving once the connection it was about is already over
+ * (disconnected, logged out or replaced by another connection).
+ */
+export function reportStaleDisconnection(
+	error: ApiError | Error | ErrorDump,
+): void {
+	handleError(error, 0.1, {tags: {disconnection: 'stale'}});
+}
+
 export function disconnect(error?: ApiError | Error | ErrorDump | undefined) {
+	if (error && !isCurrentStateConnected()) {
+		reportStaleDisconnection(error);
+
+		return;
+	}
+
 	const [disconnectionHook, disconnectionMessage] = error
 		? // There is an error, it's not voluntary
 			[setReviewInfoStateOnFailedConnection, `${getErrorAsString(error)}`]
@@ -126,6 +143,10 @@ export function disconnect(error?: ApiError | Error | ErrorDump | undefined) {
 			];
 
 	disconnectionHook();
+
+	if (error) {
+		handleError(error, undefined, {tags: {disconnection: 'error'}});
+	}
 
 	emitNotification('connected-server', disconnectionMessage);
 

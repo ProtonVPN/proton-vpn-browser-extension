@@ -140,7 +140,11 @@ export class Context {
 			this.context,
 			(values) => {
 				if (currentPluralFunc) {
-					return currentPluralFunc(count, values);
+					try {
+						return currentPluralFunc(count, values);
+					} catch {
+						// plural-forms may return a broken function for unknown languages
+					}
 				}
 
 				return values[Math.abs(count) === 1 ? 0 : 1];
