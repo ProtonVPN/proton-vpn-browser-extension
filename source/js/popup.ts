@@ -4,8 +4,10 @@ import {attachPopupListener} from './components/popup/attachPopupListener';
 import {watchStartupSpinner} from './components/popup/watchStartupSpinner';
 import {triggerPromise} from './tools/triggerPromise';
 import {handleError} from './tools/sentry';
+import {showLoadingFallback} from './components/popup/showLoadingFallback';
 
 ((body) => {
+	showLoadingFallback(body);
 	const startupWatchdog = watchStartupSpinner(
 		body.querySelector<HTMLElement>('#spinner'),
 	);

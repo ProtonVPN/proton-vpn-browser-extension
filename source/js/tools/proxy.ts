@@ -279,6 +279,7 @@ const setProxy = (
 						if (!proxyErrorWatched) {
 							proxyErrorWatched = true;
 							chrome.proxy.onProxyError?.addListener?.(async (event) => {
+								// Expected on the waiter host dead-end (kill switch)
 								if (!isCurrentStateConnected()) {
 									return;
 								}
